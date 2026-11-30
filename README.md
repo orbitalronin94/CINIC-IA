@@ -113,14 +113,14 @@ Los JPEG originales se conservan como fuentes. JPEG no admite canal alfa. Las co
 
 | Documento | Contenido |
 |---|---|
-| [Catálogo de arte](design/ASSET-CATALOG.md) | Inventario verificado de los JPEG originales en `art/`, con incidencias de nombres y preparación pendiente. |\n| [Dossier de dirección narrativa](design/narrative/MARPER-DOSSIER-DIRECCION-NARRATIVA.md) | Pilares del lore, arco de los cuatro capítulos, personajes nuevos y preparación del guion de escenas. |
+| [Catálogo de arte](design/ASSET-CATALOG.md) | Inventario verificado de los JPEG originales en `art/`, con incidencias de nombres y preparación pendiente. |\n| [Regla global de contradicción](design/narrative/MARPER-REGLA-DE-CONTRADICCION-GLOBAL.md) | Dirección transversal: contradicciones visuales, de diálogo, objetos, memoria y continuidad sin árbitro definitivo. |\n| [Dossier de dirección narrativa](design/narrative/MARPER-DOSSIER-DIRECCION-NARRATIVA.md) | Pilares del lore, arco de los cuatro capítulos, personajes nuevos y preparación del guion de escenas. |
 | [Final canónico](design/narrative/MARPER-FINAL-CANONICO.md) | Cierre definitivo: el personaje cierra los ojos y deja la pregunta sin respuesta. |\n| [12 glosas principales](design/narrative/MARPER-12-GLOSAS-PRINCIPALES.md) | Textos narrativos principales, uno por revelación. |
 | [Diálogos de combate](design/narrative/MARPER-DIALOGOS-COMBATE.md) | Banco de frases del Soñador y del Monje. |
 | [Tablas procedurales](design/narrative/MARPER-TABLAS-PROCEDURALES.md) | Plantillas y tablas para variaciones narrativas controladas. |
 | [Especificación visual del torneo](art/spec/MARPER-MD-TORNEO-EXTENSO-V3.md) | Dirección artística y prompts de referencia para la generación de assets. |
 | [Índice de tandas](art/sprites/tournament/README.md) | Organización de las veinte tandas de sprites. |
 
-**Autoridad de canon:** la Biblia completa de MARPER. Los documentos auxiliares desarrollan contenido subordinado a ella; si aparece una contradicción, prevalece la Biblia y la discrepancia debe resolverse allí.
+**Autoridad de canon:** la Biblia completa de MARPER define personajes, acontecimientos y reglas. La [Regla global de contradicción](design/narrative/MARPER-REGLA-DE-CONTRADICCION-GLOBAL.md) gobierna cómo se presentan y se mantienen abiertas las contradicciones narrativas; no autoriza a romper las reglas mecánicas ni a resolver una versión como verdadera.
 
 ## Alcance
 
