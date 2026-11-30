@@ -1,4 +1,4 @@
-name: MARPER — SDXL-Lightning 4-step INT8 CPU pilot
+name: MARPER — SDXL-Lightning 4-step INT8 CPU single-seed full set
 
 on:
   push:
@@ -9,16 +9,15 @@ on:
 permissions:
   contents: read
 
-# Same group as Anima: starting this pilot replaces the slow Anima run.
 concurrency:
   group: marper-anima-turbo-v3-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  pilot:
-    name: 5-image 4-step INT8 CPU feasibility and speed test
+  full_seed:
+    name: One seed — all 47 Marper assets (4-step INT8 CPU)
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 360
     env:
       HF_HUB_DISABLE_TELEMETRY: "1"
       OMP_NUM_THREADS: "4"
@@ -30,7 +29,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-          cache: pip
       - name: Install ONNX Runtime CPU inference stack
         run: |
           python -m pip install --upgrade pip wheel
@@ -39,21 +37,19 @@ jobs:
         run: |
           python - <<'PY'
           from huggingface_hub import snapshot_download
-          p = snapshot_download("latentdivergence/sdxl-lightning-4step-int8", local_dir="pilot-model", local_dir_use_symlinks=False)
+          p = snapshot_download("latentdivergence/sdxl-lightning-4step-int8", local_dir="pilot-model")
           print("MODEL_PATH=" + p)
           PY
           du -sh pilot-model
           find pilot-model -maxdepth 2 -type f | sort | head -100
-      - name: Run five-image pilot
+      - name: Generate complete single-seed asset set
         run: python scripts/marper_sdxl_4step_int8_pilot.py
-      - name: Upload pilot images, timings and diagnostics
+      - name: Upload all 47 images, contact sheets and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: MARPER-SDXL-LIGHTNING-4STEP-INT8-PILOT
-          path: |
-            output/sdxl-lightning-4step-int8-pilot
-            pilot-model/model_index.json
+          name: MARPER-SDXL-LIGHTNING-4STEP-INT8-SEED-01
+          path: output/sdxl-lightning-4step-int8-pilot
           if-no-files-found: warn
           retention-days: 30
           compression-level: 0
