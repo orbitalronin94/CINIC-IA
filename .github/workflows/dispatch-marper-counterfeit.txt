@@ -1,1 +1,2 @@
 Dispatch full 20-seed Counterfeit V2.5 SD1.5 LCM-LoRA FastSD CPU tournament. Each seed writes 47 images to art/sprites/tournament/MARPER-SEED-XX/.
+Retry after fixing Hugging Face cache symlink discovery.
