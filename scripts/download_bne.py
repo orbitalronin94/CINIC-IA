@@ -93,8 +93,8 @@ def main():
                     "philosophical_relation":relation(author,title,subjects)})
     print(f"BNE_SCAN rows={scanned} relevant_with_explicit_ocr_url={len(rows)}")
     records=[]; failures=[]
-    # Rate-limit requests and impose a maximum per run; each subsequent run resumes by SHA/filename.
-    for i,item in enumerate(rows[:250]):
+    # Rate-limit requests and impose a maximum of 500 documents per run; each subsequent run resumes by SHA/filename.
+    for i,item in enumerate(rows[:500]):
         path=OUT/(item["id"]+".txt")
         if path.exists() and path.stat().st_size>10000:
             records.append({**item,"file":str(path.relative_to(ROOT)),"bytes":path.stat().st_size,
@@ -125,7 +125,7 @@ def main():
     stamp=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     report={"generated_at":datetime.now(timezone.utc).isoformat(),"source":"BNE Digital public-domain collection",
       "source_url":SOURCE,"dataset_license":"CC-BY-4.0","scanned_metadata_rows":scanned,
-      "eligible_records_with_ocr_url":len(rows),"attempted":min(len(rows),250),
+      "eligible_records_with_ocr_url":len(rows),"attempted":min(len(rows),500),
       "downloaded_count":len(records),"failed_count":len(failures),
       "records":records,"failures":failures,
       "policy":"Only the BNE public-domain dataset was used; each downloaded OCR passed text-format and 10k-character gates. Human semantic/OCR review remains before training."}
