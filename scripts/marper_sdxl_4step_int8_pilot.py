@@ -47,23 +47,35 @@ def main():
         so=ort.SessionOptions()
         so.intra_op_num_threads=int(os.environ.get("OMP_NUM_THREADS","4"))
         so.inter_op_num_threads=1
-        so.graph_optimization_level=ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-        # Use the bundled OpenVINO EP wheel: it exposes the provider directly
-        # in ORT and avoids runtime plugin registration ABI issues.
-        providers=ort.get_available_providers()
-        print("ORT_VERSION="+ort.__version__+" AVAILABLE_PROVIDERS="+str(providers),flush=True)
-        if "OpenVINOExecutionProvider" not in providers:
+        so.graph_optimization_level=ort.GraphOptimizationLevel.ORT_DISABLE_ALL
+        so.execution_mode=ort.ExecutionMode.ORT_SEQUENTIAL
+        so.enable_mem_pattern=False
+        so.enable_cpu_mem_arena=False
+        # Compile only the quantized UNet with OpenVINO. Keep the two text
+        # encoders and VAE on ORT CPU to reduce OpenVINO compilation memory.
+        available=ort.get_available_providers()
+        print("ORT_VERSION="+ort.__version__+" AVAILABLE_PROVIDERS="+str(available),flush=True)
+        if "OpenVINOExecutionProvider" not in available:
             raise RuntimeError("Bundled onnxruntime-openvino failed to expose OpenVINOExecutionProvider")
-        so=ort.SessionOptions()
-        so.intra_op_num_threads=int(os.environ.get("OMP_NUM_THREADS","4"))
-        so.inter_op_num_threads=1
-        so.graph_optimization_level=ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         sessions={}
         for name in ("text_encoder","text_encoder_2","unet","vae_decoder"):
             model_path=MODEL_DIR/name/"model.onnx"
             if not model_path.exists():
                 raise FileNotFoundError(f"Missing ONNX component: {model_path}")
-            sessions[name]=ort.InferenceSession(str(model_path),sess_options=so,providers=["OpenVINOExecutionProvider","CPUExecutionProvider"])
+            component_so=ort.SessionOptions()
+            component_so.intra_op_num_threads=1 if name=="unet" else 2
+            component_so.inter_op_num_threads=1
+            component_so.graph_optimization_level=ort.GraphOptimizationLevel.ORT_DISABLE_ALL
+            component_so.execution_mode=ort.ExecutionMode.ORT_SEQUENTIAL
+            component_so.enable_mem_pattern=False
+            component_so.enable_cpu_mem_arena=False
+            if name=="unet":
+                component_providers=["OpenVINOExecutionProvider","CPUExecutionProvider"]
+                print("INITIALIZING_UNET_WITH_OPENVINO_ONLY",flush=True)
+            else:
+                component_providers=["CPUExecutionProvider"]
+                print("INITIALIZING_"+name.upper()+"_WITH_CPU_ONLY",flush=True)
+            sessions[name]=ort.InferenceSession(str(model_path),sess_options=component_so,providers=component_providers)
             print("ONNX_IO "+name+" inputs="+str([(x.name,x.shape,x.type) for x in sessions[name].get_inputs()])+" outputs="+str([(x.name,x.shape,x.type) for x in sessions[name].get_outputs()]),flush=True)
         tokenizer=CLIPTokenizer(vocab_file=str(MODEL_DIR/"tokenizer"/"vocab.json"),
             merges_file=str(MODEL_DIR/"tokenizer"/"merges.txt"),model_max_length=77,
