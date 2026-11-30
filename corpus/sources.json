@@ -20,7 +20,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Traducción atribuida a Ricardo Mella (fallecido en 1925); comprobar metadatos de edición y mantener la atribución. La obra original de Bakunin es de dominio público.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "gonzalez_prada_la_anarquia_1907",
@@ -39,7 +40,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Texto original en español; autor fallecido en 1918. Conservar fuente y metadatos.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "malatesta_carta_fabbri_1923",
@@ -58,7 +60,8 @@
       ],
       "rights_status": "review_required",
       "rights_note": "La traducción se atribuye a Diego Abad de Santillán; no descargar automáticamente hasta verificar derechos de la traducción.",
-      "download": false
+      "download": false,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "kropotkin_conquista_pan_modern_translation",
@@ -76,7 +79,8 @@
       ],
       "rights_status": "review_required",
       "rights_note": "La traducción y revisiones modernas tienen derechos que requieren autorización o verificación. No descargar automáticamente.",
-      "download": false
+      "download": false,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "mella_la_ley_del_numero_1893",
@@ -96,7 +100,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Obra original de Ricardo Mella (fallecido en 1925); Wikisource la identifica como obra del autor y su página de autor declara sus obras originales en dominio público. Mantener atribución y procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "mella_organizacion_1893",
@@ -116,7 +121,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original publicado en El Corsario, n.º 160, 23 de julio de 1893. Autor fallecido en 1925; mantener atribución y procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "mella_vota_pero_escucha_1909",
@@ -136,7 +142,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original publicado en Solidaridad Obrera, Gijón, 25-XII-1909. Autor fallecido en 1925; mantener atribución y procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_la_antinomia_probabilidad",
@@ -157,7 +164,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Ensayo original en español. Rafael Barrett falleció en 1910; Wikisource identifica sus obras originales como dominio público. Mantener atribución y procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_la_esclavitud_estado_1908",
@@ -178,7 +186,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original publicado en El Diario, Asunción, 15 de junio de 1908. Barrett falleció en 1910; mantener atribución y procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "claramunt_la_acracia_justicia_mujer_1899",
@@ -198,7 +207,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Texto original extraído de A la mujer, Fraternidad, n.º 4, Gijón, 1899. Teresa Claramunt falleció en 1931/1932; supera el plazo de 80 años aplicable en España. Mantener atribución y procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "claramunt_en_la_carcel",
@@ -218,7 +228,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Relato autobiográfico original en español sobre su detención en 1896. Autora fallecida en 1931/1932; supera el plazo de 80 años aplicable en España. Mantener atribución y procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "gonzalez_prada_el_deber_anarquico",
@@ -238,7 +249,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Texto original en español, publicado hacia 1910; autor fallecido en 1918. Wikisource atribuye el texto al autor. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "gonzalez_prada_el_estado",
@@ -257,7 +269,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original en español catalogado en la categoría de artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "gonzalez_prada_el_individuo",
@@ -276,7 +289,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original en español catalogado entre los artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "gonzalez_prada_la_autoridad",
@@ -295,7 +309,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original en español catalogado entre los artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "gonzalez_prada_la_comuna_paris",
@@ -314,7 +329,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original en español catalogado entre los artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "gonzalez_prada_socialismo_anarquia",
@@ -333,7 +349,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original en español catalogado entre los artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_el_esfuerzo",
@@ -353,7 +370,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_el_manicomio",
@@ -372,7 +390,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_el_projimo",
@@ -391,7 +410,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_el_veterano",
@@ -410,7 +430,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_epifonemas",
@@ -429,7 +450,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Texto original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_la_beneficencia",
@@ -448,7 +470,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_la_nueva_religion",
@@ -467,7 +490,8 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     },
     {
       "id": "barrett_mi_anarquismo",
@@ -486,7 +510,92 @@
       ],
       "rights_status": "approved_pd_es",
       "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
-      "download": true
+      "download": true,
+      "philosophical_relation": "fe_personal"
     }
-  ]
+  ],
+  "philosophical_relation_policy": {
+    "labels": {
+      "fe_personal": "Autores y corrientes de afinidad, inspiración o convicción filosófica de DIÓGENES.",
+      "adversario_intelectual": "Autores y corrientes cuyas tesis DIÓGENES debe estudiar en su versión más sólida para debatirlas y someterlas a crítica."
+    },
+    "rule": "La etiqueta describe la relación pedagógica del corpus con la voz del personaje; no determina la verdad de una tesis. DIÓGENES debe poder reconocer argumentos válidos en adversarios y criticar errores de sus referentes. No caricaturizar ninguna corriente.",
+    "pending_authors": [
+      {
+        "author": "Diógenes de Sinope",
+        "relation": "fe_personal",
+        "note": "Fuente fragmentaria; separar testimonios antiguos de citas apócrifas."
+      },
+      {
+        "author": "Antístenes",
+        "relation": "fe_personal",
+        "note": "Cinismo antiguo; fragmentos y testimonios."
+      },
+      {
+        "author": "Crates de Tebas",
+        "relation": "fe_personal",
+        "note": "Cinismo antiguo; fragmentos y testimonios."
+      },
+      {
+        "author": "Max Stirner",
+        "relation": "fe_personal",
+        "note": "Individualismo radical."
+      },
+      {
+        "author": "Mijaíl Bakunin",
+        "relation": "fe_personal",
+        "note": "Anarquismo y crítica del Estado."
+      },
+      {
+        "author": "Emma Goldman",
+        "relation": "fe_personal",
+        "note": "Anarquismo, emancipación y crítica social."
+      },
+      {
+        "author": "Friedrich Nietzsche",
+        "relation": "fe_personal",
+        "note": "Genealogía moral y crítica de valores; afinidad selectiva, no adhesión total."
+      },
+      {
+        "author": "Pierre-Joseph Proudhon",
+        "relation": "fe_personal",
+        "note": "Mutualismo y crítica de la propiedad."
+      },
+      {
+        "author": "Platón",
+        "relation": "adversario_intelectual",
+        "note": "Idealismo, autoridad política y orden de la polis; estudiar diálogos originales."
+      },
+      {
+        "author": "Thomas Hobbes",
+        "relation": "adversario_intelectual",
+        "note": "Soberanía, contrato y justificación del Estado."
+      },
+      {
+        "author": "Jean-Jacques Rousseau",
+        "relation": "adversario_intelectual",
+        "note": "Voluntad general, soberanía popular y legitimidad política; adversario para debate, no simplificación."
+      },
+      {
+        "author": "Georg Wilhelm Friedrich Hegel",
+        "relation": "adversario_intelectual",
+        "note": "Estado, historia y dialéctica."
+      },
+      {
+        "author": "Karl Marx",
+        "relation": "adversario_intelectual",
+        "note": "Crítica del capitalismo y teoría del Estado; clasificado como interlocutor crítico por sus desacuerdos con tradiciones anarquistas, sin negar afinidades."
+      },
+      {
+        "author": "John Locke",
+        "relation": "adversario_intelectual",
+        "note": "Liberalismo, propiedad y gobierno limitado."
+      },
+      {
+        "author": "Auguste Comte",
+        "relation": "adversario_intelectual",
+        "note": "Positivismo y orden social."
+      }
+    ]
+  }
 }
