@@ -127,7 +127,6 @@ def main() -> None:
     diffusion.use_offline_model = False
     diffusion.use_lcm_lora = True
     diffusion.lcm_lora.base_model_id = os.environ["COUNTERFEIT_MODEL_PATH"]
-    diffusion.lcm_diffusion_setting = getattr(diffusion, "lcm_diffusion_setting", None)
     diffusion.lcm_lora.lcm_lora_id = "latent-consistency/lcm-lora-sdv1-5"
     diffusion.use_gguf_model = False
     diffusion.inference_steps = 4
