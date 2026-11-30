@@ -1,2 +1,1 @@
-Launch the full 20-seed MARPER tournament using SDXL-Lightning 2-step OpenVINO INT8.
-Export each completed seed to art/sprites/tournament/MARPER-SEED-XX/.
+Dispatch full 20-seed SDXL-Lightning 2-step OpenVINO INT8 tournament; export each batch under art/sprites/tournament/MARPER-SEED-XX/.
