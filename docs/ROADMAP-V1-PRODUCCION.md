@@ -18,9 +18,10 @@
 - [ ] Confirmar que esta hoja de ruta es el alcance de v1.0.
 - [ ] Revisar la Biblia completa y extraer una lista de requisitos verificables.
 - [ ] Crear un registro de decisiones pendientes, contradicciones y datos provisionales.
-- [ ] Fijar resolución base, relación de aspecto y escalado para PC y móvil si procede.
-- [ ] Elegir versión estable de Godot 4 y fijarla para todo el proyecto.
-- [ ] Definir plataformas de lanzamiento de v1.0.
+- [ ] Adoptar Godot 4.x estable como motor recomendado y GDScript como lenguaje inicial; documentar la versión exacta al crear el proyecto.
+- [ ] Definir resolución base, relación de aspecto, escalado y diseño adaptable de interfaces.
+- [ ] Definir plataformas de lanzamiento de v1.0; recomendación inicial: PC, sin cerrar otras plataformas hasta probarlas.
+- [ ] Aprobar el diseño de interfaces y la arquitectura descritos en `design/technical/ARQUITECTURA-INTERFACES-Y-MOTOR.md`.
 - [ ] Definir estructura de carpetas del proyecto de juego separada de los documentos de diseño.
 
 **Salida de fase:** alcance congelado, decisiones técnicas mínimas y lista de requisitos.
@@ -93,36 +94,39 @@
 
 **Salida de fase:** combate completo, reproducible y coherente con la Biblia.
 
-## Fase 5 — Vertical slice: prólogo + capítulo griego
+## Fase 5 — Construcción de la campaña completa
 
-- [ ] Montar la introducción en la Abadía de Silicio.
-- [ ] Integrar al Soñador y al Monje en las escenas iniciales.
-- [ ] Construir la transición hacia la arena griega.
-- [ ] Montar la presentación del primer mito y su combate.
-- [ ] Integrar la glosa posterior al encuentro.
-- [ ] Encadenar la escena de salida hacia el siguiente mito.
-- [ ] Integrar al menos un encuentro con varios enemigos y un jefe.
-- [ ] Probar el ritmo completo: texto → cambio de cámara/fondo → combate → glosa → siguiente escena.
-- [ ] Probarlo en el dispositivo/plataforma objetivo, no solo dentro del editor.
-- [ ] Recoger problemas de legibilidad, duración, interfaz, dificultad y rendimiento.
-- [ ] Corregirlos antes de producir los otros tres capítulos.
+La prioridad será llegar a una versión jugable de principio a fin, no detener la producción para pulir un capítulo mientras los demás aún no existen. Se hará primero una prueba técnica pequeña de cada sistema; después se montará el contenido completo con una calidad visual provisional pero consistente.
 
-**Puerta de calidad:** no avanzar a producción masiva hasta que el prólogo y Grecia sean divertidos de jugar, claros de entender y visualmente consistentes.
+- [ ] Montar el prólogo completo en la Abadía de Silicio.
+- [ ] Montar los tres encuentros griegos, sus escenas previas/posteriores y glosas.
+- [ ] Montar los tres encuentros nórdicos, sus escenas previas/posteriores y glosas.
+- [ ] Montar los tres encuentros egipcios, sus escenas previas/posteriores y glosas.
+- [ ] Montar los tres encuentros japoneses, sus escenas previas/posteriores y glosas.
+- [ ] Integrar las escenas especiales y los personajes propios de cada encuentro.
+- [ ] Montar el epílogo y el cierre completo.
+- [ ] Conectar todas las escenas y combates en una única progresión sin saltos.
+- [ ] Asegurar que el jugador puede llegar desde Nueva partida hasta el final.
+- [ ] Añadir guardados en puntos coherentes con el flujo de la historia.
+- [ ] Hacer una pasada de consistencia narrativa y funcional de toda la campaña.
 
-## Fase 6 — Producción de los capítulos restantes
+**Salida de fase:** campaña completa de principio a fin, aunque todavía pendiente de pulido global.
 
-- [ ] Producir el capítulo Nórdico con sus tres encuentros y transiciones.
-- [ ] Producir el capítulo Egipcio con sus tres encuentros y transiciones.
-- [ ] Producir el capítulo Japonés con sus tres encuentros y transiciones.
-- [ ] Integrar los personajes puros/corruptos y criaturas que correspondan a cada encuentro.
-- [ ] Integrar las escenas especiales de Gárgola, Escriba Ciego y Niña de las Velas en sus ubicaciones narrativas aprobadas.
-- [ ] Integrar las glosas principales y comprobar sus consecuencias narrativas.
-- [ ] Verificar continuidad de invocaciones y estados entre encuentros.
-- [ ] Verificar que Izanagi e Izanami tienen su despedida y salida de la historia.
-- [ ] Revisar la progresión de dificultad de capítulo a capítulo.
-- [ ] Completar el epílogo y el cierre de la historia.
+## Fase 6 — Pulido global y equilibrio
 
-**Salida de fase:** campaña completa de principio a fin.
+- [ ] Revisar y mejorar las interfaces de título, narrativa, combate, pausa, opciones y guardado.
+- [ ] Ajustar encuadres, zoom, paneos y cambios de cámara de todas las escenas.
+- [ ] Ajustar composición y escala de personajes respecto a cada fondo.
+- [ ] Pulir animaciones, transiciones y efectos visuales.
+- [ ] Ajustar dificultad y valores provisionales a lo largo de los doce encuentros.
+- [ ] Revisar continuidad de invocaciones y estados entre encuentros.
+- [ ] Revisar el ritmo de texto, silencios y duración de las escenas.
+- [ ] Añadir música y efectos de sonido si se dispone de recursos adecuados y con licencia clara.
+- [ ] Revisar tipografía, legibilidad, controles y adaptación a distintas resoluciones.
+- [ ] Eliminar textos de prueba, marcadores temporales y referencias de desarrollo visibles.
+- [ ] Revisar que el tono visual y narrativo sea consistente en los cuatro capítulos.
+
+**Salida de fase:** campaña completa y pulida, lista para QA.
 
 ## Fase 7 — Presentación y acabado
 
@@ -187,4 +191,4 @@ La v1.0 está terminada cuando:
 
 ## Siguiente tarea activa
 
-**Fase 1: inventario verificable de `art/`.** Antes de programar la campaña, generar un catálogo de todos los archivos, validar sus nombres y dimensiones, y revisar qué encuentros pueden montarse ya con el material disponible.
+**Fase 1: inventario verificable de `art/` y aprobación de arquitectura.** Generar el catálogo de assets, validar nombres/dimensiones y cerrar las interfaces y el motor antes de implementar el contenido completo.
