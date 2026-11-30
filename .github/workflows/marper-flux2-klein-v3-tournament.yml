@@ -32,26 +32,34 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y curl unzip
           python -m pip install --upgrade huggingface_hub
-      - name: Download quantized FLUX.2 Klein 4B CPU bundle
+      - name: Download quantized FLUX.2 Klein 4B CPU bundle when cache is cold
         run: |
-          mkdir -p models bin
-          hf download manishdashsharma/flux2-klein-4b-gguf \
-            flux-2-klein-4b-q4_0.gguf Qwen3-4B-Q4_K_S.gguf flux2-vae.safetensors \
-            --local-dir models
           mkdir -p models/diffusion_models models/text_encoders models/vae
-          mv models/flux-2-klein-4b-q4_0.gguf models/diffusion_models/
-          mv models/Qwen3-4B-Q4_K_S.gguf models/text_encoders/
-          mv models/flux2-vae.safetensors models/vae/
+          if ! test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf || ! test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf || ! test -s models/vae/flux2-vae.safetensors; then
+            mkdir -p /tmp/marper-models
+            hf download manishdashsharma/flux2-klein-4b-gguf \
+              flux-2-klein-4b-q4_0.gguf Qwen3-4B-Q4_K_S.gguf flux2-vae.safetensors \
+              --local-dir /tmp/marper-models
+            install -m 0644 /tmp/marper-models/flux-2-klein-4b-q4_0.gguf models/diffusion_models/
+            install -m 0644 /tmp/marper-models/Qwen3-4B-Q4_K_S.gguf models/text_encoders/
+            install -m 0644 /tmp/marper-models/flux2-vae.safetensors models/vae/
+          else
+            echo "MODEL_CACHE_HIT=1"
+          fi
           test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf
           test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf
           test -s models/vae/flux2-vae.safetensors
           du -h models/*/*
-      - name: Build current stable-diffusion.cpp CPU server with FLUX.2 Klein support
+      - name: Build current stable-diffusion.cpp CPU server with FLUX.2 Klein support when cache is cold
         run: |
           sudo apt-get install -y build-essential cmake pkg-config libwebp-dev libcurl4-openssl-dev
-          git clone --depth 1 --recurse-submodules --branch master-1158-b3319c0 https://github.com/leejet/stable-diffusion.cpp /tmp/stable-diffusion.cpp
-          cmake -S /tmp/stable-diffusion.cpp -B sd-build -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON
-          cmake --build sd-build --config Release --parallel 4
+          if ! test -x sd-build/bin/sd-server; then
+            git clone --depth 1 --recurse-submodules --branch master-1158-b3319c0 https://github.com/leejet/stable-diffusion.cpp /tmp/stable-diffusion.cpp
+            cmake -S /tmp/stable-diffusion.cpp -B sd-build -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON
+            cmake --build sd-build --config Release --parallel 4
+          else
+            echo "SERVER_BUILD_CACHE_HIT=1"
+          fi
           test -x sd-build/bin/sd-server
           sd-build/bin/sd-server --help | head -50
       - name: Cache size and runner memory
