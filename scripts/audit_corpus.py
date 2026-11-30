@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit all acquired corpus texts (Wikisource and BNE), hashes, length and duplicates."""
+"""Audit acquired corpus texts, hashes, length and duplicates across sources."""
 from __future__ import annotations
 import hashlib,json
 from collections import defaultdict
@@ -11,7 +11,7 @@ MIN_CHARS=500
 def main():
     REPORTS.mkdir(parents=True,exist_ok=True)
     records=[]
-    for pattern,key in (("wikisource-*.json","documents"),("bne-*.json","records")):
+    for pattern,key in (("wikisource-*.json","documents"),("bne-*.json","records"),("archive-org-*.json","records")):
         for mp in sorted(MANIFESTS.glob(pattern)):
             try:
                 payload=json.loads(mp.read_text(encoding="utf-8"))
@@ -26,8 +26,7 @@ def main():
         rel=row.get("file",""); path=ROOT/rel; problems=[]
         if not path.is_file():
             problems.append("missing_file"); body=""
-        else:
-            body=path.read_text(encoding="utf-8",errors="replace").strip()
+        else: body=path.read_text(encoding="utf-8",errors="replace").strip()
         chars=len(body)
         digest=hashlib.sha256((body+"\n").encode("utf-8")).hexdigest() if body else None
         if chars<MIN_CHARS: problems.append("too_short")
@@ -43,6 +42,7 @@ def main():
         audited.append({"id":sid,"title":row.get("title"),"author":row.get("author"),
             "file":rel,"characters":chars,"sha256":digest,"source_url":row.get("source_url"),
             "rights_status":row.get("rights_status",row.get("work_rights")),
+            "rights_evidence":row.get("rights_evidence"),
             "philosophical_relation":row.get("philosophical_relation","unclassified"),
             "quality_status":"pending","problems":problems})
     duplicates={h:ids for h,ids in by_hash.items() if len(ids)>1}
@@ -53,9 +53,8 @@ def main():
         if not row["problems"]:
             row["quality_status"]="quality_pass_rights_review_still_required"; quality_pass+=1
     report={"documents_seen":len(audited),"quality_pass":quality_pass,
-      "unique_sha256":len(by_hash),"duplicate_groups":len(duplicates),
-      "minimum_characters":MIN_CHARS,
-      "important":"Quality pass confirms file integrity and minimum text length only. It is not a legal determination or final semantic curation; review rights, OCR quality, subject relevance and fe_personal/adversario_intelectual classification before training.",
+      "unique_sha256":len(by_hash),"duplicate_groups":len(duplicates),"minimum_characters":MIN_CHARS,
+      "important":"Quality pass confirms file integrity and minimum text length only. It is not legal approval, OCR validation or semantic curation. Review rights, translations, edition, OCR quality and fe_personal/adversario_intelectual classification before training.",
       "duplicates":duplicates,"documents":audited}
     out=REPORTS/"latest-audit.json"
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
