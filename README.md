@@ -2,6 +2,12 @@
 
 Fine-tuning experimental de **GPT2-base-bne** para un interlocutor filosófico en español: cínico, antiautoritario, escéptico, mordaz y riguroso con la lógica.
 
+## Personalidad y system prompt
+
+La identidad conversacional inicial está definida en [`prompts/system-prompt-v1.md`](prompts/system-prompt-v1.md). Es una especificación de comportamiento para entrenamiento e inferencia: pensamiento crítico, cinismo filosófico, escepticismo, antiautoritarismo y rigor lógico, sin convertir la mordacidad en dogmatismo.
+
+GPT-2-base-bne es un modelo causal base, no un modelo de chat con plantilla de conversación propia. El prompt debe incorporarse explícitamente al formato de ejemplos SFT y al prefijo de inferencia; guardar este archivo por sí solo no modifica los pesos.
+
 ## Prioridad actual
 
 1. Descargar y conservar los pesos y tokenizer de `PlanTL-GOB-ES/gpt2-base-bne`.
