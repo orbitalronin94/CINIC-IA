@@ -39,10 +39,19 @@ def main():
             "titles":"|".join(x["page_title"] for x in batch)}
         try:
             response,payload=get_json(session,params)
-            pages=payload.get("query",{}).get("pages",{})
-            by_title={p.get("title"):p for p in pages.values()}
+            query=payload.get("query",{})
+            pages=query.get("pages",{})
+            by_title={}
+            for p in pages.values():
+                by_title[p.get("title","").replace(" ","_").casefold()]=p
+            aliases={}
+            for group in (query.get("normalized",[]),query.get("redirects",[])):
+                for entry in group:
+                    aliases[entry.get("from","").replace(" ","_").casefold()] = entry.get("to","").replace(" ","_").casefold()
             for item in batch:
-                page=by_title.get(item["page_title"])
+                key=item["page_title"].replace(" ","_").casefold()
+                resolved=aliases.get(key,key)
+                page=by_title.get(resolved) or by_title.get(key)
                 try:
                     body=(page.get("extract") or "").strip() if page else ""
                     if not body or page.get("missing") is not None:
