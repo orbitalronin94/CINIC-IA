@@ -1,0 +1,30 @@
+name: Validate MARPER game data
+
+on:
+  push:
+    paths:
+      - "game/**"
+      - "art/**"
+      - ".github/workflows/validate-marper-game-data.yml"
+  pull_request:
+    paths:
+      - "game/**"
+      - "art/**"
+      - ".github/workflows/validate-marper-game-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate game data and asset paths
+        run: python game/scripts/validate_data.py
