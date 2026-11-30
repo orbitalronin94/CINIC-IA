@@ -167,7 +167,7 @@ def main() -> None:
             diffusion.seed=seed
             np.random.seed(seed)
             print(f"[{BLOCK_NAME}] {completed}/{total} {category}/{slug} seed={seed}",flush=True)
-            result=context.generate_text_to_image(settings=settings,device="cpu",save_images=False,save_config=False)
+            result=context.generate_text_to_image(settings=settings,device="cpu",save_config=False)
             if not result:
                 raise RuntimeError(f"No image returned for {slug}")
             image=result[0].convert("RGB")
