@@ -113,7 +113,8 @@ Los JPEG originales se conservan como fuentes. JPEG no admite canal alfa. Las co
 
 | Documento | Contenido |
 |---|---|
-| [Catálogo de arte](design/ASSET-CATALOG.md) | Inventario verificado de los JPEG originales en `art/`, con incidencias de nombres y preparación pendiente. |\n| [Dossier de dirección narrativa](design/narrative/MARPER-DOSSIER-DIRECCION-NARRATIVA.md) | Pilares del lore, arco de los cuatro capítulos, personajes nuevos y preparación del guion de escenas. |\n| [12 glosas principales](design/narrative/MARPER-12-GLOSAS-PRINCIPALES.md) | Textos narrativos principales, uno por revelación. |
+| [Catálogo de arte](design/ASSET-CATALOG.md) | Inventario verificado de los JPEG originales en `art/`, con incidencias de nombres y preparación pendiente. |\n| [Dossier de dirección narrativa](design/narrative/MARPER-DOSSIER-DIRECCION-NARRATIVA.md) | Pilares del lore, arco de los cuatro capítulos, personajes nuevos y preparación del guion de escenas. |
+| [Final canónico](design/narrative/MARPER-FINAL-CANONICO.md) | Cierre definitivo: el personaje cierra los ojos y deja la pregunta sin respuesta. |\n| [12 glosas principales](design/narrative/MARPER-12-GLOSAS-PRINCIPALES.md) | Textos narrativos principales, uno por revelación. |
 | [Diálogos de combate](design/narrative/MARPER-DIALOGOS-COMBATE.md) | Banco de frases del Soñador y del Monje. |
 | [Tablas procedurales](design/narrative/MARPER-TABLAS-PROCEDURALES.md) | Plantillas y tablas para variaciones narrativas controladas. |
 | [Especificación visual del torneo](art/spec/MARPER-MD-TORNEO-EXTENSO-V3.md) | Dirección artística y prompts de referencia para la generación de assets. |
