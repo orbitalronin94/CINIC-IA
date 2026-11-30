@@ -145,7 +145,7 @@ def main():
     started = time.time()
     with log_path.open("w",encoding="utf-8") as log:
         proc = subprocess.Popen(
-            ["./bin/sd-server","--model-dir","models","--listen-ip","127.0.0.1",
+            ["./sd-build/bin/sd-server","--model-dir","models","--listen-ip","127.0.0.1",
              "--listen-port","1234","--weight-residency-ttl","-1",
              "--max-pending-jobs","2","--log-level","info"],
             stdout=log,stderr=subprocess.STDOUT,env=env
