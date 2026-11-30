@@ -1,0 +1,30 @@
+name: Prepare transparent character PNGs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image tools
+        run: python -m pip install --upgrade pip pillow numpy opencv-python-headless
+      - name: Convert edge-connected flat backgrounds to alpha
+        run: python scripts/prepare_character_pngs.py
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: marper-character-transparent-pngs
+          path: art/sprites/characters-transparent/
+          if-no-files-found: error
+      - name: Commit PNG copies and audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add art/sprites/characters-transparent/
+          git diff --cached --quiet || git commit -m "Add transparent PNG copies of character sprites"
+          git push
