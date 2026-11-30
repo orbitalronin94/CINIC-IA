@@ -52,12 +52,19 @@ def main():
         # The UNet contains quantized ConvInteger nodes unsupported by the generic CPU EP.
         ort.register_execution_provider_library("openvino_ep",openvino_ep.get_library_path())
         ep_name=openvino_ep.get_ep_name()
-        ov_devices=[d for d in ort.get_ep_devices()
-                    if d.ep_name==ep_name and d.ep_metadata.get("ov_device")=="CPU"]
-        if not ov_devices:
-            raise RuntimeError("OpenVINO CPU execution device was not discovered")
-        so.add_provider_for_devices(ov_devices,{"load_config":json.dumps({"CPU":{"INFERENCE_NUM_THREADS":"4"}})})
-        print("OPENVINO_EP_REGISTERED devices="+str([(d.ep_name,d.ep_metadata) for d in ov_devices]),flush=True)
+        all_devices=ort.get_ep_devices()
+        print("ORT_AVAILABLE_PROVIDERS="+str(ort.get_available_providers()),flush=True)
+        print("ORT_EP_DEVICES="+str([(d.ep_name,d.ep_metadata) for d in all_devices]),flush=True)
+        # Plugin metadata keys vary by release; select by EP name, not a guessed key.
+        ov_devices=[d for d in all_devices if d.ep_name==ep_name]
+        if ov_devices:
+            so.add_provider_for_devices(ov_devices,{"load_config":json.dumps({"CPU":{"INFERENCE_NUM_THREADS":"4"}})})
+            print("OPENVINO_EP_REGISTERED devices="+str([(d.ep_name,d.ep_metadata) for d in ov_devices]),flush=True)
+        elif ep_name in ort.get_available_providers():
+            so.append_execution_provider(ep_name,{"device_type":"CPU","INFERENCE_NUM_THREADS":"4"})
+            print("OPENVINO_EP_REGISTERED via provider fallback="+ep_name,flush=True)
+        else:
+            raise RuntimeError(f"OpenVINO EP unavailable after registration: ep={ep_name}, providers={ort.get_available_providers()}")
         sessions={}
         for name in ("text_encoder","text_encoder_2","unet","vae_decoder"):
             model_path=MODEL_DIR/name/"model.onnx"
