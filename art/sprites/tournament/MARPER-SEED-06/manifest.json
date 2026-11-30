@@ -1,0 +1,344 @@
+{
+  "block": "MARPER-SEED-06",
+  "style_seed_family": "MARPER-SEINEN-CYBERPUNK-01",
+  "model": "gsdf/Counterfeit-V2.5_fp16 + latent-consistency/lcm-lora-sdv1-5",
+  "engine": "FastSD CPU / PyTorch CPU / SD1.5 LCM-LoRA 4-step",
+  "base_seed": 20321130,
+  "style_variant": "hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights",
+  "resolution_generated": "512x512",
+  "resolution_delivered": "1024x1024",
+  "palette": "strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f",
+  "assets": [
+    {
+      "category": "characters",
+      "name": "01_dreamer",
+      "seed": 20321167,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. The Dreamer, 22-year-old dreamed human protagonist and bodyguard: messy dark brown-black medium hair, large worried brown eyes with teal glint, deep purple under-eye circles, small scar through left eyebrow, serious mouth. Black fitted technical high-neck shirt, black cargo trousers with four pockets and parchment knee patches, dark belt with five copper numbered tokens, long dirty parchment cloak to knees with exactly three torn hem breaks and fine copper circuit veins from left shoulder across chest, fallen hood behind, fingerless black gloves with copper knuckles, tall black boots with two copper buckles. Right hand holds a hybrid copper stylus-feather pen with glowing teal tip; rolled parchment at belt; three-token bracelet on left wrist. Full figure, neutral ready stance. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/01_dreamer.png"
+    },
+    {
+      "category": "characters",
+      "name": "02_monk_glossator",
+      "seed": 20321204,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. The 68-year-old Monk Glossator, always seated cross-legged and never standing: black floor-length monastic habit with wide sleeves, parchment patches on right knee and left elbow, copper circuit-embroidered scapular across chest with GLOSA lettering if legible, hood fallen behind shoulders, simple rope belt, long necklace rosary with exactly twelve small copper numbered token discs. Bare feet, sandals placed beside him, ink-stained fingers and copper ring on right index finger. Short grey tonsure hair, three longer grey locks, short unkempt grey beard, tired large brown eyes with teal reflection and deep wrinkles. A translucent parchment hologram floats over his lap with illegible teal code lines and a small seal. Seated pose is mandatory. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/02_monk_glossator.png"
+    },
+    {
+      "category": "characters",
+      "name": "03_prometheus_corrupt",
+      "seed": 20321241,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Corrupted Prometheus, enormous muscular chained titan, waist wrapped only in dirty torn parchment cloth, no armor. Thick black chains with corrupted purple neon links bind raised wrists, torso and ankles and continue beyond frame. Open red wound on right flank reveals a tiny parchment strip with teal code being consumed. Broken flickering copper circuits across torso and arms. Wild tangled hair and beard threaded with copper wires, dilated glowing purple eyes, screaming face. A small shadow-eagle silhouette made of purple glitch pixels hovers behind him, secondary and incomplete. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/03_prometheus_corrupt.png"
+    },
+    {
+      "category": "characters",
+      "name": "04_prometheus_pure",
+      "seed": 20321278,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Purified Prometheus, same recognizable enormous muscular titan body, now free and calm. No chains anywhere. Repaired clean waist cloth with fine gold edge, thin golden scars where chains were, intact copper circuits glowing pure gold, calm golden eyes, closed serene smile, neatly combed hair and beard with a few gold strands. Small warm clean golden flame floating above his open right palm, closed flank wound marked by a round gold seal. Upright peaceful stance. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/04_prometheus_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "05_orpheus_corrupt",
+      "seed": 20321315,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Corrupted Orpheus, slender mythic musician in torn parchment cloak over black tunic and broken sandals. CRITICAL POSE: torso faces forward while head is sharply turned backward over the left shoulder, caught mid-twist, looking behind. Left hand holds a broken dark wood and copper lyre with three snapped strings and dying flickering teal light. Behind him only a partial translucent silhouette of Eurydice made of dissolving teal glitch pixels, one hand reaching out, not a complete second character. Horrified eyes, mouth open mid-song, guilt and fear. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/05_orpheus_corrupt.png"
+    },
+    {
+      "category": "characters",
+      "name": "06_orpheus_pure",
+      "seed": 20321352,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Purified Orpheus, same slender musician identity, but torso AND head face straight forward, looking ahead, never looking back. Repaired complete golden lyre held high with all strings intact, subtle teal and gold glow. No ghost, no second figure, clean empty space behind him. Repaired clean parchment cloak with gold circuits, calm golden eyes and serene peaceful smile. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/06_orpheus_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "07_thor_corrupt",
+      "seed": 20321389,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Corrupted Thor, huge muscular Norse thunder god, aggressive wide-legged stance, right arm raised high holding enormous rectangular dark-metal Mjolnir ready to smash, left fist forward. Thick Megingjord belt and iron Jarngreipr gloves with corrupted purple circuits, torn black cape, no full plate armor. Purple neon cracks like lightning across chest. Hammer is cracked dark metal with purple circuits and a clearly visible engraved dilated eye of Marper on its head. Two faint dying goat silhouettes made of purple glitch behind him. Wild cable-threaded beard, furious purple eyes, shouting. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/07_thor_corrupt.png"
+    },
+    {
+      "category": "characters",
+      "name": "08_thor_pure",
+      "seed": 20321426,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Purified Thor, same huge muscular Norse god, standing upright and calm, rectangular Mjolnir lowered and resting near the ground, never raised. Hammer clean dark metal with soft gold circuits, absolutely no eye symbol, no purple cracks and no sparks. Megingjord belt and iron gloves carry gold circuits. Calm golden eyes and gentle serene smile. No goats or animal silhouettes anywhere. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/08_thor_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "09_fenrir_corrupt",
+      "seed": 20321463,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Corrupted Fenrir, gigantic wolf-shaped shadow, clearly supernatural dream-shadow rather than realistic animal. Black shadow body with broken purple neon cracks and fragmented corrupted circuits, enormous dilated glowing copper eyes, open snarling mouth with glitch distortion and visible fangs. Broken chains hang from neck and paws. Strong readable wolf silhouette, four legs and tail visible. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/09_fenrir_corrupt.png"
+    },
+    {
+      "category": "characters",
+      "name": "10_fenrir_pure",
+      "seed": 20321500,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Purified Fenrir, same gigantic black wolf but clean and loyal, seated calmly with front paws together, no snarl. Smooth black fur with delicate intact golden circuits, calm golden eyes, no chains, no purple glitch. Noble protective companion silhouette. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/10_fenrir_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "11_hades_persephone_corrupt",
+      "seed": 20321537,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Corrupted Hades and Persephone as one paired character composition, both full figures visible. Hades is a dark king with black circuit crown, long black cloak, purple eyes, sad possessive expression and skull-topped scepter. Persephone wears a torn parchment dress and holds a pomegranate with exactly six glowing purple seeds, sad trapped expression. They stand close; Hades grips Persephone's hand while she subtly tries to pull free. The relationship must read as coercive captivity, not romance. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/11_hades_persephone_corrupt.png"
+    },
+    {
+      "category": "characters",
+      "name": "12_hades_persephone_pure",
+      "seed": 20321574,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Purified Hades and Persephone as one paired character composition, both full figures visible side by side and clearly separate. Hades has a gold crown, clean cloak, calm face and lowered open hand, not holding her. Persephone wears a clean parchment-and-gold dress, holds a pomegranate with exactly six golden seeds, and freely chooses to stand beside him with an open relaxed hand. Both serene and liberated. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/12_hades_persephone_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "13_osiris_corrupt",
+      "seed": 20321611,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Corrupted Osiris, Egyptian mummified god visibly divided into fourteen separated body segments, gaps between pieces filled with purple neon corruption, torn bandages with broken purple circuits, sickly green-gold skin visible through cracks. Standing unstable with arms hanging, partially bandaged tired face and closed mouth. Make segmented fourteen-part construction visually clear without gore. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/13_osiris_corrupt.png"
+    },
+    {
+      "category": "characters",
+      "name": "14_osiris_pure",
+      "seed": 20321648,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Purified Osiris, same Egyptian god fully reconstructed into one complete intact body, clean golden bandages, no gaps, golden seals at the joints. Majestic upright pose, arms crossed holding a gold crook and flail, calm golden eyes and serene face. No purple corruption. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/14_osiris_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "15_isis_pure",
+      "seed": 20321685,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Isis, pure Egyptian goddess, tall protective maternal but firm presence, large luminous feathered wings with copper and gold circuit details, white-and-gold dress, copper belt, gold solar-disc crown. Holds a golden ankh in right hand and a scepter in left. Warm protective golden eyes. Only purified form, no corrupted styling. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/15_isis_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "16_maat_pure",
+      "seed": 20321722,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Maat, pure slender tall Egyptian goddess of truth, eyes covered by a clean white blindfold because she sees truth, serene just expression. White-and-gold tunic and a large white ostrich feather on her head. Holds a delicate golden balance scale; one pan contains a small heart, the other a white feather. Calm authoritative posture. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/16_maat_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "17_tsukuyomi_corrupt",
+      "seed": 20321759,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Corrupted Tsukuyomi, pale cold Japanese moon god in torn dark kimono patterned with cracked purple neon lunar phases, visible stain from the corrupted banquet, purple eyes and expression of disgust and guilt. Holds a broken banquet plate with glitching food. Cracked purple lunar halo behind head. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/17_tsukuyomi_corrupt.png"
+    },
+    {
+      "category": "characters",
+      "name": "18_tsukuyomi_pure",
+      "seed": 20321796,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Purified Tsukuyomi, same pale Japanese moon god in clean dark kimono with elegant gold lunar phases, calm golden eyes and peaceful expression. Holds an intact clean banquet plate. Complete unbroken golden lunar halo behind head. No purple glitch or stains. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/18_tsukuyomi_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "19_amaterasu_pure",
+      "seed": 20321833,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Amaterasu, radiant tall Japanese sun goddess, elegant gold kimono with fine solar circuits and a small mirror set into the chest, warm powerful golden eyes and compassionate expression. Holds a brilliant golden solar disc in one hand and a polished mirror in the other. Pure luminous form, controlled light, not overexposed. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/19_amaterasu_pure.png"
+    },
+    {
+      "category": "characters",
+      "name": "20_izanagi_izanami_corrupt",
+      "seed": 20321870,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. Izanagi and Izanami together as one tragic final-boss paired composition, standing back-to-back and not looking at each other. Izanagi is a Japanese god with long spear, dark kimono, sad eyes and guilt, looking forward. Izanami looks backward, wearing torn kimono, one half of her body healthy and the other half dissolving into purple glitch and spectral decay, eyes purple, expression of pain and love. Clear contrasting silhouettes, tragic rather than monstrous. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/20_izanagi_izanami_corrupt.png"
+    },
+    {
+      "category": "characters",
+      "name": "21_marper_fragment",
+      "seed": 20321907,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single isolated full-body character, centered, entire figure visible with generous margins, occupies about 80 percent of square canvas, perfectly flat uniform pure chroma-key magenta background #FF00FF, no floor, no cast shadow, no scenery, no border, no lettering. A partial manifestation of Marper, never a complete humanoid or deity: only two enormous dilated eyes floating deep in darkness and one enormous trembling hand partly entering the frame, plus a few tiny star-like copper token discs. The eyes are unsettling but indifferent, not evil. Black shadow, subtle purple dream distortion, copper rosary hints. Treat as a partial atmospheric entity, not a full body. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/characters/21_marper_fragment.png"
+    },
+    {
+      "category": "objects",
+      "name": "01_dreamer_stylus",
+      "seed": 20321944,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. The Dreamer's hybrid feather-and-digital stylus pen, single inventory prop, elegant copper body, tiny brilliant teal writing tip, a few fine circuit grooves, readable silhouette. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/01_dreamer_stylus.png"
+    },
+    {
+      "category": "objects",
+      "name": "02_monk_hologram_scroll",
+      "seed": 20321981,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. The Monk's floating translucent parchment hologram, curled parchment edges, warm parchment body, delicate illegible teal code lines and glyphs, tiny seal reading REVELACIÓN #XXXXX if possible, no hands or character. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/02_monk_hologram_scroll.png"
+    },
+    {
+      "category": "objects",
+      "name": "03_monk_token_rosary",
+      "seed": 20322018,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. A complete rosary necklace made from exactly twelve small round copper token discs with tiny engraved five-digit marks, connected by dark thread, arranged in a clear loop, each disc individually readable. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/03_monk_token_rosary.png"
+    },
+    {
+      "category": "objects",
+      "name": "04_token_triptych",
+      "seed": 20322055,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. A clean horizontal triptych of three separate circular game tokens with equal spacing: normal copper token, pure gold token, corrupted purple token. Each token has a tiny engraved number, distinct metallic finish, no overlap. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/04_token_triptych.png"
+    },
+    {
+      "category": "objects",
+      "name": "05_pomegranate_pair",
+      "seed": 20322092,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. Two separate pomegranate inventory props side by side: left corrupted pomegranate with exactly six glowing purple seeds visible; right purified pomegranate with exactly six glowing golden seeds visible. Same fruit shape, clear variant contrast. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/05_pomegranate_pair.png"
+    },
+    {
+      "category": "objects",
+      "name": "06_mjolnir_pair",
+      "seed": 20322129,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. Two separate rectangular-headed Mjolnir hammers side by side: left corrupted dark metal with purple cracks and an engraved eye of Marper; right purified clean dark metal with gold circuits and absolutely no eye. No hands. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/06_mjolnir_pair.png"
+    },
+    {
+      "category": "objects",
+      "name": "07_lyre_pair",
+      "seed": 20322166,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. Two separate Orpheus lyres side by side: left broken dark wood and copper with three snapped strings and dying teal glow; right fully repaired gold lyre with all strings intact. No musician. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/07_lyre_pair.png"
+    },
+    {
+      "category": "objects",
+      "name": "08_maat_balance",
+      "seed": 20322203,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. Maat's delicate golden balance scale, one pan holds a small red-gold heart and the other a white feather, elegant Egyptian-inspired details, centered inventory prop. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/08_maat_balance.png"
+    },
+    {
+      "category": "objects",
+      "name": "09_amaterasu_solar_disc",
+      "seed": 20322240,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. A brilliant but controlled golden solar disc, circular mirror-like center, fine radial solar circuits and copper rim, isolated inventory icon. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/09_amaterasu_solar_disc.png"
+    },
+    {
+      "category": "objects",
+      "name": "10_maat_feather",
+      "seed": 20322277,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. One large pristine white ostrich feather with subtle gold shaft details, delicate individual barbs, vertical inventory prop. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/10_maat_feather.png"
+    },
+    {
+      "category": "objects",
+      "name": "11_isis_ankh",
+      "seed": 20322314,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. One elegant golden Egyptian ankh symbol, copper-gold metal, fine circuit engravings, simple readable silhouette. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/11_isis_ankh.png"
+    },
+    {
+      "category": "objects",
+      "name": "12_final_mirror",
+      "seed": 20322351,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. A tall oval final mirror with ornate copper frame, dark reflective glass showing a subtle fragmented reflection of an indistinct small human silhouette, tiny teal glitch lines, no actual person outside mirror. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/12_final_mirror.png"
+    },
+    {
+      "category": "objects",
+      "name": "13_teal_ink_bottle",
+      "seed": 20322388,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. A small glass vial filled with luminous teal ink, dark cork, copper wire collar, clean readable inventory icon. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/13_teal_ink_bottle.png"
+    },
+    {
+      "category": "objects",
+      "name": "14_belladonna_flower",
+      "seed": 20322425,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. A single belladonna flower, deep corrupted purple petals, subtle teal veins and one small copper detail, beautiful but ominous, no text. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/14_belladonna_flower.png"
+    },
+    {
+      "category": "objects",
+      "name": "15_ergot_and_blank_scroll",
+      "seed": 20322462,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. single clean game inventory prop or clearly separated paired/triptych variants, centered, isolated on perfectly flat uniform pure chroma-key magenta #FF00FF background, no floor, no scenery, no border, no lettering except tiny engraved token numerals if possible. Two separate consumable inventory icons side by side: a small dark cornezuelo ergot fungus with purple-brown cap and teal speckles; a tiny blank rolled parchment scroll tied with copper thread. Clear separation. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/objects/15_ergot_and_blank_scroll.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "01_hub_scriptorium",
+      "seed": 20322499,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. The Scriptorium hub: long desks with holographic screens, candles mixed with neon, hanging cables, towering shelves packed with ancient codices, stone floor traced with copper circuits. Keep the central lower floor open for the party. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/01_hub_scriptorium.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "02_hub_cloister",
+      "seed": 20322536,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. The Monastery cloister: stone arches with thin teal neon strips, a small holographic garden, fountain made of flowing code, old benches and quiet sacred atmosphere. Keep the center foreground open. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/02_hub_cloister.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "03_hub_scroll_cell",
+      "seed": 20322573,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. The Cell of Scrolls: small intimate room, one writing desk, walls of softly glowing code, stone bed, bundled cables and scattered parchment, quiet nocturnal mood. Keep the central foreground open. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/03_hub_scroll_cell.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "04_hub_console",
+      "seed": 20322610,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. The Monastery Console chamber: enormous altar-computer, layered screens of abstract code, monastic chairs, copper and teal circuitry embedded into old stone architecture. Keep a broad clear floor in the lower center. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/04_hub_console.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "05_hub_silicon_abbey",
+      "seed": 20322647,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. The Silicon Abbey: futuristic cathedral with tall silicon pillars, stained-glass neon windows, copper and teal light, sacred technological grandeur, clear empty nave floor. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/05_hub_silicon_abbey.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "06_arena_greek",
+      "seed": 20322684,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. Greek myth combat arena: ancient broken marble columns fused with neon circuitry, cracked marble floor with subtle purple fissures, distant classical ruins, dramatic sky, broad empty lower-center combat floor. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/06_arena_greek.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "07_arena_norse",
+      "seed": 20322721,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. Norse myth combat arena: snow-covered stone landscape, enormous Yggdrasil tree in the distance with glowing circuit branches, purple aurora across a cold sky, broad empty lower-center snowfield. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/07_arena_norse.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "08_arena_egyptian",
+      "seed": 20322758,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. Egyptian myth combat arena: ancient temple court, distant pyramids threaded with fine circuits, monumental balance scale silhouette in the background, copper sun haze, broad empty lower-center stone floor. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/08_arena_egyptian.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "09_arena_japanese",
+      "seed": 20322795,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. Japanese myth combat arena: ancient temple and torii gates fused with fine circuitry, separated sun and moon in the sky, restrained teal and gold light with distant purple corruption, broad empty lower-center courtyard. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/09_arena_japanese.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "10_special_final_mirror",
+      "seed": 20322832,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. The final mirror chamber: vast empty silent room, a single enormous oval mirror with ornate copper frame, dark reflective surface with a subtle fragmented dream reflection, almost no furniture, empty floor and oppressive stillness. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/10_special_final_mirror.png"
+    },
+    {
+      "category": "backgrounds",
+      "name": "11_special_marper_dream",
+      "seed": 20322869,
+      "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG art, chibi-seinen design with head-to-body proportion 1:3, large tired expressive eyes, strict limited palette: ink black #0a0a0f, parchment #e8d5a3, copper #c47b3a, teal #00e5c7, corrupted purple #5a2e6b, pure gold #d9a441, blood red #8a2f2f. square environment background plate for a 2D turn-based RPG, no characters, no creatures, no UI, no text, no frame, carefully composed with a clear open central lower area for combatants, rich environmental depth and readable silhouettes. Marper's dream: nearly black infinite background, two enormous dilated eyes far in the distance, tiny stars that are copper token discs, faint purple dream haze and barely visible trembling hand silhouette, no complete body, no characters, no text. hand-painted anime key art, fine brush texture, strong readable shapes, limited highlights. Maintain the exact closed palette and cohesive Marper art direction.",
+      "file": "output/MARPER-SEED-06/backgrounds/11_special_marper_dream.png"
+    }
+  ],
+  "completed_assets": 47,
+  "elapsed_seconds": 2943.23
+}
