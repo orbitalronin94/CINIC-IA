@@ -1,1 +1,3 @@
 MARPER FLUX.2 Klein 4B Q4 CPU V3 FULL TOURNAMENT — 20 seeds x 40 assets = 800 generations. Frozen cached weights: Q4_0 diffusion, Q4_K_S Qwen3, VAE unchanged; no model downloads. Persistent sd-server per seed. Portable SSE4.2 CPU build (GGML_NATIVE=OFF; AVX/AVX2/AVX512 disabled) to prevent SIGILL across heterogeneous GitHub runners. Checksums recorded per seed.
+
+FIX: create models/locks in every seed runner before checksum verification; restore the already-built portable sd-build-generic cache instead of recompiling or downloading model weights.
