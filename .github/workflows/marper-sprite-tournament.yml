@@ -72,7 +72,7 @@ jobs:
           python -m pip install --upgrade pip wheel
           python -m pip install "numpy==1.26.4"
           python -m pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -r fastsdcpu/requirements.txt
+          # FastSD pins ONNX Runtime 1.26.0, which has no published wheel; 1.23.2 is the newest available compatible release.\n          sed -i "s/onnxruntime==1.26.0/onnxruntime==1.23.2/" fastsdcpu/requirements.txt\n          python -m pip install -r fastsdcpu/requirements.txt
 
       - name: Generate all 47 assets for this seed
         run: python scripts/marper_sprite_tournament.py
