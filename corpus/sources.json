@@ -512,6 +512,90 @@
       "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
       "download": true,
       "philosophical_relation": "fe_personal"
+    },
+    {
+      "id": "platon_republica_azcarate_1872",
+      "title": "La República o El Estado",
+      "author": "Platón",
+      "translator": "Patricio de Azcárate",
+      "publication_year": 1872,
+      "source": "Wikisource",
+      "page_title": "República (Platón)",
+      "url": "https://es.wikisource.org/wiki/Rep%C3%BAblica_(Plat%C3%B3n)",
+      "domain": "es.wikisource.org",
+      "category": [
+        "filosofía_política",
+        "justicia",
+        "estado",
+        "idealismo"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Traducción de Patricio de Azcárate (1800–1886), edición de 1872. La ficha de Wikisource identifica traductor y tomo histórico; conservar atribución y edición.",
+      "download": true,
+      "philosophical_relation": "adversario_intelectual"
+    },
+    {
+      "id": "rousseau_contrato_social_1819",
+      "title": "El contrato social, o principios del derecho político",
+      "author": "Jean-Jacques Rousseau",
+      "translator": "Traducción española anónima, edición de 1819",
+      "publication_year": 1819,
+      "source": "Wikisource",
+      "page_title": "El contrato social (1819)",
+      "url": "https://es.wikisource.org/wiki/El_contrato_social_(1819)",
+      "domain": "es.wikisource.org",
+      "category": [
+        "filosofía_política",
+        "contrato_social",
+        "soberanía",
+        "democracia"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Edición española de 1819 catalogada en Wikisource; traductor no identificado en la ficha. Por antigüedad de la edición y anonimato, se considera candidata a dominio público; revisar escaneo y metadatos antes de congelar corpus.",
+      "download": true,
+      "philosophical_relation": "adversario_intelectual"
+    },
+    {
+      "id": "balmes_el_criterio",
+      "title": "El criterio",
+      "author": "Jaime Balmes",
+      "translator": null,
+      "publication_year": 1845,
+      "source": "Wikisource",
+      "page_title": "El criterio",
+      "url": "https://es.wikisource.org/wiki/El_criterio",
+      "domain": "es.wikisource.org",
+      "category": [
+        "lógica",
+        "epistemología",
+        "pensamiento_crítico",
+        "argumentación"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Obra original en español de Jaime Balmes (1810–1848), dominio público. Aunque no es un adversario en todos los temas, se clasifica como interlocutor crítico para estudiar epistemología, testimonio y lógica.",
+      "download": true,
+      "philosophical_relation": "adversario_intelectual"
+    },
+    {
+      "id": "donoso_cortes_discurso_dictadura",
+      "title": "Discurso sobre la dictadura",
+      "author": "Juan Donoso Cortés",
+      "translator": null,
+      "publication_year": 1849,
+      "source": "Wikisource",
+      "page_title": "Discurso sobre la dictadura",
+      "url": "https://es.wikisource.org/wiki/Discurso_sobre_la_dictadura",
+      "domain": "es.wikisource.org",
+      "category": [
+        "autoritarismo",
+        "filosofía_política",
+        "soberanía",
+        "teoría_del_estado"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Discurso original en español de Juan Donoso Cortés (1809–1853), dominio público. Documento especialmente útil para estudiar y refutar la justificación de la dictadura.",
+      "download": true,
+      "philosophical_relation": "adversario_intelectual"
     }
   ],
   "philosophical_relation_policy": {
@@ -564,7 +648,7 @@
       {
         "author": "Platón",
         "relation": "adversario_intelectual",
-        "note": "Idealismo, autoridad política y orden de la polis; estudiar diálogos originales."
+        "note": "Idealismo, autoridad política y orden de la polis; estudiar diálogos originales. Ya incorporado al manifiesto con textos fuente."
       },
       {
         "author": "Thomas Hobbes",
@@ -574,7 +658,7 @@
       {
         "author": "Jean-Jacques Rousseau",
         "relation": "adversario_intelectual",
-        "note": "Voluntad general, soberanía popular y legitimidad política; adversario para debate, no simplificación."
+        "note": "Voluntad general, soberanía popular y legitimidad política; adversario para debate, no simplificación. Ya incorporado al manifiesto con textos fuente."
       },
       {
         "author": "Georg Wilhelm Friedrich Hegel",
