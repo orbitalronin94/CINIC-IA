@@ -143,6 +143,7 @@ def main():
     env.setdefault("OMP_NUM_THREADS","4")
     env.setdefault("OPENBLAS_NUM_THREADS","4")
     started = time.time()
+    model_configured = False
     with log_path.open("w",encoding="utf-8") as log:
         proc = subprocess.Popen(
             ["./sd-build/bin/sd-server","--model-dir","models","--listen-ip","127.0.0.1",
@@ -166,8 +167,9 @@ def main():
                 error = None
                 for attempt in (1,2):
                     try:
-                        raw = generate_one(prompt,seed,first=(i==1))
+                        raw = generate_one(prompt,seed,first=(not model_configured))
                         target.write_bytes(raw)
+                        model_configured = True
                         with Image.open(target) as im:
                             im.verify()
                         error = None
