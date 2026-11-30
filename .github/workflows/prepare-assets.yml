@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/discover_wikisource.py"
       - "scripts/discover_bne.py"
+      - "scripts/download_bne.py"
       - "scripts/discover_gutenberg.py"
       - "scripts/audit_corpus.py"
       - "corpus/source-registry.json"
@@ -42,6 +43,9 @@ jobs:
         run: python scripts/discover_wikisource.py
       - name: Discover BNE public-domain philosophy and political thought records
         run: python scripts/discover_bne.py
+      - name: Download curated OCR texts from BNE public-domain collection
+        continue-on-error: true
+        run: python scripts/download_bne.py
       - name: Discover Spanish Project Gutenberg philosophy and politics records
         run: python scripts/discover_gutenberg.py
       - name: Download explicitly approved sources only
