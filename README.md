@@ -34,7 +34,7 @@ El workflow ejecuta dos trabajos en paralelo:
 - `corpus`: explora categorías filosóficas de Wikisource y genera una cola de candidatos **sin aprobar**; después descarga únicamente las entradas del manifiesto con `download: true` y `rights_status: approved_pd_es`. Los candidatos nunca se convierten automáticamente en documentos aceptados. La cola `corpus/discovery/external-review-queue.json` incorpora registros de la Biblioteca Virtual Miguel de Cervantes y BIVALDI, todos en revisión de derechos. Tras la descarga se ejecuta `scripts/audit_corpus.py`, que informa de textos ausentes/cortos, metadatos incompletos y duplicados; su pase técnico no sustituye la revisión jurídica humana.
 - `model`: descarga el snapshot completo de Hugging Face, incluidos pesos, configuración y tokenizer.
 
-Los resultados se publican como artefactos de Actions. No se guardan pesos binarios ni grandes shards en Git. Los artefactos de Actions tienen retención limitada; el workflow permite reconstruirlos.
+Los textos y manifiestos se publican como artefactos de Actions. No se guardan pesos binarios ni grandes shards en Git. Los artefactos de Actions tienen retención limitada; el workflow permite reconstruirlos. La descarga del modelo permanece bloqueada hasta localizar y verificar el archivo de pesos auténtico.
 
 ## Estructura
 
