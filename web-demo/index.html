@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a12">
+<title>MARPER — Prueba de combate</title>
+<style>
+:root{--ink:#090a12;--panel:#111522eF;--line:#66533c;--paper:#e8d5a3;--copper:#c47b3a;--teal:#00e5c7;--purple:#8d54a8;--gold:#d9a441;--red:#a83d4b}
+*{box-sizing:border-box}body{margin:0;background:#080910;color:var(--paper);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #80613d;background:linear-gradient(180deg,#30251d,#17151a);padding:10px 13px;border-radius:8px;min-height:42px}
+button:hover:not(:disabled){border-color:var(--teal);filter:brightness(1.15)}button:disabled{opacity:.35;cursor:not-allowed}
+button.primary{border-color:var(--teal);color:#cafff5}button.warn{border-color:var(--red)}button.gold{border-color:var(--gold)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(12px,3vw,30px);border-bottom:1px solid #493b30;background:#0d1019}
+.brand{font-family:Georgia,serif;letter-spacing:.18em;color:var(--gold);font-size:19px}.sub{color:#9e9a91;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+main{max-width:1180px;margin:auto;padding:16px;display:grid;gap:12px}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid #514532;padding:5px 9px;border-radius:30px;font-size:12px;color:#cfc1a3;background:#14141b}
+.arena{position:relative;overflow:hidden;border:1px solid #69503a;border-radius:12px;min-height:330px;background:#151322;box-shadow:0 12px 40px #0009}
+.arena-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76}
+.arena:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08091020 0%,#090a12a0 100%);pointer-events:none}
+.arena-label{position:absolute;z-index:2;top:12px;left:14px;font:12px Georgia,serif;letter-spacing:.15em;color:#e8d5a3;text-shadow:0 2px 6px #000}
+.enemy-row,.party-row{position:absolute;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,24px);width:100%}
+.enemy-row{top:42px;height:47%}.party-row{bottom:0;height:47%;align-items:flex-end}
+.unit{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;width:26%;max-width:170px;text-align:center}
+.unit.boss{width:32%;max-width:210px}.unit .sprite{width:100%;height:clamp(112px,24vw,205px);object-fit:contain;filter:drop-shadow(0 8px 6px #000b)}
+.party-row .unit .sprite{height:clamp(125px,25vw,205px)}
+.sprite{display:block}
+.unit-name{font:13px Georgia,serif;color:#f0dfb8;text-shadow:0 2px 5px #000;margin-top:1px}
+.hp{height:7px;width:90%;background:#27232a;border:1px solid #75644c;border-radius:8px;overflow:hidden;margin-top:4px}.hp>i{display:block;height:100%;background:linear-gradient(90deg,#8c293a,#e05b55);width:100%;transition:width .25s}
+.party-row .hp>i{background:linear-gradient(90deg,#167b73,#00e5c7)}
+.unit .tag{font-size:10px;color:#d5b879}
+.card{background:var(--panel);border:1px solid #4d4034;border-radius:10px;padding:12px;backdrop-filter:blur(8px)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.metric{background:#121722;border:1px solid #393d42;border-radius:8px;padding:8px 10px}
+.metric label{display:flex;justify-content:space-between;font-size:11px;color:#b8ad99}.bar{height:8px;background:#292a31;border-radius:8px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:20%;transition:width .2s}.bar.sleep i{background:var(--purple)}.bar.lucid i{background:var(--teal)}.bar.gloss i{background:var(--gold)}
+.controls{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.section-title{font:16px Georgia,serif;color:var(--gold);margin:0 0 9px}
+.action-note{font-size:11px;color:#aaa08d;margin-top:3px;display:block}
+.log{height:154px;overflow:auto;background:#090c13;border:1px solid #383a40;border-radius:8px;padding:9px;font-size:12px;color:#c8c0b0}
+.log p{margin:0 0 6px}.log .good{color:#8ce5ce}.log .bad{color:#e69aa0}.log .story{color:#e2c47f}
+.statusline{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+footer{color:#8e887c;text-align:center;font-size:11px;padding:6px 12px 20px}
+.overlay{position:absolute;z-index:5;inset:0;display:none;align-items:center;justify-content:center;background:#070810d9;padding:18px;text-align:center}.overlay.show{display:flex}.overlay-box{max-width:440px;background:#151722;border:1px solid var(--gold);border-radius:12px;padding:24px}.overlay h2{font:26px Georgia,serif;color:var(--gold)}
+@media(max-width:680px){main{padding:10px}.metrics{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr}.arena{min-height:300px}.enemy-row{top:38px;height:45%}.party-row{height:44%}.unit-name{font-size:11px}.unit .sprite{height:clamp(100px,28vw,150px)}.party-row .unit .sprite{height:clamp(110px,29vw,155px)}header{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">CÓDICE DE MARPER</div><div class="sub">Prueba web · Combate griego</div></div><div class="pill">PROTOTIPO 0.1</div></header>
+<main>
+ <div class="topline"><div><strong>Revelación I — Prometeo</strong><div class="sub">La glosa no explica. La glosa registra.</div></div><div class="pill" id="turnLabel">Turno 1 · Soñador</div></div>
+ <section class="arena" aria-label="Campo de combate">
+  <img class="arena-bg" alt="" src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/backgrounds/06_arena_greek.png">
+  <div class="arena-label">ARENA GRIEGA · SUEÑO DE MARPER</div>
+  <div class="enemy-row">
+   <div class="unit boss" id="unit-boss"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/03_prometheus_corrupt.png"></canvas><div class="unit-name">Prometeo corrupto</div><div class="hp"><i id="hp-boss"></i></div><div class="tag" id="tag-boss">Jefe · 110 PV</div></div>
+   <div class="unit" id="unit-eagle"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/AguilaDePrometeo.jpeg"></canvas><div class="unit-name">Águila sombra</div><div class="hp"><i id="hp-eagle"></i></div><div class="tag" id="tag-eagle">35 PV</div></div>
+   <div class="unit" id="unit-shadow"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/%20EnemigoSombraPeque%C3%B1a.jpeg"></canvas><div class="unit-name">Sombra pequeña</div><div class="hp"><i id="hp-shadow"></i></div><div class="tag" id="tag-shadow">30 PV</div></div>
+  </div>
+  <div class="party-row">
+   <div class="unit" id="unit-dreamer"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/01_dreamer.png"></canvas><div class="unit-name">Soñador</div><div class="hp"><i id="hp-dreamer"></i></div><div class="tag" id="tag-dreamer">100 PV</div></div>
+   <div class="unit" id="unit-monk"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/02_monk_glossator.png"></canvas><div class="unit-name">Monje</div><div class="hp"><i id="hp-monk"></i></div><div class="tag" id="tag-monk">70 PV · Glosador</div></div>
+   <div class="unit" id="unit-summon"><div id="summonPlaceholder" class="pill">Invocación<br>pendiente</div><canvas class="sprite" id="summonSprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/04_prometheus_pure.png" style="display:none"></canvas><div class="unit-name" id="summonName">Prometeo puro</div><div class="hp"><i id="hp-summon"></i></div><div class="tag" id="tag-summon">No invocado</div></div>
+  </div>
+  <div class="overlay" id="endOverlay"><div class="overlay-box"><h2 id="endTitle">Combate terminado</h2><p id="endText"></p><button class="primary" onclick="location.reload()">Volver a empezar</button></div></div>
+ </section>
+ <section class="metrics">
+  <div class="metric"><label><span>SUEÑO</span><b id="sleepText">20 / 100</b></label><div class="bar sleep"><i id="sleepBar"></i></div></div>
+  <div class="metric"><label><span>LUCIDEZ</span><b id="lucidText">20 / 100</b></label><div class="bar lucid"><i id="lucidBar"></i></div></div>
+  <div class="metric"><label><span>GLOSA</span><b id="glossText">0 / 100</b></label><div class="bar gloss"><i id="glossBar"></i></div></div>
+  <div class="metric"><label><span>FICHAS</span><b id="tokensText">5</b></label><div class="sub">Moneda · invocación</div></div>
+ </section>
+ <section class="controls">
+  <div class="card"><h3 class="section-title" id="actionTitle">Turno del Soñador</h3><div class="actions" id="dreamerActions">
+   <button class="primary" onclick="dreamerAction('doubt')">Dudar <span class="action-note">Ataque básico · +5 Glosa</span></button>
+   <button class="warn" onclick="dreamerAction('cut')">Cortar Hilo <span class="action-note">Golpe fuerte · aumenta Sueño</span></button>
+   <button class="gold" onclick="dreamerAction('cover')">Cubrir al Monje <span class="action-note">Recibe por él este turno</span></button>
+  </div>
+  <div class="actions" id="monkActions" style="display:none">
+   <button class="primary" onclick="monkAction('gloss')">Glosar <span class="action-note">+25 Glosa · +5 Lucidez</span></button>
+   <button onclick="monkAction('whisper')">Susurrar <span class="action-note">Cura y reduce Sueño</span></button>
+   <button class="gold" id="summonButton" onclick="monkAction('summon')">Invocar <span class="action-note">100 Glosa · 3 Fichas</span></button>
+   <button onclick="monkAction('regloss')">Re-glosar <span class="action-note">Elimina Corrupción</span></button>
+  </div>
+  <div class="actions" id="summonActions" style="display:none">
+   <button class="primary" onclick="summonAction('fire')">Fuego Devuelto <span class="action-note">Daña a todos los corruptos</span></button>
+   <button onclick="summonAction('foresee')">Prever <span class="action-note">Revela quién atacará al Monje</span></button>
+  </div>
+  <div class="statusline"><span class="pill" id="coverStatus">Cobertura: inactiva</span><span class="pill" id="corruptStatus">Corrupción: 0%</span><span class="pill" id="durationStatus">Invocado: —</span></div>
+  </div>
+  <div class="card"><h3 class="section-title">Crónica del combate</h3><div class="log" id="log" aria-live="polite"><p class="story">El Monje abre el códice. Prometeo todavía lleva las cadenas de Marper.</p><p>El Soñador debe proteger al glosador mientras la página se corrige.</p></div><div class="sub" style="margin-top:8px">Orden: Soñador → Enemigos → Monje → Invocado</div></div>
+ </section>
+ <footer>Prototipo jugable no oficial · Valores de daño y curación provisionales para probar el ritmo; las reglas estructurales proceden de la Biblia de MARPER.</footer>
+</main>
+<script>
+const BASE="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/";
+const S={
+ dreamer:{hp:100,max:100},monk:{hp:70,max:70},
+ boss:{hp:110,max:110,alive:true},eagle:{hp:35,max:35,alive:true},shadow:{hp:30,max:30,alive:true},
+ summon:{hp:55,max:55,active:false,corruption:0,turns:0}
+};
+let sleep=20,lucid=20,gloss=0,tokens=5,round=1,cover=false,foresee=false,monkInterrupted=false,phase="dreamer",finished=false;
+const $=id=>document.getElementById(id);
+function log(msg,kind=""){const p=document.createElement("p");p.textContent=msg;if(kind)p.className=kind;$("log").appendChild(p);$("log").scrollTop=$("log").scrollHeight}
+function clamp(v){return Math.max(0,Math.min(100,v))}
+function setMeter(id,v,max){$(id).style.width=(Math.max(0,v)/max*100)+"%"}
+function update(){
+ $("sleepText").textContent=sleep+" / 100";setMeter("sleepBar",sleep,100);
+ $("lucidText").textContent=lucid+" / 100";setMeter("lucidBar",lucid,100);
+ $("glossText").textContent=gloss+" / 100";setMeter("glossBar",gloss,100);
+ $("tokensText").textContent=tokens;
+ ["dreamer","monk","boss","eagle","shadow","summon"].forEach(k=>{const x=S[k];const bar=$("hp-"+k);if(bar)bar.style.width=(Math.max(0,x.hp)/x.max*100)+"%"});
+ $("tag-dreamer").textContent=S.dreamer.hp+" PV";$("tag-monk").textContent=S.monk.hp+" PV · Glosador";
+ $("tag-boss").textContent=S.boss.alive?S.boss.hp+" PV · Jefe":"Liberado";
+ $("tag-eagle").textContent=S.eagle.alive?S.eagle.hp+" PV":"Derrotada";
+ $("tag-shadow").textContent=S.shadow.alive?S.shadow.hp+" PV":"Disipada";
+ $("summonPlaceholder").style.display=S.summon.active?"none":"block";$("summonSprite").style.display=S.summon.active?"block":"none";
+ $("tag-summon").textContent=S.summon.active?S.summon.hp+" PV": "No invocado";
+ $("corruptStatus").textContent="Corrupción: "+S.summon.corruption+"%";
+ $("durationStatus").textContent="Invocado: "+(S.summon.active?S.summon.turns+" turnos":"—");
+ $("coverStatus").textContent="Cobertura: "+(cover?"activa":"inactiva");
+ $("turnLabel").textContent="Turno "+round+" · "+({dreamer:"Soñador",monk:"Monje",summon:"Invocado"}[phase]||"Enemigos");
+ $("actionTitle").textContent=phase==="dreamer"?"Turno del Soñador":phase==="monk"?"Turno del Monje":"Turno del Invocado";
+ $("dreamerActions").style.display=phase==="dreamer"&&!finished?"grid":"none";
+ $("monkActions").style.display=phase==="monk"&&!finished?"grid":"none";
+ $("summonActions").style.display=phase==="summon"&&!finished?"grid":"none";
+ $("summonButton").disabled=!(gloss>=100&&tokens>=3&&!S.summon.active);
+ if(phase==="monk"){$("summonButton").disabled=!(gloss>=100&&tokens>=3&&!S.summon.active);$("summonActions").style.display="none"}
+ if(phase==="summon"&&!S.summon.active)$("summonActions").style.display="none";
+}
+function changeDream(n){sleep=clamp(sleep+n);if(sleep>=100)end(false,"El Soñador se ha dormido. Marper sigue soñando.");}
+function damage(target,n,source){
+ if(finished)return;
+ const x=S[target];x.hp=Math.max(0,x.hp-n);log(source+" causa "+n+" de daño.", "bad");
+ if(target==="monk"){gloss=Math.max(0,gloss-20);monkInterrupted=true;log("El Monje es interrumpido: −20 Glosa y pierde su acción.","bad");}
+ if(target==="dreamer"||target==="monk")changeDream(3);
+ if(target==="summon"&&S.summon.active){S.summon.corruption=Math.min(100,S.summon.corruption+20);log("La Corrupción del invocado sube a "+S.summon.corruption+"%.","bad");if(S.summon.corruption>=100)corruptSummon();}
+ if((target==="dreamer"&&x.hp<=0)||(target==="monk"&&x.hp<=0)){end(false,target==="monk"?"El Monje ha caído. La glosa queda interrumpida.":"El Soñador ha caído.");}
+ update();
+}
+function heal(target,n){const x=S[target];const old=x.hp;x.hp=Math.min(x.max,x.hp+n);log((target==="monk"?"El Monje":"El Soñador")+" recupera "+(x.hp-old)+" PV.","good")}
+function enemyPhase(){
+ phase="enemy";update();log("Los enemigos responden.");
+ const coverNow=cover;
+ if(S.boss.alive){
+  if(round%3===0){
+   log("Prometeo usa Picotazo del Águila: golpea a todo el equipo.","bad");
+   damage("dreamer",7,"Picotazo del Águila");if(!finished)damage("monk",7,"Picotazo del Águila");if(!finished&&S.summon.active)damage("summon",7,"Picotazo del Águila");
+  }else{
+   const t=coverNow?"dreamer":"monk";damage(t,coverNow?8:7,"Prometeo · cadenas");
+  }
+  if(round%3===0&&S.boss.alive){S.boss.hp=Math.min(S.boss.max,S.boss.hp+12);log("Hígado Regenerado: Prometeo recupera 12 PV.","bad")}
+ }
+ if(!finished&&S.eagle.alive){damage("dreamer",5,"Águila sombra · picotazo")}
+ if(!finished&&S.shadow.alive){damage(coverNow?"dreamer":"monk",4,"Sombra pequeña")}
+ cover=false;update();
+}
+function nextAfterDreamer(){if(finished)return;enemyPhase();if(finished)return;phase="monk";if(monkInterrupted){monkInterrupted=false;log("El Monje no puede actuar este turno.","bad");afterMonk();}else update()}
+function dreamerAction(a){
+ if(phase!=="dreamer"||finished)return;
+ if(a==="doubt"){const target=chooseEnemy();if(!target)return;hitEnemy(target,12,"Dudar");gloss=clamp(gloss+5);log("Dudar: +5 Glosa.");}
+ if(a==="cut"){const target=chooseEnemy();if(!target)return;hitEnemy(target,25,"Cortar Hilo");changeDream(10);log("Cortar Hilo aumenta el Sueño.");}
+ if(a==="cover"){cover=true;log("El Soñador se interpone. Los ataques dirigidos al Monje irán contra él.","good");}
+ nextAfterDreamer();update();
+}
+function chooseEnemy(){const keys=["boss","eagle","shadow"].filter(k=>S[k].alive);if(!keys.length)return null;return keys[0]}
+function hitEnemy(k,n,move){S[k].hp=Math.max(0,S[k].hp-n);log(move+" golpea a "+({boss:"Prometeo",eagle:"el Águila",shadow:"la Sombra"}[k])+" ("+n+" daño).","good");if(S[k].hp===0){S[k].alive=false;log(({boss:"Prometeo cae. Las cadenas se aflojan.",eagle:"El Águila se deshace en píxeles morados.",shadow:"La Sombra pequeña se disipa."})[k],"story")}if(!S.boss.alive&&!S.eagle.alive&&!S.shadow.alive)end(true,"Prometeo ha sido liberado. La glosa queda completada.");update()}
+function monkAction(a){
+ if(phase!=="monk"||finished)return;
+ if(a==="gloss"){gloss=clamp(gloss+25);lucid=clamp(lucid+5);log("El Monje glosa: +25 Glosa y +5 Lucidez.","good")}
+ if(a==="whisper"){heal("dreamer",15);heal("monk",10);changeDream(-15);log("Susurrar calma el sueño.","good")}
+ if(a==="summon"){if(gloss<100||tokens<3||S.summon.active)return;gloss=0;tokens-=3;S.summon.active=true;S.summon.turns=3;log("Prometeo puro responde a la invocación. Coste: 3 Fichas y 100 Glosa.","story");}
+ if(a==="regloss"){if(!S.summon.active){log("No hay invocado que re-glosar.");afterMonk();return}S.summon.corruption=0;log("El Monje re-glosa al invocado. Corrupción a cero.","good")}
+ afterMonk();update();
+}
+function afterMonk(){if(finished)return;if(S.summon.active){phase="summon";update()}else finishRound()}
+function summonAction(a){
+ if(phase!=="summon"||finished||!S.summon.active)return;
+ if(a==="fire"){["boss","eagle","shadow"].forEach(k=>{if(S[k].alive)hitEnemy(k,20,"Fuego Devuelto")});}
+ if(a==="foresee"){foresee=true;const will=cover?"Soñador (cubriendo al Monje)":"Monje";log("Prever: el próximo ataque dirigido al Monje lo recibirá "+will+".","good")}
+ if(finished)return;
+ S.summon.turns--;if(S.summon.turns<=0){S.summon.active=false;log("Prometeo puro se despide: su invocación ha terminado.","story")}
+ finishRound();update();
+}
+function corruptSummon(){log("El invocado alcanza 100% de Corrupción y se vuelve contra el equipo durante un turno.","bad");damage("dreamer",12,"Prometeo corrompido");S.summon.active=false;S.summon.corruption=0;log("El invocado desaparece tras su turno corrupto.","bad")}
+function finishRound(){if(finished)return;round++;phase="dreamer";cover=false;update();if(foresee){log("Prever ya ha cumplido su función.");foresee=false}}
+function end(win,msg){if(finished)return;finished=true;if(win){tokens+=3;log("Victoria: +3 Fichas y glosa completada.","good")}$("endTitle").textContent=win?"MITO LIBERADO":"GAME OVER";$("endText").textContent=msg;$("endOverlay").classList.add("show");$("dreamerActions").style.display="none";$("monkActions").style.display="none";$("summonActions").style.display="none";update()}
+function keyImage(canvas){
+ const src=canvas.dataset.src;const img=new Image();img.crossOrigin="anonymous";
+ img.onload=()=>{const ctx=canvas.getContext("2d",{willReadFrequently:true});const w=img.naturalWidth,h=img.naturalHeight;canvas.width=w;canvas.height=h;ctx.drawImage(img,0,0);try{const frame=ctx.getImageData(0,0,w,h),d=frame.data;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];if(r>175&&b>145&&r>g*1.55&&b>g*1.45){const strength=Math.min(1,(r-g)/150,(b-g)/130);d[i+3]=Math.round(d[i+3]*(1-strength));}}ctx.putImageData(frame,0,0)}catch(e){log("No se pudo aplicar chroma key a un sprite externo.","bad")}};
+ img.onerror=()=>{canvas.style.display="none";log("No se pudo cargar un sprite: "+src.split("/").pop(),"bad")};img.src=src;
+}
+document.querySelectorAll("canvas[data-src]").forEach(keyImage);
+update();
+</script>
+</body></html>
