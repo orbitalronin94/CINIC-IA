@@ -1,0 +1,69 @@
+name: MARPER — import completed sprite batches
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-completed-marper-sprites.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download completed seed artifacts
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46441966135
+          name: MARPER-SEED-01
+          path: staging/MARPER-SEED-01
+
+      - name: Download seed 02
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46441966135
+          name: MARPER-SEED-02
+          path: staging/MARPER-SEED-02
+
+      - name: Download seed 03
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46441966135
+          name: MARPER-SEED-03
+          path: staging/MARPER-SEED-03
+
+      - name: Download seed 04
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46441966135
+          name: MARPER-SEED-04
+          path: staging/MARPER-SEED-04
+
+      - name: Commit imported sprite batches
+        run: |
+          set -euo pipefail
+          mkdir -p art/sprites/tournament
+          for seed in 01 02 03 04; do
+            mkdir -p "art/sprites/tournament/MARPER-SEED-${seed}"
+            cp -a "staging/MARPER-SEED-${seed}/." "art/sprites/tournament/MARPER-SEED-${seed}/"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add art/sprites/tournament/MARPER-SEED-01 art/sprites/tournament/MARPER-SEED-02 art/sprites/tournament/MARPER-SEED-03 art/sprites/tournament/MARPER-SEED-04
+          git commit -m "Import completed MARPER sprite seeds 01-04"
+          git push
