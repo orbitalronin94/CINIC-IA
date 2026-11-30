@@ -61,13 +61,14 @@ scripts/
 
 ## Corpus fuente incorporado al manifiesto
 
-El catálogo curado contiene **11 documentos** (9 marcados para descarga automática y 2 pendientes de revisión de derechos):
+El catálogo curado contiene **25 documentos** (23 marcados para descarga automática y 2 pendientes de revisión de derechos):
 
 - **Bakunin:** [Dios y el Estado](https://es.wikisource.org/wiki/Dios_y_el_Estado), traducción histórica de Ricardo Mella (1894).
 - **Ricardo Mella:** [La ley del número](https://es.wikisource.org/wiki/La_ley_del_n%C3%BAmero), [Organización](https://es.wikisource.org/wiki/Organizaci%C3%B3n) y [Vota, pero escucha](https://es.wikisource.org/wiki/Vota,_pero_escucha).
 - **Rafael Barrett:** [La antinomia y la probabilidad](https://es.wikisource.org/wiki/La_antinomia_y_la_probabilidad) y [La esclavitud y el estado](https://es.wikisource.org/wiki/La_esclavitud_y_el_estado).
 - **Teresa Claramunt:** [La acracia... hará justicia a la mujer](https://es.wikisource.org/wiki/La_acracia..._har%C3%A1_justicia_a_la_mujer) y [En la cárcel](https://es.wikisource.org/wiki/En_la_c%C3%A1rcel).
-- **Manuel González Prada:** [La anarquía](https://es.wikisource.org/wiki/La_anarqu%C3%ADa).
+- **Manuel González Prada:** [La anarquía](https://es.wikisource.org/wiki/La_anarqu%C3%ADa), [El deber anárquico](https://es.wikisource.org/wiki/El_deber_an%C3%A1rquico), [El estado](https://es.wikisource.org/wiki/El_estado_(Manuel_Gonz%C3%A1lez_Prada)), [El individuo](https://es.wikisource.org/wiki/El_individuo), [La autoridad](https://es.wikisource.org/wiki/La_autoridad), [La Comuna de París](https://es.wikisource.org/wiki/La_Comuna_de_Par%C3%ADs) y [Socialismo y anarquía](https://es.wikisource.org/wiki/Socialismo_y_anarqu%C3%ADa).
+- **Rafael Barrett:** [El esfuerzo](https://es.wikisource.org/wiki/El_esfuerzo), [El manicomio](https://es.wikisource.org/wiki/El_manicomio), [El prójimo](https://es.wikisource.org/wiki/El_pr%C3%B3jimo), [El veterano](https://es.wikisource.org/wiki/El_veterano), [Epifonemas](https://es.wikisource.org/wiki/Epifonemas), [La beneficencia](https://es.wikisource.org/wiki/La_beneficencia), [La nueva religión](https://es.wikisource.org/wiki/La_nueva_religi%C3%B3n) y [Mi anarquismo](https://es.wikisource.org/wiki/Mi_anarquismo).
 - **Pendientes de revisión:** [Carta de Malatesta a Luigi Fabbri](https://es.wikisource.org/wiki/Carta_de_Errico_Malatesta_a_Luigi_Fabbri) y [La conquista del pan](https://es.wikisource.org/wiki/La_conquista_del_pan), por derechos de traducción/edición.
 
 Bibliotecas para seguir ampliando la selección:
