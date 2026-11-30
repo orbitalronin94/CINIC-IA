@@ -33,13 +33,14 @@ def main():
       ("backgrounds",catalog.BACKGROUNDS,catalog.COMMON+catalog.BG_RULE,4),
     ]
     total=sum(len(x[1]) for x in groups)
-    report={"model":"latentdivergence/sdxl-lightning-4step-int8","runtime":"Optimum ONNX Runtime CPU",
+    report={"model":"latentdivergence/sdxl-lightning-4step-int8","runtime":"Optimum ONNX Runtime + OpenVINO CPU Execution Provider",
       "steps":4,"guidance_scale":1.0,"scheduler":"EulerDiscreteScheduler / trailing",
       "seed_block":"MARPER-SEED-01","base_seed":20261130+10000,
       "generated_resolution":"1024x1024","delivered_resolution":"1024x1024","assets":[]}
     started=time.time()
     try:
         import onnxruntime as ort
+        import onnxruntime_ep_openvino as openvino_ep
         from optimum.onnxruntime import ORTStableDiffusionXLPipeline
         from transformers import CLIPTokenizer
         from diffusers import EulerDiscreteScheduler
@@ -48,12 +49,21 @@ def main():
         so.intra_op_num_threads=int(os.environ.get("OMP_NUM_THREADS","4"))
         so.inter_op_num_threads=1
         so.graph_optimization_level=ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        # The UNet contains quantized ConvInteger nodes unsupported by the generic CPU EP.
+        ort.register_execution_provider_library("openvino_ep",openvino_ep.get_library_path())
+        ep_name=openvino_ep.get_ep_name()
+        ov_devices=[d for d in ort.get_ep_devices()
+                    if d.ep_name==ep_name and d.ep_metadata.get("ov_device")=="CPU"]
+        if not ov_devices:
+            raise RuntimeError("OpenVINO CPU execution device was not discovered")
+        so.add_provider_for_devices(ov_devices,{"load_config":json.dumps({"CPU":{"INFERENCE_NUM_THREADS":"4"}})})
+        print("OPENVINO_EP_REGISTERED devices="+str([(d.ep_name,d.ep_metadata) for d in ov_devices]),flush=True)
         sessions={}
         for name in ("text_encoder","text_encoder_2","unet","vae_decoder"):
             model_path=MODEL_DIR/name/"model.onnx"
             if not model_path.exists():
                 raise FileNotFoundError(f"Missing ONNX component: {model_path}")
-            sessions[name]=ort.InferenceSession(str(model_path),sess_options=so,providers=["CPUExecutionProvider"])
+            sessions[name]=ort.InferenceSession(str(model_path),sess_options=so)
             print("ONNX_IO "+name+" inputs="+str([(x.name,x.shape,x.type) for x in sessions[name].get_inputs()])+" outputs="+str([(x.name,x.shape,x.type) for x in sessions[name].get_outputs()]),flush=True)
         tokenizer=CLIPTokenizer(vocab_file=str(MODEL_DIR/"tokenizer"/"vocab.json"),
             merges_file=str(MODEL_DIR/"tokenizer"/"merges.txt"),model_max_length=77,
