@@ -2,7 +2,7 @@
 
 **Autoridad:** `MARPER-BIBLIA-COMPLETA.md` (Biblia v1.0).
 **Documentos subordinados:** 12 Glosas principales, Diálogos de combate, Tablas procedurales, especificación visual y este dossier.
-**Propósito:** preparar la conversión del lore en escenas y datos de producción para Godot. No amplía el canon.
+**Propósito:** preparar la conversión del lore en escenas y datos de producción para Godot. No amplía el canon. La presentación de toda la campaña queda además regida por [MARPER-REGLA-DE-CONTRADICCION-GLOBAL.md](MARPER-REGLA-DE-CONTRADICCION-GLOBAL.md), que tiene prioridad sobre cualquier frase de este dossier que parezca confirmar una explicación.
 
 ## 1. Principio rector
 
@@ -34,7 +34,7 @@ El viaje comienza con una injusticia que parece legible: Prometeo encadenado. El
 Thor representa la confianza en la fuerza: golpear lo que no se comprende. Fenrir revela el mecanismo terrible que esa confianza oculta: el miedo encadena aquello que teme y ayuda a fabricar el monstruo. Ragnarok no es un adversario que se pueda vencer, sino el instante en que el sueño de Marper se agita. La corrupción que puede regresar a los invocados destruye la fantasía de una victoria definitiva. El jugador descubre que escapar una vez no significa haber escapado.
 
 **Egipcia — Toda salvación tiene un peso.**
-Osiris aparece fragmentado; reconstruirlo requiere trabajo y glosa, no un gesto milagroso. Isis intenta reunirlo, pero no ve que Marper vuelve a soñarlo dividido: el amor y la reparación también pueden quedar atrapados en una mentira. Maat desplaza el juicio desde los dioses hasta el Soñador. La pregunta ya no es solamente a quién ha liberado, sino qué ha hecho durante el camino y qué decidió no registrar. La aventura se convierte en responsabilidad.
+Osiris aparece fragmentado; reconstruirlo requiere trabajo y glosa, no un gesto milagroso. Isis intenta reunirlo; la reconstrucción y sus resultados admiten lecturas incompatibles. No afirmar que Marper lo divide de nuevo como hecho objetivo: esa puede ser una interpretación, no una explicación confirmada. Maat desplaza el juicio desde los dioses hasta el Soñador. La pregunta ya no es solamente a quién ha liberado, sino qué ha hecho durante el camino y qué decidió no registrar. La aventura se convierte en responsabilidad.
 
 **Japonesa — La salida era una entrada.**
 Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que nada ocurrió. Izanagi e Izanami llevan la historia hasta un origen que no puede convertirse en recompensa: no tienen forma pura, no se unen al grupo y se despiden. El espejo devuelve la pregunta al propio viajero: quizá el Soñador y el Monje también sean parte de aquello que intentan interpretar. La imagen permite esa lectura, pero no la certifica. El camino hacia fuera parece conducir al interior de la identidad; el juego no decide si esa impresión es verdad, error o una glosa incompleta.
@@ -86,7 +86,7 @@ Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que 
 
 - Maat pesa el corazón del Soñador con una pluma: las decisiones de matar sueños sin glosarlos tienen consecuencias.
 - Osiris está dividido en catorce fragmentos. La reconstrucción debe glosarse pieza a pieza; no resolverlo como una curación instantánea.
-- Isis cree que reconstruye a Osiris, pero Marper lo sueña de nuevo dividido. Isis no está corrupta: está engañada; cuando comprende la verdad, se une.
+- Isis cree que reconstruye a Osiris. La campaña puede presentar indicios incompatibles sobre el resultado y sobre lo que ella comprende; no confirmar que Marper lo sueña de nuevo dividido ni convertir a Isis en portavoz de una verdad definitiva.
 - El Monje sufre una interrupción que le hace perder la mitad de la Glosa. El Soñador debe cubrirlo dos turnos seguidos sin atacar.
 - El capítulo pregunta qué significa reparar, no solo ganar.
 
@@ -97,7 +97,7 @@ Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que 
 - Tsukuyomi y Amaterasu están separados, aunque Sol y Luna pertenecen a un mismo sueño. El plato roto y la muerte de Uke Mochi no se borran con una reconciliación fácil.
 - Amaterasu no tiene forma corrupta: su conflicto es no querer ver a su hermano. Tsukuyomi puro puede separar Sol y Luna; Amaterasu pura cura Sueño y refleja ataques.
 - Izanagi e Izanami son el encuentro más triste. No tienen forma pura, no son invocables y no se quedan como aliados. Al liberarlos se despiden y se van.
-- El espejo produce una anomalía que permite sospechar que el Monje y el Soñador podrían formar parte del mismo sueño que intentan comprender. No demuestra quién los sueña ni confirma que Marper exista.
+- El espejo puede sugerir que el Monje y el Soñador forman parte del mismo sueño que intentan comprender, pero también debe admitir otras lecturas. No demuestra quién los sueña ni confirma o refuta que Marper exista.
 - El giro debe prepararse mediante reflejos, dobles, repeticiones de frases y encuadres; no explicar antes de tiempo la interpretación que el espejo hará posible.
 
 ### Final — Cerrar los ojos
