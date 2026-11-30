@@ -39,7 +39,7 @@ Osiris aparece fragmentado; reconstruirlo requiere trabajo y glosa, no un gesto 
 **Japonesa — La salida era una entrada.**
 Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que nada ocurrió. Izanagi e Izanami llevan la historia hasta un origen que no puede convertirse en recompensa: no tienen forma pura, no se unen al grupo y se despiden. El espejo devuelve la pregunta al propio viajero: quizá el Soñador y el Monje también sean parte de aquello que intentan interpretar. La imagen permite esa lectura, pero no la certifica. El camino hacia fuera parece conducir al interior de la identidad; el juego no decide si esa impresión es verdad, error o una glosa incompleta.
 
-**La inversión trágica:** al principio, el Soñador protege al Monje para que ambos puedan liberar a otros. Al final, la posibilidad de liberar al Monje exige que el Soñador acepte ser glosado y desaparecer. La campaña pasa de salvar a los demás a consentir que la propia existencia sea registrada y sacrificada.
+**La inversión trágica:** al principio, el Soñador protege al Monje para que pueda registrar las historias de otros. Al final, el Soñador cierra los ojos y la pregunta alcanza su propia identidad. El juego no muestra que sea glosado, sacrificado ni borrado: deja abierta la duda de quién es y de qué ocurrirá al despertar.
 
 ### Cómo contar esta progresión sin explicarla
 
