@@ -53,7 +53,7 @@ def load_assets():
         if blocks:
             cat = "characters" if section <= 13 else ("enemies" if section == 14 else ("objects" if section == 15 else "backgrounds"))
             raw_prompt = blocks[0].strip()
-            parts = re.split(r"(?im)^\\s*Negative:\\s*", raw_prompt, maxsplit=1)
+            parts = re.split(r"(?im)^\s*Negative:\s*", raw_prompt, maxsplit=1)
             positive = parts[0].strip()
             negative = parts[1].strip() if len(parts) > 1 else "worst quality, low quality, blurry, jpeg artifacts, text, watermark, signature, extra arms, extra legs, deformed hands"
             assets.append({"category": cat, "name": slug(h), "heading": h, "prompt": positive, "negative_prompt": negative})
@@ -94,7 +94,7 @@ def generate_one(prompt, negative_prompt, seed, first):
         "seed": seed,
         "batch_count": 1,
         "sample_params": {
-            "scheduler": "discrete",
+            "scheduler": "sgm_uniform",
             "sample_method": "euler",
             "sample_steps": 8,
             "guidance": {"txt_cfg": 1.0}
@@ -141,15 +141,16 @@ def main():
     for c in ("characters","enemies","objects","backgrounds","contact-sheets"):
         (OUT/c).mkdir(parents=True,exist_ok=True)
     assets = load_assets()
-    model_files = [Path("models/diffusion_models/anima-turbo-v1.1-Q4_0.gguf"), Path("models/text_encoders/Qwen3-0.6B-Base.Q8_0.gguf"), Path("models/vae/qwen_image_vae.safetensors")]
+    model_files = [Path("anima-models/diffusion_models/anima-turbo-v1.1-Q4_0.gguf"), Path("anima-models/text_encoders/Qwen3-0.6B-Base.Q8_0.gguf"), Path("anima-models/vae/qwen_image_vae.safetensors")]
     model_sha256 = {str(p): sha256_file(p) for p in model_files}
     manifest = {
         "tournament":"MARPER Anima Turbo 1.1 CPU persistent-server V3",
         "seed_block":BLOCK,"base_seed":BASE,
         "model":"Anima Turbo 1.1 2B GGUF Q4_0",
         "text_encoder":"Qwen3-0.6B-Base Q8_0 GGUF","vae":"qwen_image_vae.safetensors",
-        "model_sha256":model_sha256,"model_snapshot":"anima-turbo-v1.1-q4-frozen-cache-v1",
+        "model_sha256":model_sha256,"model_snapshot":"JoyFusionAI/gguf-anima + JoyFusionAI/gguf-components (pinned by SHA256)",
         "engine":"stable-diffusion.cpp sd-server native async API",
+        "model_license":"CircleStone Labs Non-Commercial License v1.2; non-commercial use only",
         "cpu_build":"portable x86_64 baseline; GGML_NATIVE=OFF; AVX/AVX2/AVX512 disabled",
         "model_load_policy":"one persistent server process; weight residency TTL disabled (-1)",
         "spec":str(SPEC),"style_seed":STYLE,"resolution":"512x512 native",
@@ -163,7 +164,7 @@ def main():
     model_configured = False
     with log_path.open("w",encoding="utf-8") as log:
         proc = subprocess.Popen(
-            ["./sd-build-generic/bin/sd-server","--model-dir","models","--listen-ip","127.0.0.1",
+            ["./sd-build-generic/bin/sd-server","--model-dir","anima-models","--listen-ip","127.0.0.1",
              "--listen-port","1234","--weight-residency-ttl","-1",
              "--max-pending-jobs","2","--log-level","info"],
             stdout=log,stderr=subprocess.STDOUT,env=env
