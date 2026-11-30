@@ -100,6 +100,8 @@ jobs:
           test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf
           test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf
           test -s models/vae/flux2-vae.safetensors
+          # The model cache predates this lock file; create its directory in every matrix runner.
+          mkdir -p models/locks
           test -s models/locks/MARPER-FLUX2-KLEIN-Q4.sha256 || sha256sum models/diffusion_models/flux-2-klein-4b-q4_0.gguf models/text_encoders/Qwen3-4B-Q4_K_S.gguf models/vae/flux2-vae.safetensors > models/locks/MARPER-FLUX2-KLEIN-Q4.sha256
           sha256sum -c models/locks/MARPER-FLUX2-KLEIN-Q4.sha256
           free -h
