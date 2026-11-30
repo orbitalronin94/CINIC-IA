@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: marper-sprite-tournament-${{ github.ref }}
@@ -79,6 +79,38 @@ jobs:
 
       - name: Generate all 47 assets for this seed
         run: python scripts/marper_sprite_tournament.py
+
+      - name: Publish seed sprites into repository
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          DEST="art/sprites/tournament/MARPER-SEED-${SEED_BLOCK}"
+          mkdir -p "$DEST"
+          cp -a "output/MARPER-SEED-${SEED_BLOCK}/." "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Add MARPER sprite batch SEED-${SEED_BLOCK}" || {
+            echo "No changes to publish"
+            exit 0
+          }
+          # Matrix jobs publish concurrently; rebase and retry to avoid lost updates.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$TARGET_BRANCH"
+            git rebase "origin/$TARGET_BRANCH"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              echo "Published $DEST"
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying after refreshing branch"
+            git rebase --abort || true
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish $DEST after retries"
+          exit 1
 
       - name: Upload seed block
         if: always()
