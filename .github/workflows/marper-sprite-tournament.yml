@@ -1,11 +1,6 @@
 name: MARPER — 20-seed SDXL-Lightning sprite tournament
 
 on:
-  # Push trigger is a dedicated marker so workflow and script edits can be committed
-  # before starting the expensive 20-run matrix.
-  push:
-    paths:
-      - ".github/workflows/dispatch-marper-lightning.txt"
   workflow_dispatch:
 
 permissions:
