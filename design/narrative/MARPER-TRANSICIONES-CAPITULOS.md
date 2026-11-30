@@ -111,28 +111,25 @@ La anomalía del reflejo se repite en momentos posteriores, cada vez con mayor c
 
 **Evitar:** revelar que el Soñador y el Monje son soñados antes del momento establecido; convertir el reflejo en un personaje; introducir una entidad que los persiga; hacer que Maat anuncie el giro.
 
-## 6. Umbral final — Japón ante el espejo
-**Subtexto:** el camino hacia fuera quizá conduce más adentro, aunque nadie pueda demostrarlo.
+## 6. Umbral final — Cerrar los ojos
+**Subtexto:** la pregunta alcanza a quien la estaba viviendo, pero no obtiene respuesta.
 
-Esta no es una quinta mitología ni un epílogo explicativo. Es la consecuencia de la ambigüedad que deja la última secuencia japonesa.
+El espejo japonés puede dejar abierta la posibilidad de que el Soñador y el Monje formen parte del mismo sueño que intentan comprender. No demuestra quién los sueña ni confirma que Marper exista. Después de esa ambigüedad no debe llegar una explicación.
 
-### Preparación dentro del capítulo
-- Repetir encuadres ya vistos en Grecia, Nórdica y Egipto, pero con los protagonistas colocados donde antes estaba un mito o una figura observada.
-- Recuperar una frase anterior en un contexto distinto, sin subrayarla. La frase debe conservar su sentido literal y adquirir otro al recordarla.
-- En el encuentro de Izanagi e Izanami, respetar la despedida: no convertir su marcha en una falsa derrota, una promesa de regreso o una recompensa aplazada.
-- Después de su partida, dejar un vacío real en la composición. No rellenarlo inmediatamente con diálogo.
+### Secuencia final canónica
 
-### Ambigüedad del espejo
-- El espejo no debe aparecer como un artefacto mágico recién descubierto que explica la cosmología.
-- La puesta en escena debe hacer que el jugador reconozca retrospectivamente los reflejos imperfectos, los dobles y las repeticiones.
-- El espejo puede hacer pensar que el Soñador y el Monje también son soñados, o que Marper sueña que es ambos. Ninguna imagen, frase o documento confirma esa lectura; tampoco debe aparecer una explicación que la descarte.
-- Marper no aparece, ni siquiera como reflejo, sombra, rostro, voz o figura parcial. No hay plano de reacción suyo ni corte a un supuesto exterior del sueño.
-- El Monje no debe saberlo todo de antemano. Su respuesta nace de lo que acaba de registrar y debe conservar el carácter de interpretación, no de revelación objetiva.
-- El Soñador pasa de proteger al Monje para que escriba sobre otros a aceptar que el Monje lo glos(e) a él.
+- El último encuentro y la despedida de Izanagi e Izanami concluyen sin una revelación adicional.
+- El personaje permanece en silencio. No se introduce una nueva amenaza ni un último combate.
+- Cierra lentamente los ojos.
+- En negro, aparece o se escucha una única pregunta: «¿Y si Marper soy yo…? ¿Seguiré aquí cuando despierte?»
+- La pregunta queda sin respuesta. Corte a créditos.
 
-**Lo que debe sentir el jugador:** «La historia no ha cambiado de tema: la pregunta ha llegado hasta quien la estaba viviendo».
+La elipsis es parte esencial del cierre. No añadir epílogo, escena postcréditos, voz, silueta, reflejo, ojos, sombra ni cualquier otra aparición atribuible a Marper. Tampoco introducir una segunda frase que interprete la primera.
 
-**Evitar:** explicar o confirmar la recursión; convertir a Marper en personaje o villano consciente; presentar la desaparición del Soñador como una victoria limpia y sin pérdida; tratar el final secreto como una broma o un simple extra.
+**Lo que debe sentir el jugador:** «He llegado al final y, aun así, no sé quién estaba soñando».
+
+**Evitar:** confirmar o desmentir la teoría; explicar el espejo; convertir la pregunta en una elección; mostrar qué ocurre al despertar; sugerir que el jugador ha encontrado una respuesta secreta.
+
 
 ## 7. Evolución silenciosa de los protagonistas
 
