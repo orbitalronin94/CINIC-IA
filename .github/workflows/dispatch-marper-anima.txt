@@ -1,0 +1,6 @@
+# Trigger: MARPER Anima Turbo 1.1 Q4 — full V3 tournament
+# 20 independent seed jobs × 40 assets = 800 images.
+# Reuses the existing portable stable-diffusion.cpp sd-server build cache.
+# Downloads the smaller Anima model bundle once, then caches it for all matrix jobs.
+# Native 512x512; Euler + sgm_uniform; 8 steps; CFG 1.0.
+# Outputs: art/sprites/anima-turbo-v3/MARPER-SEED-XX/
