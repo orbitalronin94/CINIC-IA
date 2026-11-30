@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - "scripts/discover_wikisource.py"
+      - "scripts/discover_bne.py"
+      - "scripts/audit_corpus.py"
+      - "corpus/source-registry.json"
       - "scripts/download_corpus.py"
       - "corpus/sources.json"
       - ".github/workflows/prepare-assets.yml"
@@ -36,8 +39,13 @@ jobs:
         run: pip install -r requirements-download.txt
       - name: Discover Spanish Wikisource candidates (not auto-approved)
         run: python scripts/discover_wikisource.py
+      - name: Discover BNE public-domain philosophy and political thought records
+        run: python scripts/discover_bne.py
       - name: Download explicitly approved sources only
         run: python scripts/download_corpus.py
+      - name: Audit downloaded text integrity, provenance and duplicates
+        if: always()
+        run: python scripts/audit_corpus.py
       - name: Upload source texts, candidate queue and provenance
         if: always()
         uses: actions/upload-artifact@v4
@@ -47,6 +55,7 @@ jobs:
             corpus/raw/
             corpus/manifests/
             corpus/discovery/
+            corpus/audit/
           if-no-files-found: warn
           retention-days: 90
 
