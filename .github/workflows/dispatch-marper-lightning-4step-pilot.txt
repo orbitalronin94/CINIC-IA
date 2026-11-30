@@ -1,0 +1,1 @@
+SDXL-Lightning 4-step INT8 CPU pilot — 5 images only. Model: latentdivergence/sdxl-lightning-4step-int8. ONNX Runtime CPU, Euler trailing, 4 steps, 512x512. Do not start the 800-image tournament until speed and quality are reviewed.
