@@ -17,13 +17,13 @@ ARENAS=[
 def slug(s):
  return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')[:70]
 def load_assets():
- text=SPEC.read_text(encoding='utf-8'); heads=list(re.finditer(r'(?m)^###\\s+(.+)$',text)); assets=[]
+ text=SPEC.read_text(encoding='utf-8'); heads=list(re.finditer(r'(?m)^###\s+(.+)$',text)); assets=[]
  for i,m in enumerate(heads):
   h=m.group(1).strip(); start=m.end(); end=heads[i+1].start() if i+1<len(heads) else len(text); chunk=text[start:end]
-  section=int(h.split('.')[0]) if re.match(r'\\d+\\.',h) else 0
-  keep=(section<=13 and 'Prompt' in h) or section in (14,15) or (section==16 and bool(re.match(r'16\\.[1-5]\\b',h)))
+  section=int(h.split('.')[0]) if re.match(r'\d+\.',h) else 0
+  keep=(section<=13 and 'Prompt' in h) or section in (14,15) or (section==16 and bool(re.match(r'16\.[1-5]\b',h)))
   if not keep: continue
-  blocks=re.findall(r'```\\s*\\n(.*?)\\n```',chunk,re.S)
+  blocks=re.findall(r'```\s*\n(.*?)\n```',chunk,re.S)
   if blocks:
    cat='characters' if section<=13 else ('enemies' if section==14 else ('objects' if section==15 else 'backgrounds'))
    assets.append({'category':cat,'name':slug(h),'heading':h,'prompt':blocks[0].strip()})
@@ -41,9 +41,9 @@ def main():
  assets=load_assets(); manifest={'tournament':'MARPER FLUX.2 Klein 4B CPU','seed_block':BLOCK,'base_seed':BASE,'model':'FLUX.2 Klein 4B GGUF q4_0','text_encoder':'Qwen3-4B Q4_K_S GGUF','vae':'flux2-vae.safetensors','engine':'stable-diffusion.cpp sd-cli CPU','spec':str(SPEC),'style_seed':STYLE,'resolution':'512x512','steps':4,'cfg':1.0,'assets':[]}; started=time.time()
  for i,a in enumerate(assets,1):
   seed=BASE+i*7919; prompt=a['prompt']
-  if a['category'] in ('characters','enemies','objects'): prompt+='\\nOn a perfectly flat, uniform, solid magenta (#FF00FF) background, no shadow, no floor, no props, no ground line.'
-  else: prompt+='\\nNo characters, no people, no creatures, no text. Wide environment composition with empty center.'
-  prompt+='\\n'+PALETTE+' Maintain exact MARPER Gothic Seinen Cyberpunk visual identity.'
+  if a['category'] in ('characters','enemies','objects'): prompt+='\nOn a perfectly flat, uniform, solid magenta (#FF00FF) background, no shadow, no floor, no props, no ground line.'
+  else: prompt+='\nNo characters, no people, no creatures, no text. Wide environment composition with empty center.'
+  prompt+='\n'+PALETTE+' Maintain exact MARPER Gothic Seinen Cyberpunk visual identity.'
   target=OUT/a['category']/f"{i:02d}_{a['name']}.png"
   cmd=['./bin/sd-cli','--diffusion-model',str(MODEL),'--llm',str(LLM),'--vae',str(VAE),'-p',prompt,'--cfg-scale','1.0','--steps','4','--diffusion-fa','-W','512','-H','512','-s',str(seed),'-t',os.environ.get('OMP_NUM_THREADS','4'),'-o',str(target)]
   print(f"[{BLOCK:02d}] {i}/40 {a['category']}/{a['name']} seed={seed}",flush=True); subprocess.run(cmd,check=True)
@@ -55,6 +55,6 @@ def main():
   contact(sorted((OUT/c).glob('*.png')),OUT/'contact-sheets'/f'{c}.jpg',3 if c=='characters' else 4)
  manifest['completed_assets']=len(manifest['assets']); manifest['elapsed_seconds']=round(time.time()-started,1)
  (OUT/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
- (OUT/'README.md').write_text(f"# MARPER FLUX.2 Klein — Seed {BLOCK:02d}\\n\\n- Model: FLUX.2 Klein 4B GGUF q4_0\\n- Runtime: stable-diffusion.cpp CPU\\n- Specification: V3\\n- Assets: 40 (20 characters, 3 enemies, 8 objects, 9 backgrounds)\\n- Images: 512x512 native, 1024x1024 delivered\\n- Elapsed seconds: {manifest['elapsed_seconds']}\\n",encoding='utf-8')
+ (OUT/'README.md').write_text(f"# MARPER FLUX.2 Klein — Seed {BLOCK:02d}\n\n- Model: FLUX.2 Klein 4B GGUF q4_0\n- Runtime: stable-diffusion.cpp CPU\n- Specification: V3\n- Assets: 40 (20 characters, 3 enemies, 8 objects, 9 backgrounds)\n- Images: 512x512 native, 1024x1024 delivered\n- Elapsed seconds: {manifest['elapsed_seconds']}\n",encoding='utf-8')
  print(f'TOURNAMENT_SEED_DONE={BLOCK:02d} ASSETS=40 ELAPSED={manifest["elapsed_seconds"]}',flush=True)
 if __name__=='__main__': main()
