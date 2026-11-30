@@ -1,4 +1,4 @@
-name: Prepare model and expand corpus
+name: DIÓGENES — Archive.org corpus acquisition
 
 on:
   workflow_dispatch:
@@ -6,15 +6,9 @@ on:
     branches: [main]
     paths:
       - "scripts/discover_archive_org.py"
-      - "scripts/discover_wikisource.py"
-      - "scripts/discover_bne.py"
-      - "scripts/download_bne.py"
-      - "scripts/discover_gutenberg.py"
       - "scripts/audit_corpus.py"
-      - "corpus/source-registry.json"
-      - "scripts/download_corpus.py"
-      - "corpus/sources.json"
       - ".github/workflows/prepare-assets.yml"
+      - "corpus/source-registry.json"
   schedule:
     - cron: "23 4 * * 1"
 
@@ -22,13 +16,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: cinic-ia-corpus-acquisition-v4
+  group: diogenes-archive-only-v1
   cancel-in-progress: false
 
 jobs:
-  corpus:
-    name: Acquire Spanish philosophical corpus (Internet Archive first)
+  archive-corpus:
+    name: Acquire Spanish philosophical works from Internet Archive only
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     env:
       IA_CANDIDATE_TARGET: "5000"
       IA_DOWNLOAD_LIMIT: "500"
@@ -43,85 +38,21 @@ jobs:
           cache-dependency-path: requirements-download.txt
       - name: Install dependencies
         run: pip install -r requirements-download.txt
-      - name: Discover 5,000 Spanish-language Internet Archive candidates and acquire rights-evidenced texts
-        timeout-minutes: 150
+      - name: Search 5,000 Spanish-language works and download rights-evidenced full texts from Archive.org
+        timeout-minutes: 320
         run: python scripts/discover_archive_org.py
-      - name: Discover BNE public-domain philosophy and political thought records
-        timeout-minutes: 15
-        run: python scripts/discover_bne.py
-      - name: Download curated OCR texts from BNE public-domain collection
-        continue-on-error: true
-        timeout-minutes: 90
-        run: python scripts/download_bne.py
-      - name: Discover Spanish Project Gutenberg philosophy and politics records
-        timeout-minutes: 20
-        run: python scripts/discover_gutenberg.py
-      - name: Download explicitly approved Wikisource sources
-        timeout-minutes: 45
-        run: python scripts/download_corpus.py
-      - name: Discover additional Spanish Wikisource candidates (not auto-approved)
-        continue-on-error: true
-        timeout-minutes: 15
-        run: python scripts/discover_wikisource.py
-      - name: Audit downloaded text integrity, provenance and duplicates
+      - name: Audit Archive.org corpus integrity, provenance and duplicates
         if: always()
         run: python scripts/audit_corpus.py
-      - name: Upload source texts, candidate queue and provenance
+      - name: Upload Archive.org candidates, downloaded texts and audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cinic-ia-corpus-acquisition
+          name: diogenes-archive-org-corpus
           path: |
-            corpus/raw/
-            corpus/manifests/
-            corpus/discovery/
-            corpus/audit/
+            corpus/raw/archive_org/
+            corpus/manifests/archive-org-*.json
+            corpus/discovery/archive-org-candidates.json
+            corpus/audit/latest-audit.json
           if-no-files-found: warn
-          retention-days: 90
-
-  model:
-    if: github.event_name == 'workflow_dispatch'
-    name: Download GPT2-base-bne snapshot
-    runs-on: ubuntu-latest
-    steps:
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install Hugging Face Hub
-        run: pip install "huggingface_hub>=0.27,<1"
-      - name: Download complete model snapshot
-        env:
-          HF_HUB_DISABLE_TELEMETRY: "1"
-        run: |
-          python - <<'PY'
-          import pathlib
-          from huggingface_hub import snapshot_download
-          root = pathlib.Path("artifacts/gpt2-base-bne")
-          snapshot_download(repo_id="PlanTL-GOB-ES/gpt2-base-bne", local_dir=str(root))
-          weights = [p for p in root.rglob("*") if p.is_file() and
-                     (p.name.endswith(".safetensors") or p.name == "pytorch_model.bin")]
-          if not weights or max(p.stat().st_size for p in weights) < 100_000_000:
-              raise SystemExit("Model weights missing/incomplete; refusing to publish a false snapshot.")
-          PY
-      - name: Record snapshot metadata
-        run: |
-          python - <<'PY'
-          import json, pathlib, hashlib
-          root = pathlib.Path("artifacts/gpt2-base-bne")
-          rows = []
-          for p in sorted(root.rglob("*")):
-              if p.is_file():
-                  rows.append({"path": str(p.relative_to(root)), "bytes": p.stat().st_size,
-                               "sha256": hashlib.sha256(p.read_bytes()).hexdigest()})
-          (root / "CINIC-IA-SNAPSHOT-MANIFEST.json").write_text(
-              json.dumps({"repo_id":"PlanTL-GOB-ES/gpt2-base-bne","files":rows}, indent=2) + "\n")
-          print(f"Files: {len(rows)}; bytes: {sum(x['bytes'] for x in rows)}")
-          PY
-      - name: Upload model snapshot
-        uses: actions/upload-artifact@v4
-        with:
-          name: gpt2-base-bne-snapshot
-          path: artifacts/gpt2-base-bne/
-          if-no-files-found: error
           retention-days: 90
