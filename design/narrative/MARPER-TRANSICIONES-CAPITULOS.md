@@ -111,10 +111,10 @@ La anomalía del reflejo se repite en momentos posteriores, cada vez con mayor c
 
 **Evitar:** revelar que el Soñador y el Monje son soñados antes del momento establecido; convertir el reflejo en un personaje; introducir una entidad que los persiga; hacer que Maat anuncie el giro.
 
-## 6. Umbral final — Japón al espejo
-**Subtexto:** el camino hacia fuera siempre fue una entrada más profunda.
+## 6. Umbral final — Japón ante el espejo
+**Subtexto:** el camino hacia fuera quizá conduce más adentro, aunque nadie pueda demostrarlo.
 
-Esta no es una quinta mitología ni un epílogo explicativo. Es la consecuencia de la última revelación japonesa.
+Esta no es una quinta mitología ni un epílogo explicativo. Es la consecuencia de la ambigüedad que deja la última secuencia japonesa.
 
 ### Preparación dentro del capítulo
 - Repetir encuadres ya vistos en Grecia, Nórdica y Egipto, pero con los protagonistas colocados donde antes estaba un mito o una figura observada.
@@ -122,16 +122,17 @@ Esta no es una quinta mitología ni un epílogo explicativo. Es la consecuencia 
 - En el encuentro de Izanagi e Izanami, respetar la despedida: no convertir su marcha en una falsa derrota, una promesa de regreso o una recompensa aplazada.
 - Después de su partida, dejar un vacío real en la composición. No rellenarlo inmediatamente con diálogo.
 
-### Revelación del espejo
+### Ambigüedad del espejo
 - El espejo no debe aparecer como un artefacto mágico recién descubierto que explica la cosmología.
 - La puesta en escena debe hacer que el jugador reconozca retrospectivamente los reflejos imperfectos, los dobles y las repeticiones.
-- Cuando se revele que el Soñador y el Monje también son soñados y que Marper sueña que es ambos, mantener el foco en los dos protagonistas. No cortar a una explicación panorámica de Marper.
-- El Monje no debe saberlo todo de antemano. Su respuesta nace de lo que acaba de registrar.
+- El espejo puede hacer pensar que el Soñador y el Monje también son soñados, o que Marper sueña que es ambos. Ninguna imagen, frase o documento confirma esa lectura; tampoco debe aparecer una explicación que la descarte.
+- Marper no aparece, ni siquiera como reflejo, sombra, rostro, voz o figura parcial. No hay plano de reacción suyo ni corte a un supuesto exterior del sueño.
+- El Monje no debe saberlo todo de antemano. Su respuesta nace de lo que acaba de registrar y debe conservar el carácter de interpretación, no de revelación objetiva.
 - El Soñador pasa de proteger al Monje para que escriba sobre otros a aceptar que el Monje lo glos(e) a él.
 
-**Lo que debe sentir el jugador:** «La historia no ha cambiado de tema: por fin ha llegado hasta quien la estaba viviendo».
+**Lo que debe sentir el jugador:** «La historia no ha cambiado de tema: la pregunta ha llegado hasta quien la estaba viviendo».
 
-**Evitar:** explicar la recursión antes del espejo; convertir a Marper en villano consciente; presentar la desaparición del Soñador como una victoria limpia y sin pérdida; tratar el final secreto como una broma o un simple extra.
+**Evitar:** explicar o confirmar la recursión; convertir a Marper en personaje o villano consciente; presentar la desaparición del Soñador como una victoria limpia y sin pérdida; tratar el final secreto como una broma o un simple extra.
 
 ## 7. Evolución silenciosa de los protagonistas
 
