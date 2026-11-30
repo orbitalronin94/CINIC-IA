@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: marper-flux2-klein-v3-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   prepare-model-cache:
@@ -20,52 +20,45 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - name: Restore shared model and server cache
+      - name: Restore frozen FLUX.2 Klein model cache (no re-download)
         uses: actions/cache@v4
         with:
           path: |
             models
             sd-build
           key: marper-flux2-klein-q4-cpu-server-source-v3-${{ runner.os }}
-      - name: Install download tools
+      - name: Verify frozen model snapshot and record checksums
         run: |
-          sudo apt-get update
-          sudo apt-get install -y curl unzip
-          python -m pip install --upgrade huggingface_hub
-      - name: Download quantized FLUX.2 Klein 4B CPU bundle when cache is cold
-        run: |
-          mkdir -p models/diffusion_models models/text_encoders models/vae
-          if ! test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf || ! test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf || ! test -s models/vae/flux2-vae.safetensors; then
-            mkdir -p /tmp/marper-models
-            hf download manishdashsharma/flux2-klein-4b-gguf \
-              flux-2-klein-4b-q4_0.gguf Qwen3-4B-Q4_K_S.gguf flux2-vae.safetensors \
-              --local-dir /tmp/marper-models
-            install -m 0644 /tmp/marper-models/flux-2-klein-4b-q4_0.gguf models/diffusion_models/
-            install -m 0644 /tmp/marper-models/Qwen3-4B-Q4_K_S.gguf models/text_encoders/
-            install -m 0644 /tmp/marper-models/flux2-vae.safetensors models/vae/
-          else
-            echo "MODEL_CACHE_HIT=1"
-          fi
+          set -euo pipefail
           test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf
           test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf
           test -s models/vae/flux2-vae.safetensors
-          du -h models/*/*
-      - name: Build current stable-diffusion.cpp CPU server with FLUX.2 Klein support when cache is cold
+          mkdir -p models/locks
+          sha256sum models/diffusion_models/flux-2-klein-4b-q4_0.gguf models/text_encoders/Qwen3-4B-Q4_K_S.gguf models/vae/flux2-vae.safetensors | tee models/locks/MARPER-FLUX2-KLEIN-Q4.sha256
+          cat models/locks/MARPER-FLUX2-KLEIN-Q4.sha256
+      - name: Restore portable CPU server build cache
+        uses: actions/cache@v4
+        with:
+          path: sd-build-generic
+          key: marper-sd-server-generic-x86_64-v1-${{ runner.os }}
+      - name: Build portable stable-diffusion.cpp CPU server when cache is cold
         run: |
+          set -euo pipefail
+          sudo apt-get update
           sudo apt-get install -y build-essential cmake pkg-config libwebp-dev libcurl4-openssl-dev
-          if ! test -x sd-build/bin/sd-server; then
+          if ! test -x sd-build-generic/bin/sd-server; then
             git clone --depth 1 --recurse-submodules --branch master-1158-b3319c0 https://github.com/leejet/stable-diffusion.cpp /tmp/stable-diffusion.cpp
-            cmake -S /tmp/stable-diffusion.cpp -B sd-build -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON
-            cmake --build sd-build --config Release --parallel 4
+            SOURCE_DATE_EPOCH=1 cmake -S /tmp/stable-diffusion.cpp -B sd-build-generic -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON -DGGML_NATIVE=OFF -DGGML_SSE42=OFF -DGGML_AVX=OFF -DGGML_AVX2=OFF -DGGML_BMI2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_AVX512=OFF -DGGML_AVX512_VBMI=OFF -DGGML_AVX512_VNNI=OFF -DGGML_AVX512_BF16=OFF
+            cmake --build sd-build-generic --config Release --parallel 4
           else
-            echo "SERVER_BUILD_CACHE_HIT=1"
+            echo "PORTABLE_SERVER_CACHE_HIT=1"
           fi
-          test -x sd-build/bin/sd-server
-          sd-build/bin/sd-server --help | head -50
+          test -x sd-build-generic/bin/sd-server
+          sd-build-generic/bin/sd-server --help | head -50
       - name: Cache size and runner memory
         run: |
           free -h
-          du -sh models sd-build
+          du -sh models sd-build-generic
 
   generate:
     name: V3 seed ${{ matrix.seed }} — 40 assets (one persistent model load)
@@ -87,21 +80,28 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Restore quantized model and persistent server runtime
+      - name: Restore frozen model cache (same exact snapshot for every seed)
         uses: actions/cache@v4
         with:
           path: |
             models
             sd-build
           key: marper-flux2-klein-q4-cpu-server-source-v3-${{ runner.os }}
+      - name: Restore portable CPU server runtime
+        uses: actions/cache@v4
+        with:
+          path: sd-build-generic
+          key: marper-sd-server-generic-x86_64-v1-${{ runner.os }}
       - name: Install runtime libraries and verify model bundle/server
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebp-dev libcurl4-openssl-dev
-          test -x sd-build/bin/sd-server
+          test -x sd-build-generic/bin/sd-server
           test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf
           test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf
           test -s models/vae/flux2-vae.safetensors
+          test -s models/locks/MARPER-FLUX2-KLEIN-Q4.sha256 || sha256sum models/diffusion_models/flux-2-klein-4b-q4_0.gguf models/text_encoders/Qwen3-4B-Q4_K_S.gguf models/vae/flux2-vae.safetensors > models/locks/MARPER-FLUX2-KLEIN-Q4.sha256
+          sha256sum -c models/locks/MARPER-FLUX2-KLEIN-Q4.sha256
           free -h
           df -h .
       - name: Install image tooling
