@@ -4,6 +4,16 @@
   "policy": "A repository or catalogue being open-access does not mean every item is reusable. Only sources with explicit public-domain/reuse evidence may enter automated acquisition. Human review remains mandatory for translations, modern editions, OCR quality and jurisdiction.",
   "sources": [
     {
+      "id": "internet_archive",
+      "name": "Internet Archive — Spanish-language books and texts",
+      "url": "https://archive.org/",
+      "search_api": "https://archive.org/advancedsearch.php",
+      "metadata_api": "https://archive.org/metadata/{identifier}",
+      "license": "Item-level; explicit Public Domain Mark, CC0 or CC BY evidence required for automated acquisition",
+      "rights_policy": "Search metadata is discovery only. Re-check authoritative item metadata before download. Record rights evidence. Translation, edition, author death date, Spanish/EU jurisdiction and OCR still require review; never infer permission from public availability.",
+      "automation": "5,000-candidate discovery; maximum 500 TXT acquisitions per workflow run, gated by explicit item-level reuse evidence"
+    },
+    {
       "id": "bne_digital_public_domain",
       "name": "Biblioteca Nacional de España — BNE Digital, documentos en dominio público",
       "url": "https://datos.gob.es/es/catalogo/ea0019768-biblioteca-digital-documentos-en-dominio-publico1",
@@ -63,5 +73,5 @@
       "automation": "candidate_discovery"
     }
   ],
-  "target": "500 accepted source documents with full text, verified provenance, deduplication and rights review."
+  "target": "5,000 Spanish-language works discovered; only item-level rights-evidenced full texts acquired, with translation/edition review before training."
 }
