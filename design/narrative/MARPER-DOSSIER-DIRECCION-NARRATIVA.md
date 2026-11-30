@@ -100,97 +100,21 @@ Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que 
 - El espejo produce una anomalía que permite sospechar que el Monje y el Soñador podrían formar parte del mismo sueño que intentan comprender. No demuestra quién los sueña ni confirma que Marper exista.
 - El giro debe prepararse mediante reflejos, dobles, repeticiones de frases y encuadres; no explicar antes de tiempo la interpretación que el espejo hará posible.
 
-### Final — La elección
+### Final — Cerrar los ojos
 
-- No aparece Marper ni se escucha una voz atribuible a él. La tentación final debe surgir de la propia situación de los protagonistas y de lo que desean creer, no de una oferta pronunciada por una entidad.
-- Final malo: el Soñador elige permanecer en la quietud del sueño; el Monje continúa glosando solo. El registro final puede sugerir que el ciclo continúa, pero no certificar quién lo sostiene ni qué significa la cifra de humanos.
-- Final bueno: el Soñador pide al Monje que lo glos(e). El Monje registra su interpretación —que el Soñador podría no ser una persona independiente, sino una figura soñada—, pero el texto no la valida como verdad objetiva. El Soñador se borra y el Monje atraviesa la grieta con la glosa; tampoco se confirma qué hay al otro lado.
-- Final secreto con Lucidez 100: una repetición o correspondencia imposible sugiere una recursión de soñadores, sin demostrarla. El Monje responde: «Entonces hay que seguir glosando».
-- Mantener los finales distintos y no convertir el secreto en una simple escena alternativa sin peso.
+El final canónico es una única secuencia breve, común a todos los recorridos. No hay jefe final, combate definitivo, elección de finales ni explicación de la cosmología.
 
-## 5. Personajes nuevos — encuentros propios, no sistemas globales
+- Tras el último acontecimiento, el personaje queda en silencio.
+- Cierra los ojos lentamente.
+- En la oscuridad, se pregunta: «¿Y si Marper soy yo…? ¿Seguiré aquí cuando despierte?»
+- La frase queda suspendida. No se responde, no aparece nadie y no se añade una escena posterior que aclare la duda.
+- Corte a créditos.
 
-Estos personajes fueron añadidos por el usuario después de la Biblia v1.0. Su lore debe conservarse como contenido específico de encuentro. No generalizar sus efectos a todos los combates.
+La elipsis final es deliberada. No debe completarse con una imagen secreta, una voz, una aparición parcial de Marper, una confirmación del espejo ni una explicación durante los créditos. El jugador debe quedarse con la pregunta.
 
-### Gárgola del Campanario
+Este cierre no confirma que el personaje sea Marper ni que Marper exista. Tampoco confirma que vaya a despertar, que el mundo vaya a desaparecer o que haya alguien esperando al otro lado. La incertidumbre es el final, no un acertijo pendiente de resolver.
 
-- Las gárgolas de la catedral no son decoración: son cámaras de Marper.
-- Cuando Marper duerme profundamente, las gárgolas permanecen dormidas, frías e inmóviles, como piedra.
-- Cuando Marper se agita en sueños o tiene pesadillas, despiertan y observan.
-- Si permanece mirando durante tres turnos, aumenta el Sueño: la vigilancia de Marper se convierte en presión directa sobre el Soñador.
-- El motivo visual central es la vigilancia: la arquitectura del monasterio también mira.
-- Mantener esta regla en el encuentro propio de la Gárgola; no convertirla en una habilidad genérica de todas las criaturas.
+**Texto de cierre de referencia:**
 
-### Escriba Ciego
+> «¿Y si Marper soy yo…? ¿Seguiré aquí cuando despierte?»
 
-- Es uno de los antiguos once glosadores.
-- Repite la negación escribiendo una y otra vez.
-- Cuando se escribe encima de su texto, la Lucidez disminuye.
-- El Monje puede calmarlo durante un turno.
-- Debe sentirse como un vestigio de la labor de glosar y del daño que puede causar una escritura atrapada en la negación. No convertirlo en una nueva clase de glosador ni añadir una facción.
-
-### Niña de las Velas
-
-- Es un sueño de Marper que apaga las velas.
-- Cada turno que permanece activa aumenta Oscuridad en 10.
-- Al tercer turno, los enemigos infligen el doble de daño.
-- La solución del encuentro es encenderle la vela, no atacarla.
-- La escena debe dejar claro que no es un enemigo al que se vence por fuerza: la interacción correcta es compasiva y específica.
-- Oscuridad y su contador pertenecen a este encuentro; no añadirlos como sistema global del juego.
-
-## 6. Voz y escritura
-
-- **Soñador:** directo, urgente, protector, emocional; habla desde la acción y el miedo de perder al Monje.
-- **Monje:** sobrio, contemplativo, preciso; registra contradicciones, no pontifica ni conoce todas las respuestas.
-- **Marper:** no convertirlo en personaje. No tiene diálogo, retrato, cuerpo, avatar, jefe ni aparición. No atribuirle de forma inequívoca fenómenos del mundo. Su posible existencia y su relación con el sueño permanecen como hipótesis.
-- **Mitos corruptos:** no son caricaturas malvadas. Cada uno expresa una deformación concreta de su mito.
-- **Formas puras:** conservan identidad y memoria; no son skins cosméticas intercambiables.
-- Reutilizar las 20 frases de cada protagonista del banco de diálogos. Las doce glosas principales son textos únicos y manuales.
-
-## 7. Gramática visual y puesta en escena
-
-- **Teal:** escritura, tinta, conocimiento, señal del pergamino.
-- **Morado:** corrupción, glitch, deformación del sueño.
-- **Oro:** forma pura, restauración y revelación.
-- **Cobre:** Fichas, rosario, registro y continuidad.
-- No mostrar a Marper de ninguna manera: ni entero ni fragmentado, ni ojos, manos, sombra, silueta, voz o presencia personificada. Los cambios del mundo deben sostenerse por sí mismos y no funcionar como una aparición encubierta.
-- Los escenarios son fondos narrativos: dejar que Scriptorium, Celda, Convento, Consola, Abadía y arenas cuenten dónde estamos.
-- Las escenas importantes deben variar encuadre: plano general para escala, medio para diálogo, primer plano para contradicción/revelación y fundido para transiciones.
-- No tapar los fondos con HUD permanente; reservar la interfaz densa para combate.
-
-## 8. Plantilla de ficha de escena para producción
-
-Cada escena del guion implementable tendrá:
-
-- ID estable (ej. `prologue.cell.wake`).
-- Capítulo y posición en la campaña.
-- Fondo y ruta de asset aprobada.
-- Personajes visibles y estado (puro/corrupto/expresión).
-- Encuadre, escala, posición y foco.
-- Emisor y texto exacto.
-- Pausa/avance/transición.
-- Evento permitido (por ejemplo, iniciar combate o registrar una glosa).
-- ID de escena siguiente.
-- Variables canónicas que consulta o modifica, sin crear otras.
-- Referencia a la Biblia/glosa que la justifica.
-
-## 9. Contradicciones y datos que deben resolverse antes de programar
-
-1. **Fichas:** la Biblia da ejemplos de cinco cifras, pero incluye `173207` (seis cifras). No truncar ni corregir sin decisión explícita.
-2. **Plantilla procedural:** el campo `[N]` no tiene rango definido. Mantenerlo sin generar cifras hasta que se decida.
-3. **Gárgola:** confirmar el texto completo y el disparador exacto del encuentro desde el mensaje original antes de implementar.
-4. **Combates:** la Biblia fija 24 combates (12 normales + 12 de jefe) y 12 mitos/revelaciones; el guion debe mapear los 24 combates sin inventar un jefe Ragnarok, porque Ragnarok está descrito como evento.
-5. **Selección de invocado:** la Biblia indica un invocado elegido antes del combate y también invocación cuando Glosa llega al 100%; aclarar el flujo exacto sin añadir colección/gacha.
-6. **Guardado:** Biblia: guardado automático al terminar combate y al salir del Hub, un único slot. La arquitectura debe respetarlo.
-7. **Fenrir puro:** la Biblia lo llama opcional; decidir si forma parte del contenido final antes de cerrar selección de invocables.
-
-## 10. Secuencia de trabajo
-
-1. Cerrar catálogo de arte y revisar los originales.
-2. Cerrar el mapa de 24 combates y la secuencia completa de escenas.
-3. Revisar las 12 glosas contra 150–200 palabras y la continuidad del canon.
-4. Crear los datos de escenas y encuentros.
-5. Implementar base Godot 2D con escena narrativa, combate y guardado.
-6. Montar la campaña completa antes del pulido global, como establece el roadmap.
-
-Este documento es una guía de producción subordinada. Ante cualquier conflicto, prevalece la Biblia y se registra la discrepancia aquí para resolverla, no se corrige silenciosamente.
