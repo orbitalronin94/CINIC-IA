@@ -1,6 +1,7 @@
 name: MARPER — SDXL-Lightning 4-step INT8 CPU single-seed full set
 
 on:
+  workflow_dispatch:
   workflow_run:
     workflows: ["MARPER — prepare SDXL-Lightning 4-step INT8 model"]
     types: [completed]
@@ -51,6 +52,8 @@ jobs:
           python -m pip install --upgrade pip wheel
           python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1+cpu"
           python -m pip install "numpy<2" "Pillow==10.4.0" "optimum==1.23.3" "onnxruntime-openvino==1.24.1" "diffusers==0.31.0" "transformers==4.46.3" "accelerate==1.1.1" "safetensors"
+      - name: Compile-check generation script before inference
+        run: python -m py_compile scripts/marper_sdxl_4step_int8_pilot.py
       - name: Generate complete single-seed asset set
         run: python scripts/marper_sdxl_4step_int8_pilot.py
       - name: Upload all 47 images, contact sheets and diagnostics
