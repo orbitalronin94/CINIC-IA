@@ -1,8 +1,8 @@
 {
   "block": "MARPER-SEED-13",
   "style_seed_family": "MARPER-SEINEN-CYBERPUNK-01",
-  "model": "rupeshs/SDXL-Lightning-2steps-openvino-int8",
-  "engine": "FastSD CPU / OpenVINO INT8 / SDXL-Lightning 2-step",
+  "model": "gsdf/Counterfeit-V2.5_fp16 + latent-consistency/lcm-lora-sdv1-5",
+  "engine": "FastSD CPU / PyTorch CPU / SD1.5 LCM-LoRA 4-step",
   "base_seed": 20391130,
   "style_variant": "classic JRPG character concept sheet aesthetic, polished cel shading, expressive tired eyes",
   "resolution_generated": "512x512",
@@ -340,5 +340,5 @@
     }
   ],
   "completed_assets": 47,
-  "elapsed_seconds": 388.58
+  "elapsed_seconds": 1759.43
 }
