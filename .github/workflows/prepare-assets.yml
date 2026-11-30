@@ -39,6 +39,7 @@ jobs:
       - name: Download explicitly approved sources only
         run: python scripts/download_corpus.py
       - name: Upload source texts, candidate queue and provenance
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cinic-ia-corpus-acquisition
@@ -46,10 +47,11 @@ jobs:
             corpus/raw/
             corpus/manifests/
             corpus/discovery/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 90
 
   model:
+    if: github.event_name == 'workflow_dispatch'
     name: Download GPT2-base-bne snapshot
     runs-on: ubuntu-latest
     steps:
