@@ -48,7 +48,7 @@ jobs:
           sudo apt-get install -y build-essential cmake pkg-config libwebp-dev libcurl4-openssl-dev
           if ! test -x sd-build-generic/bin/sd-server; then
             git clone --depth 1 --recurse-submodules --branch master-1158-b3319c0 https://github.com/leejet/stable-diffusion.cpp /tmp/stable-diffusion.cpp
-            SOURCE_DATE_EPOCH=1 cmake -S /tmp/stable-diffusion.cpp -B sd-build-generic -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON -DGGML_NATIVE=OFF -DGGML_SSE42=OFF -DGGML_AVX=OFF -DGGML_AVX2=OFF -DGGML_BMI2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_AVX512=OFF -DGGML_AVX512_VBMI=OFF -DGGML_AVX512_VNNI=OFF -DGGML_AVX512_BF16=OFF
+            SOURCE_DATE_EPOCH=1 cmake -S /tmp/stable-diffusion.cpp -B sd-build-generic -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON -DGGML_NATIVE=OFF -DGGML_SSE42=ON -DGGML_AVX=OFF -DGGML_AVX2=OFF -DGGML_BMI2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_AVX512=OFF -DGGML_AVX512_VBMI=OFF -DGGML_AVX512_VNNI=OFF -DGGML_AVX512_BF16=OFF
             cmake --build sd-build-generic --config Release --parallel 4
           else
             echo "PORTABLE_SERVER_CACHE_HIT=1"
