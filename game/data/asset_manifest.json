@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "source_of_truth": "../../art/",
+  "policy": "Originals are immutable. Only visually approved copies may be imported into game/assets. No tournament seed is automatically approved.",
+  "assets": [
+    {
+      "id": "background_scriptorium",
+      "source": "art/Scriptorium.jpeg",
+      "type": "background",
+      "chapter": "hub",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "background_convent",
+      "source": "art/Convento.jpeg",
+      "type": "background",
+      "chapter": "hub",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "background_cell",
+      "source": "art/Celda.jpeg",
+      "type": "background",
+      "chapter": "prologue",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "background_console",
+      "source": "art/Consola.jpeg",
+      "type": "background",
+      "chapter": "hub",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "background_silicon_abbey",
+      "source": "art/AbadíadeSilicio.jpeg",
+      "type": "background",
+      "chapter": "hub",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "background_greek_arena",
+      "source": "art/ArenaGriega.jpeg",
+      "type": "background",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "background_norse_arena",
+      "source": "art/ArenaNórdica.jpeg",
+      "type": "background",
+      "chapter": "norse",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "background_egyptian_arena",
+      "source": "art/ArenaEgipcia.jpeg",
+      "type": "background",
+      "chapter": "egyptian",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "background_japanese_arena",
+      "source": "art/ArenaJaponesa.jpeg",
+      "type": "background",
+      "chapter": "japanese",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "character_dreamer",
+      "source": "art/Soñador.jpeg",
+      "type": "character",
+      "role": "protagonist",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "character_monk",
+      "source": "art/Monje.jpeg",
+      "type": "character",
+      "role": "protagonist",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "prometheus_corrupt",
+      "source": "art/PrometeoCorrupto.jpeg",
+      "type": "character",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "prometheus_pure",
+      "source": "art/PrometeoPuro.jpeg",
+      "type": "character",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "orpheus_corrupt",
+      "source": "art/OrfeoCorrupto.jpeg",
+      "type": "character",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "orpheus_pure",
+      "source": "art/OrfeoPuro.jpeg",
+      "type": "character",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "hades_persephone_corrupt",
+      "source": "art/HadesyPerséfoneCorruptos.jpeg",
+      "type": "character",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "hades_persephone_pure",
+      "source": "art/HadesyPerséfonePuros.jpeg",
+      "type": "character",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "thor_corrupt",
+      "source": "art/ThorCorrupto.jpeg",
+      "type": "character",
+      "chapter": "norse",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "thor_pure",
+      "source": "art/ThorPuro.jpeg",
+      "type": "character",
+      "chapter": "norse",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "fenrir_corrupt",
+      "source": "art/FenrirCorrupto.jpeg",
+      "type": "character",
+      "chapter": "norse",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "fenrir_pure",
+      "source": "art/FenrirPuro.jpeg",
+      "type": "character",
+      "chapter": "norse",
+      "status": "pending_visual_review",
+      "note": "Optional invocable according to the current lore dossier."
+    },
+    {
+      "id": "osiris_corrupt",
+      "source": "art/OsirisCorrupto.jpeg",
+      "type": "character",
+      "chapter": "egyptian",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "osiris_pure",
+      "source": "art/OsirisPuro.jpeg",
+      "type": "character",
+      "chapter": "egyptian",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "isis_pure",
+      "source": "art/IsisPura.jpeg",
+      "type": "character",
+      "chapter": "egyptian",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "maat_pure",
+      "source": "art/MaatPura.jpeg",
+      "type": "character",
+      "chapter": "egyptian",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "tsukuyomi_corrupt",
+      "source": "art/TsukuyomiCorrupto.jpeg",
+      "type": "character",
+      "chapter": "japanese",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "tsukuyomi_pure",
+      "source": "art/TsukuyomiPuro.jpeg",
+      "type": "character",
+      "chapter": "japanese",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "amaterasu_pure",
+      "source": "art/AmaterasuPura.jpeg",
+      "type": "character",
+      "chapter": "japanese",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "izanagi_izanami_corrupt",
+      "source": "art/IzanagieIzanamiCorruptos.jpeg",
+      "type": "character",
+      "chapter": "japanese",
+      "status": "pending_visual_review",
+      "note": "No pure form and never invocable."
+    },
+    {
+      "id": "gargoyle_bell_tower",
+      "source": "art/GargolaDelCampanario.jpeg",
+      "type": "encounter_character",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "blind_scribe",
+      "source": "art/EscribaCiego.jpeg",
+      "type": "encounter_character",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "candle_girl",
+      "source": "art/NiñaDeLaVela.jpeg",
+      "type": "encounter_character",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "prometheus_eagle",
+      "source": "art/AguilaDePrometeo.jpeg",
+      "type": "creature",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "backward_looking_shadow",
+      "source": "art/SombraQueTeHaceMirarAtrás.jpeg",
+      "type": "creature",
+      "chapter": "greek",
+      "status": "pending_visual_review"
+    },
+    {
+      "id": "small_shadow_enemy",
+      "source": "art/ EnemigoSombraPequeña.jpeg",
+      "type": "creature",
+      "status": "pending_visual_review",
+      "note": "Leading space in original filename is intentional here; verify before import."
+    }
+  ]
+}
