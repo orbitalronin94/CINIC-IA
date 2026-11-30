@@ -9,11 +9,11 @@ Abre \`index.html\` en un navegador moderno con conexión a internet. Los sprite
 El workflow \`.github/workflows/deploy-marper-web-demo.yml\` publica el contenido de esta carpeta en GitHub Pages al actualizar \`main\` o al lanzarlo manualmente. La primera publicación requiere que GitHub Pages permita despliegues mediante GitHub Actions en la configuración del repositorio.
 
 ## Alcance
-- Encuentro de prueba: Prometeo corrupto + Águila sombra + Sombra pequeña.
-- Equipo: Soñador, Monje y Prometeo puro invocable.
+- Encuentro de prueba: Orfeo corrupto + Sombra que te hace mirar atrás + Sombra pequeña.
+- Equipo: Soñador, Monje y Prometeo puro invocable (liberado en el encuentro anterior).
 - Orden: Soñador → Enemigos → Monje → Invocado.
 - Acciones y condiciones estructurales tomadas de MARPER-BIBLIA-COMPLETA.md.
-- Daño, curación, PV iniciales y algunos detalles de IA son valores provisionales de prototipo para probar el ritmo; no se incorporan al canon ni sustituyen la Biblia.
+- Daño, curación, PV iniciales, incrementos numéricos de Sueño/Lucidez y algunos detalles de IA son valores provisionales de prototipo para probar el ritmo; no se incorporan al canon ni sustituyen la Biblia.
 - Los sprites con fondo magenta se procesan en el navegador mediante chroma key; no se alteran los originales.
 
 ## Limitaciones conocidas de esta primera pasada
