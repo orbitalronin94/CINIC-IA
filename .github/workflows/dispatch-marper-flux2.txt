@@ -1,0 +1,1 @@
+MARPER FLUX.2 Klein 4B CPU V3 tournament — 20 seeds x 40 assets = 800 generations. Model quantization Q4_0; Qwen3-4B Q4_K_S; 4 steps; 512px source; 1024px delivery.
