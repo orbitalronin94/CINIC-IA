@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/discover_archive_org.py"
       - "scripts/discover_wikisource.py"
       - "scripts/discover_bne.py"
       - "scripts/download_bne.py"
@@ -21,13 +22,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: cinic-ia-corpus-acquisition-v3
+  group: cinic-ia-corpus-acquisition-v4
   cancel-in-progress: false
 
 jobs:
   corpus:
-    name: Discover candidates and download approved texts
+    name: Acquire Spanish philosophical corpus (Internet Archive first)
     runs-on: ubuntu-latest
+    env:
+      IA_CANDIDATE_TARGET: "5000"
+      IA_DOWNLOAD_LIMIT: "500"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,17 +43,26 @@ jobs:
           cache-dependency-path: requirements-download.txt
       - name: Install dependencies
         run: pip install -r requirements-download.txt
-      - name: Discover Spanish Wikisource candidates (not auto-approved)
-        run: python scripts/discover_wikisource.py
+      - name: Discover 5,000 Spanish-language Internet Archive candidates and acquire rights-evidenced texts
+        timeout-minutes: 150
+        run: python scripts/discover_archive_org.py
       - name: Discover BNE public-domain philosophy and political thought records
+        timeout-minutes: 15
         run: python scripts/discover_bne.py
       - name: Download curated OCR texts from BNE public-domain collection
         continue-on-error: true
+        timeout-minutes: 90
         run: python scripts/download_bne.py
       - name: Discover Spanish Project Gutenberg philosophy and politics records
+        timeout-minutes: 20
         run: python scripts/discover_gutenberg.py
-      - name: Download explicitly approved sources only
+      - name: Download explicitly approved Wikisource sources
+        timeout-minutes: 45
         run: python scripts/download_corpus.py
+      - name: Discover additional Spanish Wikisource candidates (not auto-approved)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/discover_wikisource.py
       - name: Audit downloaded text integrity, provenance and duplicates
         if: always()
         run: python scripts/audit_corpus.py
@@ -85,17 +98,11 @@ jobs:
           import pathlib
           from huggingface_hub import snapshot_download
           root = pathlib.Path("artifacts/gpt2-base-bne")
-          snapshot_download(
-              repo_id="PlanTL-GOB-ES/gpt2-base-bne",
-              local_dir=str(root),
-          )
+          snapshot_download(repo_id="PlanTL-GOB-ES/gpt2-base-bne", local_dir=str(root))
           weights = [p for p in root.rglob("*") if p.is_file() and
                      (p.name.endswith(".safetensors") or p.name == "pytorch_model.bin")]
           if not weights or max(p.stat().st_size for p in weights) < 100_000_000:
-              raise SystemExit(
-                  "Model weights are missing or incomplete. The Hugging Face repository currently "
-                  "appears to expose only metadata; refusing to publish a fake snapshot artifact."
-              )
+              raise SystemExit("Model weights missing/incomplete; refusing to publish a false snapshot.")
           PY
       - name: Record snapshot metadata
         run: |
@@ -105,11 +112,10 @@ jobs:
           rows = []
           for p in sorted(root.rglob("*")):
               if p.is_file():
-                  h = hashlib.sha256(p.read_bytes()).hexdigest()
-                  rows.append({"path": str(p.relative_to(root)), "bytes": p.stat().st_size, "sha256": h})
+                  rows.append({"path": str(p.relative_to(root)), "bytes": p.stat().st_size,
+                               "sha256": hashlib.sha256(p.read_bytes()).hexdigest()})
           (root / "CINIC-IA-SNAPSHOT-MANIFEST.json").write_text(
-              json.dumps({"repo_id":"PlanTL-GOB-ES/gpt2-base-bne","files":rows}, indent=2) + "\n"
-          )
+              json.dumps({"repo_id":"PlanTL-GOB-ES/gpt2-base-bne","files":rows}, indent=2) + "\n")
           print(f"Files: {len(rows)}; bytes: {sum(x['bytes'] for x in rows)}")
           PY
       - name: Upload model snapshot
