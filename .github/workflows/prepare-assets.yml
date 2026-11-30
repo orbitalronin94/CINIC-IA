@@ -1,7 +1,16 @@
-name: Prepare model and corpus
+name: Prepare model and expand corpus
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover_wikisource.py"
+      - "scripts/download_corpus.py"
+      - "corpus/sources.json"
+      - ".github/workflows/prepare-assets.yml"
+  schedule:
+    - cron: "23 4 * * 1"
 
 permissions:
   contents: read
@@ -12,7 +21,7 @@ concurrency:
 
 jobs:
   corpus:
-    name: Download approved Spanish documents
+    name: Discover candidates and download approved texts
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -25,15 +34,18 @@ jobs:
           cache-dependency-path: requirements-download.txt
       - name: Install dependencies
         run: pip install -r requirements-download.txt
-      - name: Acquire rights-approved Wikisource texts
+      - name: Discover Spanish Wikisource candidates (not auto-approved)
+        run: python scripts/discover_wikisource.py
+      - name: Download explicitly approved sources only
         run: python scripts/download_corpus.py
-      - name: Upload source texts and provenance
+      - name: Upload source texts, candidate queue and provenance
         uses: actions/upload-artifact@v4
         with:
-          name: cinic-ia-spanish-corpus-seed
+          name: cinic-ia-corpus-acquisition
           path: |
             corpus/raw/
             corpus/manifests/
+            corpus/discovery/
           if-no-files-found: error
           retention-days: 90
 
