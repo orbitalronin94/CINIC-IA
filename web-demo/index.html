@@ -22,8 +22,8 @@ main{max-width:1180px;margin:auto;padding:16px;display:grid;gap:12px}
 .arena-label{position:absolute;z-index:2;top:12px;left:14px;font:12px Georgia,serif;letter-spacing:.15em;color:#e8d5a3;text-shadow:0 2px 6px #000}
 .enemy-row,.party-row{position:absolute;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,24px);width:100%}
 .enemy-row{top:42px;height:47%}.party-row{bottom:0;height:47%;align-items:flex-end}
-.unit{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;width:26%;max-width:170px;text-align:center}
-.unit.boss{width:32%;max-width:210px}.unit .sprite{width:100%;height:clamp(112px,24vw,205px);object-fit:contain;filter:drop-shadow(0 8px 6px #000b)}
+.unit{position:relative;display:flex;cursor:pointer;flex-direction:column;align-items:center;min-width:0;width:26%;max-width:170px;text-align:center}
+.unit.boss{width:32%;max-width:210px}.enemy-row .unit.selected{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}.unit .sprite{width:100%;height:clamp(112px,24vw,205px);object-fit:contain;filter:drop-shadow(0 8px 6px #000b)}
 .party-row .unit .sprite{height:clamp(125px,25vw,205px)}
 .sprite{display:block}
 .unit-name{font:13px Georgia,serif;color:#f0dfb8;text-shadow:0 2px 5px #000;margin-top:1px}
@@ -54,9 +54,9 @@ footer{color:#8e887c;text-align:center;font-size:11px;padding:6px 12px 20px}
   <img class="arena-bg" alt="" src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/backgrounds/06_arena_greek.png">
   <div class="arena-label">ARENA GRIEGA · SUEÑO DE MARPER</div>
   <div class="enemy-row">
-   <div class="unit boss" id="unit-boss"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/05_orpheus_corrupt.png"></canvas><div class="unit-name">Orfeo corrupto</div><div class="hp"><i id="hp-boss"></i></div><div class="tag" id="tag-boss">Jefe · 110 PV</div></div>
-   <div class="unit" id="unit-eagle"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/SombraQueTeHaceMirarAtr%C3%A1s.jpeg"></canvas><div class="unit-name">Sombra que mira atrás</div><div class="hp"><i id="hp-eagle"></i></div><div class="tag" id="tag-eagle">35 PV</div></div>
-   <div class="unit" id="unit-shadow"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/%20EnemigoSombraPeque%C3%B1a.jpeg"></canvas><div class="unit-name">Sombra pequeña</div><div class="hp"><i id="hp-shadow"></i></div><div class="tag" id="tag-shadow">30 PV</div></div>
+   <div class="unit boss" id="unit-boss" onclick="selectTarget('boss')"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/05_orpheus_corrupt.png"></canvas><div class="unit-name">Orfeo corrupto</div><div class="hp"><i id="hp-boss"></i></div><div class="tag" id="tag-boss">Jefe · 110 PV</div></div>
+   <div class="unit" id="unit-eagle" onclick="selectTarget('eagle')"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/SombraQueTeHaceMirarAtr%C3%A1s.jpeg"></canvas><div class="unit-name">Sombra que mira atrás</div><div class="hp"><i id="hp-eagle"></i></div><div class="tag" id="tag-eagle">35 PV</div></div>
+   <div class="unit" id="unit-shadow" onclick="selectTarget('shadow')"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/%20EnemigoSombraPeque%C3%B1a.jpeg"></canvas><div class="unit-name">Sombra pequeña</div><div class="hp"><i id="hp-shadow"></i></div><div class="tag" id="tag-shadow">30 PV</div></div>
   </div>
   <div class="party-row">
    <div class="unit" id="unit-dreamer"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/01_dreamer.png"></canvas><div class="unit-name">Soñador</div><div class="hp"><i id="hp-dreamer"></i></div><div class="tag" id="tag-dreamer">100 PV</div></div>
@@ -145,15 +145,15 @@ function enemyPhase(){
  const coverNow=cover;
  if(S.boss.alive){
   if(round%3===0){
-   log("Prometeo usa Picotazo del Sombra: golpea a todo el equipo.","bad");
-   damage("dreamer",7,"Picotazo dla Sombra");if(!finished)damage("monk",7,"Picotazo del Águila");if(!finished&&S.summon.active)damage("summon",7,"Picotazo del Águila");
+   const t=coverNow?"dreamer":"monk";
+   if(t==="monk")monkAsleep=true;else dreamerAsleep=true;
+   log("Orfeo usa Canto Roto: "+(t==="monk"?"el Monje":"el Soñador")+" queda dormido un turno.","bad");
   }else{
    const t=coverNow?"dreamer":"monk";damage(t,coverNow?8:7,"Orfeo · lira rota");
   }
-  if(round%3===0&&S.boss.alive){S.boss.hp=Math.min(S.boss.max,S.boss.hp+12);log("Hígado Regenerado: Prometeo recupera 12 PV.","bad")}
  }
- if(!finished&&S.eagle.alive){damage("dreamer",5,"Águila sombra · picotazo")}
- if(!finished&&S.shadow.alive){damage(coverNow?"dreamer":"monk",4,"Sombra pequeña")}
+ if(!finished&&S.eagle.alive){damage("dreamer",5,"Sombra que te hace mirar atrás")}
+ if(!finished&&S.shadow.alive){damage(S.summon.active?"summon":(coverNow?"dreamer":"monk"),4,"Sombra pequeña")}
  cover=false;update();
 }
 function nextAfterDreamer(){if(finished)return;enemyPhase();if(finished)return;phase="monk";if(monkInterrupted||monkAsleep){monkInterrupted=false;monkAsleep=false;log("El Monje no puede actuar este turno.","bad");afterMonk();}else update()}
@@ -165,8 +165,8 @@ function dreamerAction(a){
  if(a==="cover"){cover=true;log("El Soñador se interpone. Los ataques dirigidos al Monje irán contra él.","good");}
  nextAfterDreamer();update();
 }
-function chooseEnemy(){const keys=["boss","eagle","shadow"].filter(k=>S[k].alive);if(!keys.length)return null;return keys[0]}
-function hitEnemy(k,n,move){S[k].hp=Math.max(0,S[k].hp-n);log(move+" golpea a "+({boss:"Prometeo",eagle:"el Águila",shadow:"la Sombra"}[k])+" ("+n+" daño).","good");if(S[k].hp===0){S[k].alive=false;log(({boss:"Orfeo cae. La lira deja de sonar.",eagle:"La Sombra se deshace en píxeles morados.",shadow:"La Sombra pequeña se disipa."})[k],"story")}if(!S.boss.alive&&!S.eagle.alive&&!S.shadow.alive)end(true,"Orfeo ha sido liberado. La glosa queda completada.");update()}
+let selectedTarget="boss";function selectTarget(k){if(S[k].alive){selectedTarget=k;document.querySelectorAll(".enemy-row .unit").forEach(x=>x.classList.remove("selected"));$("unit-"+k).classList.add("selected");log("Objetivo seleccionado: "+({boss:"Orfeo",eagle:"Sombra que te hace mirar atrás",shadow:"Sombra pequeña"}[k])+".");}}function chooseEnemy(){const keys=["boss","eagle","shadow"].filter(k=>S[k].alive);if(!keys.length)return null;if(S[selectedTarget]&&S[selectedTarget].alive)return selectedTarget;selectedTarget=keys[0];return selectedTarget}
+function hitEnemy(k,n,move){S[k].hp=Math.max(0,S[k].hp-n);log(move+" golpea a "+({boss:"Orfeo",eagle:"la Sombra que mira atrás",shadow:"la Sombra pequeña"}[k])+" ("+n+" daño).","good");if(S[k].hp===0){S[k].alive=false;log(({boss:"Orfeo cae. La lira deja de sonar.",eagle:"La Sombra que miraba atrás se disipa.",shadow:"La Sombra pequeña se disipa."})[k],"story")}if(!S.boss.alive&&!S.eagle.alive&&!S.shadow.alive)end(true,"Orfeo ha sido liberado. La glosa queda completada.");update()}
 function monkAction(a){
  if(phase!=="monk"||finished)return;
  if(a==="gloss"){gloss=clamp(gloss+25);lucid=clamp(lucid+5);log("El Monje glosa: +25 Glosa y +5 Lucidez.","good")}
