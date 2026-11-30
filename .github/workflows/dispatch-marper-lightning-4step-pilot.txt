@@ -1,1 +1,3 @@
 RELAUNCH — repaired setup-python cache issue. Full single-seed generation: 47 canonical assets, 21 characters + 15 objects + 11 backgrounds. SDXL-Lightning 4-step INT8 CPU.
+
+Retry after explicit ONNX component loading and CPU-only torch.
