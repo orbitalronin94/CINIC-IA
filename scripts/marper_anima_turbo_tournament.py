@@ -96,7 +96,7 @@ def generate_one(prompt, negative_prompt, seed, first):
         "sample_params": {
             "scheduler": "sgm_uniform",
             "sample_method": "euler",
-            "sample_steps": 8,
+            "sample_steps": 4,
             "guidance": {"txt_cfg": 1.0}
         },
         "preview": "none",
@@ -108,7 +108,8 @@ def generate_one(prompt, negative_prompt, seed, first):
     job_id = submitted.get("id")
     if not job_id:
         raise RuntimeError(f"Server did not return a job id: {submitted}")
-    deadline = time.time() + 3600
+    deadline = time.time() + 600
+    last_report = 0
     while time.time() < deadline:
         job = http_json("GET", f"/sdcpp/v1/jobs/{job_id}", timeout=60)
         status = job.get("status")
@@ -119,8 +120,12 @@ def generate_one(prompt, negative_prompt, seed, first):
             return base64.b64decode(images[0]["b64_json"])
         if status in ("failed", "cancelled"):
             raise RuntimeError(f"Generation {status}: {job.get('error')}")
-        time.sleep(5)
-    raise TimeoutError(f"Generation job {job_id} exceeded 60 minutes")
+        now = time.time()
+        if now - last_report >= 30:
+            print(f"GENERATION_WAIT job={job_id} status={status} elapsed={int(now-(deadline-600))}s", flush=True)
+            last_report = now
+        time.sleep(3)
+    raise TimeoutError(f"Generation job {job_id} exceeded 10 minutes")
 
 def contact(paths, target, cols=4):
     w = h = 256
@@ -154,7 +159,7 @@ def main():
         "cpu_build":"portable x86_64 baseline; GGML_NATIVE=OFF; AVX/AVX2/AVX512 disabled",
         "model_load_policy":"one persistent server process; weight residency TTL disabled (-1)",
         "spec":str(SPEC),"style_seed":STYLE,"resolution":"512x512 native",
-        "steps":8,"sampler":"euler","guidance_txt_cfg":1.0,"assets":[],"failures":[]
+        "steps":4,"sampler":"euler","guidance_txt_cfg":1.0,"assets":[],"failures":[]
     }
     log_path = OUT / "sd-server.log"
     env = os.environ.copy()
