@@ -64,7 +64,6 @@ scripts/
 El catálogo curado contiene **11 documentos** (9 marcados para descarga automática y 2 pendientes de revisión de derechos):
 
 - **Bakunin:** [Dios y el Estado](https://es.wikisource.org/wiki/Dios_y_el_Estado), traducción histórica de Ricardo Mella (1894).
-- **Manuel González Prada:** [La anarquía](https://es.wikisource.org/wiki/La_anarqu%C3%ADa).
 - **Ricardo Mella:** [La ley del número](https://es.wikisource.org/wiki/La_ley_del_n%C3%BAmero), [Organización](https://es.wikisource.org/wiki/Organizaci%C3%B3n) y [Vota, pero escucha](https://es.wikisource.org/wiki/Vota,_pero_escucha).
 - **Rafael Barrett:** [La antinomia y la probabilidad](https://es.wikisource.org/wiki/La_antinomia_y_la_probabilidad) y [La esclavitud y el estado](https://es.wikisource.org/wiki/La_esclavitud_y_el_estado).
 - **Teresa Claramunt:** [La acracia... hará justicia a la mujer](https://es.wikisource.org/wiki/La_acracia..._har%C3%A1_justicia_a_la_mujer) y [En la cárcel](https://es.wikisource.org/wiki/En_la_c%C3%A1rcel).
