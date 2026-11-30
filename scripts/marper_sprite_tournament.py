@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 BLOCK = int(os.environ.get("SEED_BLOCK", "1"))
 BLOCK_NAME = f"MARPER-SEED-{BLOCK:02d}"
 BASE_SEED = 20261130 + BLOCK * 10000
-MODEL_ID = "rupeshs/sdxs-512-0.9-openvino"
+MODEL_ID = "rupeshs/SDXL-Lightning-2steps-openvino-int8"
 STYLE_ID = "MARPER-SEINEN-CYBERPUNK-01"
 
 STYLES = [
@@ -124,11 +124,11 @@ def main() -> None:
     diffusion = settings.lcm_diffusion_setting
     diffusion.use_openvino = True
     diffusion.openvino_lcm_model_id = MODEL_ID
-    diffusion.use_tiny_auto_encoder = True
+    diffusion.use_tiny_auto_encoder = False
     diffusion.use_offline_model = False
     diffusion.use_lcm_lora = False
     diffusion.use_gguf_model = False
-    diffusion.inference_steps = 1
+    diffusion.inference_steps = 2
     diffusion.guidance_scale = 1.0
     diffusion.image_width = 512
     diffusion.image_height = 512
@@ -146,7 +146,7 @@ def main() -> None:
     style = STYLES[BLOCK-1]
     manifest: Dict[str, object] = {
         "block":BLOCK_NAME,"style_seed_family":STYLE_ID,"model":MODEL_ID,
-        "engine":"FastSD CPU / OpenVINO / TAESD","base_seed":BASE_SEED,
+        "engine":"FastSD CPU / OpenVINO INT8 / SDXL-Lightning 2-step","base_seed":BASE_SEED,
         "style_variant":style,"resolution_generated":"512x512",
         "resolution_delivered":"1024x1024","palette":PALETTE,"assets":[]
     }
