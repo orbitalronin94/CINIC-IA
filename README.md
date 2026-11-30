@@ -27,10 +27,10 @@ GPT-2-base-bne es un modelo causal base, no un modelo de chat con plantilla de c
 
 ## Descargar activos
 
-En GitHub: **Actions → Prepare model and corpus → Run workflow**.
+El workflow `Prepare model and expand corpus` se ejecuta manualmente, al cambiar los scripts/manifiestos de adquisición en `main` y cada lunes. También puede lanzarse desde **Actions → Prepare model and expand corpus → Run workflow**.
 
 El workflow ejecuta dos trabajos en paralelo:
-- `corpus`: descarga los textos autorizados del manifiesto desde Wikisource y guarda un manifiesto de procedencia.
+- `corpus`: explora categorías filosóficas de Wikisource y genera una cola de candidatos **sin aprobar**; después descarga únicamente las entradas del manifiesto con `download: true` y `rights_status: approved_pd_es`. Los candidatos nunca se convierten automáticamente en documentos aceptados.
 - `model`: descarga el snapshot completo de Hugging Face, incluidos pesos, configuración y tokenizer.
 
 Los resultados se publican como artefactos de Actions. No se guardan pesos binarios ni grandes shards en Git. Los artefactos de Actions tienen retención limitada; el workflow permite reconstruirlos.
@@ -42,6 +42,7 @@ corpus/
   sources.json          # catálogo curado, licencias y URLs
   raw/wikisource/       # textos originales descargados
   manifests/            # procedencia, fecha y hashes
+  discovery/            # candidatos pendientes de revisión; no son corpus aceptado
 model/
   README.md             # ficha y política de almacenamiento
 scripts/
@@ -89,4 +90,4 @@ Bibliotecas para seguir ampliando la selección:
 
 ## Estado
 
-**Fase: adquisición de modelo y documentos.** No hay entrenamiento lanzado ni corpus SFT declarado como terminado.
+**Fase: adquisición y auditoría de corpus.** El catálogo contiene 29 entradas; 27 están habilitadas por la política actual, pero eso no demuestra que se hayan descargado ni aceptado. El nuevo descubridor amplía la cola de candidatos desde categorías de Wikisource, sin aprobar derechos ni incorporarlos al entrenamiento. Objetivo de fase: 500 documentos descargados, íntegros, deduplicados y con derechos/procedencia revisados. No hay entrenamiento lanzado ni corpus SFT declarado como terminado.
