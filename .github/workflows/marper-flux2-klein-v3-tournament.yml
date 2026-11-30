@@ -1,4 +1,4 @@
-name: MARPER — FLUX.2 Klein 4B Q4 CPU full V3 tournament
+name: MARPER — FLUX.2 Klein 4B Q4 CPU full V3 tournament (persistent inference)
 
 on:
   push:
@@ -20,13 +20,13 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - name: Restore shared model and binary cache
+      - name: Restore shared model and server cache
         uses: actions/cache@v4
         with:
           path: |
             models
             bin
-          key: marper-flux2-klein-q4-cpu-v1-${{ runner.os }}
+          key: marper-flux2-klein-q4-cpu-server-v2-${{ runner.os }}
       - name: Install download tools
         run: |
           sudo apt-get update
@@ -38,11 +38,15 @@ jobs:
           hf download manishdashsharma/flux2-klein-4b-gguf \
             flux-2-klein-4b-q4_0.gguf Qwen3-4B-Q4_K_S.gguf flux2-vae.safetensors \
             --local-dir models
-          test -s models/flux-2-klein-4b-q4_0.gguf
-          test -s models/Qwen3-4B-Q4_K_S.gguf
-          test -s models/flux2-vae.safetensors
-          du -h models/*
-      - name: Download pinned stable-diffusion.cpp CPU binary
+          mkdir -p models/diffusion_models models/text_encoders models/vae
+          mv models/flux-2-klein-4b-q4_0.gguf models/diffusion_models/
+          mv models/Qwen3-4B-Q4_K_S.gguf models/text_encoders/
+          mv models/flux2-vae.safetensors models/vae/
+          test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf
+          test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf
+          test -s models/vae/flux2-vae.safetensors
+          du -h models/*/*
+      - name: Download pinned stable-diffusion.cpp CPU server binary
         run: |
           TAG="master-945-a1ded76"
           API="https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/tags/$TAG"
@@ -50,15 +54,15 @@ jobs:
           test -n "$URL"
           curl -fL "$URL" -o /tmp/sd-cli.zip
           unzip -oq /tmp/sd-cli.zip -d bin
-          test -x bin/sd-cli
-          ./bin/sd-cli --help | head -40
+          test -x bin/sd-server
+          ./bin/sd-server --help | head -50
       - name: Cache size and runner memory
         run: |
           free -h
           du -sh models bin
 
   generate:
-    name: V3 seed ${{ matrix.seed }} — 40 assets
+    name: V3 seed ${{ matrix.seed }} — 40 assets (one persistent model load)
     needs: prepare-model-cache
     runs-on: ubuntu-24.04
     timeout-minutes: 350
@@ -77,24 +81,24 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Restore quantized model and CPU runtime
+      - name: Restore quantized model and persistent server runtime
         uses: actions/cache@v4
         with:
           path: |
             models
             bin
-          key: marper-flux2-klein-q4-cpu-v1-${{ runner.os }}
-      - name: Verify all model files and runtime
+          key: marper-flux2-klein-q4-cpu-server-v2-${{ runner.os }}
+      - name: Verify model bundle and server
         run: |
-          test -x bin/sd-cli
-          test -s models/flux-2-klein-4b-q4_0.gguf
-          test -s models/Qwen3-4B-Q4_K_S.gguf
-          test -s models/flux2-vae.safetensors
+          test -x bin/sd-server
+          test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf
+          test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf
+          test -s models/vae/flux2-vae.safetensors
           free -h
           df -h .
       - name: Install image tooling
         run: python -m pip install --disable-pip-version-check "Pillow==10.4.0"
-      - name: Run complete V3 batch (20 characters + 3 enemies + 8 objects + 9 backgrounds)
+      - name: Run complete V3 batch through persistent sd-server
         run: python scripts/marper_flux2_klein_tournament.py
       - name: Publish seed folder to repository
         if: success()
