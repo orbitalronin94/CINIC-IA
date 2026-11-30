@@ -63,7 +63,7 @@ def main():
             model_path=MODEL_DIR/name/"model.onnx"
             if not model_path.exists():
                 raise FileNotFoundError(f"Missing ONNX component: {model_path}")
-            sessions[name]=ort.InferenceSession(str(model_path),sess_options=so,\n                providers=["OpenVINOExecutionProvider","CPUExecutionProvider"])
+            sessions[name]=ort.InferenceSession(str(model_path),sess_options=so,providers=["OpenVINOExecutionProvider","CPUExecutionProvider"])
             print("ONNX_IO "+name+" inputs="+str([(x.name,x.shape,x.type) for x in sessions[name].get_inputs()])+" outputs="+str([(x.name,x.shape,x.type) for x in sessions[name].get_outputs()]),flush=True)
         tokenizer=CLIPTokenizer(vocab_file=str(MODEL_DIR/"tokenizer"/"vocab.json"),
             merges_file=str(MODEL_DIR/"tokenizer"/"merges.txt"),model_max_length=77,
@@ -100,6 +100,7 @@ def main():
                 elapsed=round(time.time()-tick,2)
                 report["assets"].append({"category":category,"name":slug,"seed":seed,"file":str(path),"seconds":elapsed,"bytes":path.stat().st_size,"prompt":prompt})
                 print(f"SAVED={path} SECONDS={elapsed} PROGRESS={idx}/{total}",flush=True)
+            (OUT/"contact-sheets").mkdir(parents=True,exist_ok=True)
             contact_sheet(sorted(target_dir.glob("*.png")),OUT/"contact-sheets"/(category+".jpg"),columns)
         report["completed_assets"]=len(report["assets"])
         report["generation_seconds"]=round(sum(x["seconds"] for x in report["assets"]),2)
