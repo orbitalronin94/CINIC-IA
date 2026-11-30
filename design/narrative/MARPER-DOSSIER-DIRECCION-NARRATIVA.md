@@ -90,8 +90,9 @@ Estos personajes fueron añadidos por el usuario después de la Biblia v1.0. Su 
 - Las gárgolas de la catedral no son decoración: son cámaras de Marper.
 - Cuando Marper duerme profundamente, las gárgolas permanecen dormidas, frías e inmóviles, como piedra.
 - Cuando Marper se agita en sueños o tiene pesadillas, despiertan y observan.
+- Si permanece mirando durante tres turnos, aumenta el Sueño: la vigilancia de Marper se convierte en presión directa sobre el Soñador.
 - El motivo visual central es la vigilancia: la arquitectura del monasterio también mira.
-- El detalle de activación exacto y el texto íntegro del encuentro deben cotejarse con la descripción original del usuario antes de implementar valores o temporizadores. No inventar una habilidad genérica de gárgolas.
+- Mantener esta regla en el encuentro propio de la Gárgola; no convertirla en una habilidad genérica de todas las criaturas.
 
 ### Escriba Ciego
 
