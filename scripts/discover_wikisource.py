@@ -17,7 +17,7 @@ CATEGORIES=[
 "Categoría:Filosofía antigua","Categoría:Filosofía moderna","Categoría:Filosofía política",
 "Categoría:Pensamiento político","Categoría:Ateísmo","Categoría:Humanismo","Categoría:Ilustración",
 "Categoría:Sociología","Categoría:Psicología","Categoría:Ciencia","Categoría:Economía","Categoría:Derecho"]
-MAX_CATEGORIES=180; MAX_DEPTH=3
+MAX_CATEGORIES=60; MAX_DEPTH=2
 HEADERS={"User-Agent":"CINIC-IA corpus discovery bot (open research; contact via repository issues)"}
 def get_json(s,params,retries=7):
     for attempt in range(retries):
@@ -62,7 +62,7 @@ def main():
         except Exception as e:
             errors.append({"category":cat,"error":str(e)})
             print(f"CATEGORY_ERROR {cat}: {e}",file=sys.stderr)
-        time.sleep(5)
+        time.sleep(2)
     rows=sorted(found.values(),key=lambda x:x["title"].casefold())
     stamp=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     report={"generated_at":datetime.now(timezone.utc).isoformat(),"source":"es.wikisource.org MediaWiki API",
