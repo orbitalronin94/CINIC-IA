@@ -4,7 +4,7 @@ import importlib.util, json, os, time, traceback
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-MODEL_DIR=Path("pilot-model")
+MODEL_DIR=Path("model-cache/sdxl-lightning-4step-int8")
 OUT=Path("output/sdxl-lightning-4step-int8-pilot")
 OUT.mkdir(parents=True,exist_ok=True)
 BASE=Path("scripts/marper_sprite_tournament.py")
