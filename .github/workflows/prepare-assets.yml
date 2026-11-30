@@ -67,14 +67,18 @@ jobs:
         run: |
           python - <<'PY'
           from huggingface_hub import snapshot_download
+          root = pathlib.Path("artifacts/gpt2-base-bne")
           snapshot_download(
               repo_id="PlanTL-GOB-ES/gpt2-base-bne",
-              local_dir="artifacts/gpt2-base-bne",
-              allow_patterns=[
-                  "*.json", "*.txt", "*.model", "*.vocab", "*.merges",
-                  "*.safetensors", "*.bin", "*.py", "*.md", "*.jinja"
-              ],
+              local_dir=str(root),
           )
+          weights = [p for p in root.rglob("*") if p.is_file() and
+                     (p.name.endswith(".safetensors") or p.name == "pytorch_model.bin")]
+          if not weights or max(p.stat().st_size for p in weights) < 100_000_000:
+              raise SystemExit(
+                  "Model weights are missing or incomplete. The Hugging Face repository currently "
+                  "appears to expose only metadata; refusing to publish a fake snapshot artifact."
+              )
           PY
       - name: Record snapshot metadata
         run: |
