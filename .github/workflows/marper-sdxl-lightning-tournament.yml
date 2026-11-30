@@ -1,0 +1,143 @@
+name: MARPER — SDXL-Lightning 2-step INT8 full tournament
+
+on:
+  push:
+    paths:
+      - ".github/workflows/dispatch-marper-lightning.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marper-sdxl-lightning-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare-model-cache:
+    name: Download SDXL-Lightning INT8 once
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Restore shared model cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface/hub
+          key: sdxl-lightning-openvino-int8-v1-${{ runner.os }}
+      - name: Download complete OpenVINO INT8 model
+        run: |
+          python -m pip install --upgrade "huggingface_hub>=0.26,<1.0"
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          repo = "rupeshs/SDXL-Lightning-2steps-openvino-int8"
+          path = snapshot_download(repo_id=repo, cache_dir=os.path.join(os.environ["HF_HOME"], "hub"))
+          print(f"MODEL_CACHE_READY={path}")
+          PY
+          du -sh .cache/huggingface/hub
+
+  generate:
+    name: Generate MARPER-SEED-${{ matrix.block }}
+    needs: prepare-model-cache
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        block: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10",
+                "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+    env:
+      SEED_BLOCK: ${{ matrix.block }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - name: Checkout tournament history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout FastSD CPU at pinned revision
+        uses: actions/checkout@v4
+        with:
+          repository: rupeshs/fastsdcpu
+          ref: 10ed947f16cd35479a1d202be4e1309e243fd767
+          path: fastsdcpu
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: fastsdcpu/requirements.txt
+      - name: Restore pre-downloaded model cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface/hub
+          key: sdxl-lightning-openvino-int8-v1-${{ runner.os }}
+      - name: Verify runner and model cache
+        run: |
+          echo "Seed block: ${SEED_BLOCK}"
+          nproc
+          free -h
+          df -h .
+          du -sh .cache/huggingface/hub
+      - name: Install FastSD CPU dependencies
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install "numpy==1.26.4"
+          python -m pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+          sed -i "s/onnxruntime==1.26.0/onnxruntime==1.23.2/" fastsdcpu/requirements.txt
+          python -m pip install -r fastsdcpu/requirements.txt
+          python -m pip install "Pillow==10.4.0" "PyYAML==6.0.2"
+      - name: Verify cached model is complete
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          repo = "rupeshs/SDXL-Lightning-2steps-openvino-int8"
+          path = snapshot_download(repo_id=repo, cache_dir=os.path.join(os.environ["HF_HOME"], "hub"), local_files_only=True)
+          print(f"LOCAL_MODEL_READY={path}")
+          PY
+      - name: Generate all 47 assets for this seed
+        run: python scripts/marper_sprite_tournament.py
+      - name: Publish seed sprites into repository
+        if: success()
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          DEST="art/sprites/tournament/MARPER-SEED-${SEED_BLOCK}"
+          mkdir -p "$DEST"
+          cp -a "output/MARPER-SEED-${SEED_BLOCK}/." "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Add MARPER SDXL-Lightning sprite batch SEED-${SEED_BLOCK}" || exit 0
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$TARGET_BRANCH"
+            git rebase "origin/$TARGET_BRANCH"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              echo "Published $DEST"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 3))
+          done
+          exit 1
+      - name: Upload seed block
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPER-SEED-${{ matrix.block }}
+          path: output/MARPER-SEED-${{ matrix.block }}
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
