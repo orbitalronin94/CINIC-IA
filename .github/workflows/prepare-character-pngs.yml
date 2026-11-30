@@ -1,6 +1,9 @@
 name: Prepare transparent character PNGs
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/prepare_character_pngs.py'
 permissions:
   contents: write
 jobs:
