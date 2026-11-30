@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cinic-ia-corpus-acquisition-v2
+  group: cinic-ia-corpus-acquisition-v3
   cancel-in-progress: false
 
 jobs:
