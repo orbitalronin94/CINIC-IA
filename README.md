@@ -31,7 +31,7 @@ GPT-2-base-bne es un modelo causal base, no un modelo de chat con plantilla de c
 El workflow `Prepare model and expand corpus` se ejecuta manualmente, al cambiar los scripts/manifiestos de adquisición en `main` y cada lunes. También puede lanzarse desde **Actions → Prepare model and expand corpus → Run workflow**.
 
 El workflow ejecuta dos trabajos en paralelo:
-- `corpus`: descubre candidatos en Wikisource, BNE Digital y Project Gutenberg. BNE publica un conjunto específico de documentos en dominio público bajo condiciones CC-BY 4.0; Gutenberg sirve para localizar libros en español, pero su condición de dominio público estadounidense no se traslada automáticamente a España. Además conserva una cola de investigación de Cervantes Virtual y BIVALDI. Después descarga únicamente las entradas autorizadas del manifiesto de Wikisource y ejecuta `scripts/audit_corpus.py` para detectar textos ausentes/cortos, metadatos incompletos y duplicados. Descubrir un registro no significa haber descargado ni aceptado el texto.
+- `corpus`: descubre candidatos en Wikisource, BNE Digital y Project Gutenberg. BNE publica un conjunto específico de documentos en dominio público bajo condiciones CC-BY 4.0. El pipeline descarga hasta 500 OCR relevantes por ejecución desde esa colección, con SHA256, atribución, longitud mínima y control de formato; Gutenberg sirve para localizar libros en español, pero su condición de dominio público estadounidense no se traslada automáticamente a España. Además conserva una cola de investigación de Cervantes Virtual y BIVALDI. Después descarga las entradas autorizadas del manifiesto de Wikisource y hasta 500 textos OCR relevantes de la colección de dominio público de BNE. `scripts/audit_corpus.py` audita ambas fuentes, hashes, textos cortos y duplicados. El pase técnico no equivale a aprobación semántica o jurídica. Descubrir un registro no significa haber descargado ni aceptado el texto.
 - `model`: descarga el snapshot completo de Hugging Face, incluidos pesos, configuración y tokenizer.
 
 Los textos y manifiestos se publican como artefactos de Actions. No se guardan pesos binarios ni grandes shards en Git. Los artefactos de Actions tienen retención limitada; el workflow permite reconstruirlos. La descarga del modelo permanece bloqueada hasta localizar y verificar el archivo de pesos auténtico.
@@ -42,6 +42,7 @@ Los textos y manifiestos se publican como artefactos de Actions. No se guardan p
 corpus/
   sources.json          # catálogo curado, licencias y URLs
   raw/wikisource/       # textos originales descargados
+  raw/bne/             # OCR descargados desde el dataset BNE de dominio público
   manifests/            # procedencia, fecha y hashes
   discovery/            # candidatos BNE, Gutenberg, Wikisource y cola externa pendiente de revisión
   source-registry.json  # bibliotecas, licencias y política de reutilización
@@ -57,6 +58,7 @@ scripts/
 ## Política de corpus y derechos
 
 - Los documentos originales, las traducciones y las ediciones se evalúan por separado.
+- Los textos BNE proceden exclusivamente de su colección específica de obras en dominio público y deben conservar atribución CC-BY 4.0; el OCR se inspecciona antes de usarlo.
 - Un autor fallecido hace más de 80 años no implica automáticamente que cualquier traducción moderna esté en dominio público.
 - Solo se descargan automáticamente entradas con `download: true` y `rights_status: approved_pd_es`.
 - Las entradas con derechos no aclarados quedan catalogadas, pero no se incorporan al corpus.
