@@ -31,18 +31,18 @@ def slug(s):
 
 def load_assets():
     text = SPEC.read_text(encoding="utf-8")
-    heads = list(re.finditer(r"(?m)^###\\s+(.+)$", text))
+    heads = list(re.finditer(r"(?m)^###\s+(.+)$", text))
     assets = []
     for i, m in enumerate(heads):
         h = m.group(1).strip()
         start = m.end()
         end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
         chunk = text[start:end]
-        section = int(h.split(".")[0]) if re.match(r"\\d+\\.", h) else 0
-        keep = (section <= 13 and "Prompt" in h) or section in (14, 15) or (section == 16 and bool(re.match(r"16\\.[1-5]\\b", h)))
+        section = int(h.split(".")[0]) if re.match(r"\d+\.", h) else 0
+        keep = (section <= 13 and "Prompt" in h) or section in (14, 15) or (section == 16 and bool(re.match(r"16\.[1-5]\b", h)))
         if not keep:
             continue
-        blocks = re.findall(r"```\\s*\\n(.*?)\\n```", chunk, re.S)
+        blocks = re.findall(r"```\s*\n(.*?)\n```", chunk, re.S)
         if blocks:
             cat = "characters" if section <= 13 else ("enemies" if section == 14 else ("objects" if section == 15 else "backgrounds"))
             assets.append({"category": cat, "name": slug(h), "heading": h, "prompt": blocks[0].strip()})
@@ -156,10 +156,10 @@ def main():
                 seed = BASE + i*7919
                 prompt = a["prompt"]
                 if a["category"] in ("characters","enemies","objects"):
-                    prompt += "\\nOn a perfectly flat, uniform, solid magenta (#FF00FF) background, no shadow, no floor, no props, no ground line."
+                    prompt += "\nOn a perfectly flat, uniform, solid magenta (#FF00FF) background, no shadow, no floor, no props, no ground line."
                 else:
-                    prompt += "\\nNo characters, no people, no creatures, no text. Wide environment composition with empty center."
-                prompt += "\\n" + PALETTE + " Maintain exact MARPER Gothic Seinen Cyberpunk visual identity."
+                    prompt += "\nNo characters, no people, no creatures, no text. Wide environment composition with empty center."
+                prompt += "\n" + PALETTE + " Maintain exact MARPER Gothic Seinen Cyberpunk visual identity."
                 target = OUT/a["category"]/f"{i:02d}_{a['name']}.png"
                 t0 = time.time()
                 print(f"[{BLOCK:02d}] {i}/40 {a['category']}/{a['name']} seed={seed}",flush=True)
