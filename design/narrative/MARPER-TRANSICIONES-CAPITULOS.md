@@ -139,7 +139,7 @@ La elipsis es parte esencial del cierre. No añadir epílogo, escena postcrédit
 | Fin de Grecia | Mira el camino que han abierto | Comprueba la página |
 | Fin de Nórdica | Busca un enemigo después del apagón | Registra incluso cuando no hay nada que combatir |
 | Fin de Egipto | Mira sus manos | Ya no cierra el códice |
-| Fin de Japón | Mira el reflejo y no aparta la vista | Acepta escribir sobre quien lo ha protegido |
+| Final | Cierra lentamente los ojos | Permanece en silencio; no ofrece una explicación |
 
 No convertir esta tabla en instrucciones rígidas de animación: son intenciones actorales. Si el sprite disponible no permite expresar un gesto, usar composición, pausa o cambio de plano.
 
