@@ -28,6 +28,8 @@
 
 ## Fase 1 — Inventario y preparación del arte
 
+**Trabajo ya preparado:** existe un primer [catálogo de arte](../design/ASSET-CATALOG.md) con los 35 JPEG encontrados en la raíz de `art/`, clasificados por uso y con tamaños de archivo. Este inventario no certifica todavía dimensiones ni aprobación visual; quedan pendientes la medición de resolución, revisión de recortes/transparencia y selección de assets de las tandas. También se ha registrado el espacio inicial de ` EnemigoSombraPequeña.jpeg`.
+
 - [ ] Inventariar todos los archivos de `art/` con nombre, tipo, dimensiones, peso y función prevista.
 - [ ] Clasificar cada imagen: personaje, criatura, fondo, objeto, interfaz o referencia.
 - [ ] Asociar cada personaje a su estado puro/corrupto cuando corresponda.
@@ -43,6 +45,8 @@
 **Salida de fase:** catálogo de arte revisado y assets listos para integración.
 
 ## Fase 2 — Guion lineal completo
+
+**Base narrativa preparada:** [dossier de dirección narrativa](../design/narrative/MARPER-DOSSIER-DIRECCION-NARRATIVA.md), subordinado a la Biblia, con los arcos de los cuatro capítulos, personajes nuevos, pilares de puesta en escena y discrepancias pendientes.
 
 - [ ] Crear el índice de escenas desde el prólogo hasta el epílogo.
 - [ ] Ordenar los cuatro capítulos: Grecia, Nórdica, Egipcia y Japonesa.
