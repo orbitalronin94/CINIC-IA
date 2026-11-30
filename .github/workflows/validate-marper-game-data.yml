@@ -26,5 +26,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check Python tooling syntax
+        run: python -m py_compile game/scripts/validate_data.py game/scripts/import_approved_assets.py
       - name: Validate game data and asset paths
         run: python game/scripts/validate_data.py
+      - name: Exercise approved-art importer
+        run: python game/scripts/import_approved_assets.py
