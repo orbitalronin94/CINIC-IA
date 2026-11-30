@@ -1,0 +1,153 @@
+name: MARPER — Counterfeit V2.5 SD1.5 LCM-LoRA full tournament
+
+on:
+  push:
+    paths:
+      - ".github/workflows/dispatch-marper-counterfeit.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marper-counterfeit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-model-cache:
+    name: Download Counterfeit V2.5 FP16 + SD1.5 LCM-LoRA
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Restore shared model cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface/hub
+          key: marper-counterfeit-v25-fp16-lcm-v1-${{ runner.os }}
+      - name: Download Counterfeit FP16 weights and LCM-LoRA
+        run: |
+          python -m pip install --upgrade "huggingface_hub>=0.26,<1.0"
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          hub = os.path.join(os.environ["HF_HOME"], "hub")
+          model = snapshot_download(
+              repo_id="gsdf/Counterfeit-V2.5",
+              cache_dir=hub,
+              allow_patterns=["Counterfeit-V2.5_fp16.safetensors"],
+          )
+          lora = snapshot_download(
+              repo_id="latent-consistency/lcm-lora-sdv1-5",
+              cache_dir=hub,
+          )
+          print("COUNTERFEIT_CACHE_READY", model)
+          print("LCM_LORA_CACHE_READY", lora)
+          PY
+          du -sh .cache/huggingface/hub
+
+  generate:
+    name: Generate MARPER-SEED-${{ matrix.block }}
+    needs: prepare-model-cache
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        block: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10",
+                "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+    env:
+      SEED_BLOCK: ${{ matrix.block }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - name: Checkout tournament repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout FastSD CPU at pinned revision
+        uses: actions/checkout@v4
+        with:
+          repository: rupeshs/fastsdcpu
+          ref: 10ed947f16cd35479a1d202be4e1309e243fd767
+          path: fastsdcpu
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: fastsdcpu/requirements.txt
+      - name: Restore pre-downloaded model cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface/hub
+          key: marper-counterfeit-v25-fp16-lcm-v1-${{ runner.os }}
+      - name: Verify model cache and set local model path
+        run: |
+          set -euo pipefail
+          MODEL="$(find .cache/huggingface/hub -type f -name 'Counterfeit-V2.5_fp16.safetensors' -print -quit)"
+          test -n "$MODEL"
+          test -s "$MODEL"
+          echo "COUNTERFEIT_MODEL_PATH=$MODEL" >> "$GITHUB_ENV"
+          du -h "$MODEL"
+      - name: Install FastSD CPU dependencies
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install "numpy==1.26.4"
+          python -m pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+          sed -i "s/onnxruntime==1.26.0/onnxruntime==1.23.2/" fastsdcpu/requirements.txt
+          python -m pip install -r fastsdcpu/requirements.txt
+          python -m pip install "Pillow==10.4.0" "PyYAML==6.0.2"
+      - name: Verify FastSD LCM-LoRA imports
+        run: |
+          PYTHONPATH=fastsdcpu/src python - <<'PY'
+          import torch, diffusers
+          from backend.pipelines.lcm_lora import get_lcm_lora_pipeline
+          print("torch", torch.__version__, "diffusers", diffusers.__version__)
+          print("FastSD LCM-LoRA pipeline import OK")
+          PY
+      - name: Generate all 47 MARPER assets for this seed
+        run: python scripts/marper_counterfeit_tournament.py
+      - name: Publish seed sprites into requested repository path
+        if: success()
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          DEST="art/sprites/tournament/MARPER-SEED-${SEED_BLOCK}"
+          mkdir -p "$DEST"
+          cp -a "output/MARPER-SEED-${SEED_BLOCK}/." "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Add MARPER Counterfeit V2.5 sprites SEED-${SEED_BLOCK}" || exit 0
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$TARGET_BRANCH"
+            git rebase "origin/$TARGET_BRANCH"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              echo "Published $DEST"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 3))
+          done
+          exit 1
+      - name: Upload seed block artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPER-SEED-${{ matrix.block }}
+          path: output/MARPER-SEED-${{ matrix.block }}
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
