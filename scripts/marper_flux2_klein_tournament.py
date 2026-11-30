@@ -26,6 +26,13 @@ ARENAS = [
     ("Arena japonesa", "Japanese myth combat arena, ancient temple and torii gates fused with fine circuitry, separated sun and moon in the sky, restrained teal and gold light with distant purple corruption, broad empty lower-center courtyard.")
 ]
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:70]
 
@@ -129,7 +136,7 @@ def main():
         (OUT/c).mkdir(parents=True,exist_ok=True)
     assets = load_assets()
     model_files = [Path("models/diffusion_models/flux-2-klein-4b-q4_0.gguf"), Path("models/text_encoders/Qwen3-4B-Q4_K_S.gguf"), Path("models/vae/flux2-vae.safetensors")]
-    model_sha256 = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in model_files}
+    model_sha256 = {str(p): sha256_file(p) for p in model_files}
     manifest = {
         "tournament":"MARPER FLUX.2 Klein 4B CPU persistent-server V3",
         "seed_block":BLOCK,"base_seed":BASE,
