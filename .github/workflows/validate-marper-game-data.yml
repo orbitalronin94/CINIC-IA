@@ -1,4 +1,4 @@
-name: Validate MARPER game data
+name: Validate MARPER game data and Godot runtime
 
 on:
   push:
@@ -17,7 +17,8 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  data:
+    name: Validate data and import rules
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,3 +33,22 @@ jobs:
         run: python game/scripts/validate_data.py
       - name: Exercise approved-art importer
         run: python game/scripts/import_approved_assets.py
+
+  godot:
+    name: Godot headless smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Godot 4.4.1
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: false
+      - name: Import project and parse scripts
+        run: godot --headless --path game --editor --quit
+      - name: Test prologue scene director
+        run: godot --headless --path game --script res://tests/scene_director_smoke.gd
+      - name: Boot main scene headlessly
+        run: godot --headless --path game --quit-after 3
