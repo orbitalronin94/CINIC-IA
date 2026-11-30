@@ -1,0 +1,131 @@
+name: MARPER — FLUX.2 Klein 4B Q4 CPU full V3 tournament
+
+on:
+  push:
+    paths:
+      - ".github/workflows/dispatch-marper-flux2.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marper-flux2-klein-v3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-model-cache:
+    name: Prepare FLUX.2 Klein Q4 CPU runtime and models
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore shared model and binary cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            models
+            bin
+          key: marper-flux2-klein-q4-cpu-v1-${{ runner.os }}
+      - name: Install download tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl unzip
+          python -m pip install --upgrade huggingface_hub
+      - name: Download quantized FLUX.2 Klein 4B CPU bundle
+        run: |
+          mkdir -p models bin
+          hf download manishdashsharma/flux2-klein-4b-gguf \
+            flux-2-klein-4b-q4_0.gguf Qwen3-4B-Q4_K_S.gguf flux2-vae.safetensors \
+            --local-dir models
+          test -s models/flux-2-klein-4b-q4_0.gguf
+          test -s models/Qwen3-4B-Q4_K_S.gguf
+          test -s models/flux2-vae.safetensors
+          du -h models/*
+      - name: Download pinned stable-diffusion.cpp CPU binary
+        run: |
+          TAG="master-945-a1ded76"
+          API="https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/tags/$TAG"
+          URL="$(curl -fsSL "$API" | grep -o '"browser_download_url": *"[^"]*"' | cut -d'"' -f4 | grep -E 'bin-Linux-Ubuntu-24\.04-x86_64\.zip' | head -n1)"
+          test -n "$URL"
+          curl -fL "$URL" -o /tmp/sd-cli.zip
+          unzip -oq /tmp/sd-cli.zip -d bin
+          test -x bin/sd-cli
+          ./bin/sd-cli --help | head -40
+      - name: Cache size and runner memory
+        run: |
+          free -h
+          du -sh models bin
+
+  generate:
+    name: V3 seed ${{ matrix.seed }} — 40 assets
+    needs: prepare-model-cache
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seed: ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20"]
+    env:
+      SEED_BLOCK: ${{ matrix.seed }}
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Checkout tournament repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore quantized model and CPU runtime
+        uses: actions/cache@v4
+        with:
+          path: |
+            models
+            bin
+          key: marper-flux2-klein-q4-cpu-v1-${{ runner.os }}
+      - name: Verify all model files and runtime
+        run: |
+          test -x bin/sd-cli
+          test -s models/flux-2-klein-4b-q4_0.gguf
+          test -s models/Qwen3-4B-Q4_K_S.gguf
+          test -s models/flux2-vae.safetensors
+          free -h
+          df -h .
+      - name: Install image tooling
+        run: python -m pip install --disable-pip-version-check "Pillow==10.4.0"
+      - name: Run complete V3 batch (20 characters + 3 enemies + 8 objects + 9 backgrounds)
+        run: python scripts/marper_flux2_klein_tournament.py
+      - name: Publish seed folder to repository
+        if: success()
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          DEST="art/sprites/flux2-klein-v3/MARPER-SEED-${SEED_BLOCK}"
+          mkdir -p "$DEST"
+          cp -a "output/MARPER-FLUX2-KLEIN-SEED-${SEED_BLOCK}/." "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Add MARPER FLUX.2 Klein V3 seed ${SEED_BLOCK}" || exit 0
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$TARGET_BRANCH"
+            git rebase "origin/$TARGET_BRANCH"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              echo "PUBLISHED=$DEST"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 4))
+          done
+          exit 1
+      - name: Upload full seed artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPER-FLUX2-KLEIN-SEED-${{ matrix.seed }}
+          path: output/MARPER-FLUX2-KLEIN-SEED-${{ matrix.seed }}
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
