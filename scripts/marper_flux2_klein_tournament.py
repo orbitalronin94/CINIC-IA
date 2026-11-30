@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Full MARPER V3 tournament using one persistent sd-server process per seed."""
-import os, re, json, time, base64, subprocess, urllib.request, urllib.error
+import os, re, json, time, base64, hashlib, subprocess, urllib.request, urllib.error
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -128,12 +128,16 @@ def main():
     for c in ("characters","enemies","objects","backgrounds","contact-sheets"):
         (OUT/c).mkdir(parents=True,exist_ok=True)
     assets = load_assets()
+    model_files = [Path("models/diffusion_models/flux-2-klein-4b-q4_0.gguf"), Path("models/text_encoders/Qwen3-4B-Q4_K_S.gguf"), Path("models/vae/flux2-vae.safetensors")]
+    model_sha256 = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in model_files}
     manifest = {
         "tournament":"MARPER FLUX.2 Klein 4B CPU persistent-server V3",
         "seed_block":BLOCK,"base_seed":BASE,
         "model":"FLUX.2 Klein 4B GGUF q4_0",
         "text_encoder":"Qwen3-4B Q4_K_S GGUF","vae":"flux2-vae.safetensors",
+        "model_sha256":model_sha256,"model_snapshot":"frozen-actions-cache-source-v3",
         "engine":"stable-diffusion.cpp sd-server native async API",
+        "cpu_build":"portable x86_64 baseline; GGML_NATIVE=OFF; AVX/AVX2/AVX512 disabled",
         "model_load_policy":"one persistent server process; weight residency TTL disabled (-1)",
         "spec":str(SPEC),"style_seed":STYLE,"resolution":"512x512 native",
         "steps":4,"guidance_txt_cfg":1.0,"assets":[],"failures":[]
@@ -146,7 +150,7 @@ def main():
     model_configured = False
     with log_path.open("w",encoding="utf-8") as log:
         proc = subprocess.Popen(
-            ["./sd-build/bin/sd-server","--model-dir","models","--listen-ip","127.0.0.1",
+            ["./sd-build-generic/bin/sd-server","--model-dir","models","--listen-ip","127.0.0.1",
              "--listen-port","1234","--weight-residency-ttl","-1",
              "--max-pending-jobs","2","--log-level","info"],
             stdout=log,stderr=subprocess.STDOUT,env=env
