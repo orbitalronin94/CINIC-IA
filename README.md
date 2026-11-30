@@ -13,6 +13,7 @@ GPT-2-base-bne es un modelo causal base, no un modelo de chat con plantilla de c
 1. Descargar y conservar los pesos y tokenizer de `PlanTL-GOB-ES/gpt2-base-bne`.
 2. Adquirir documentos filosóficos y anarquistas en español con procedencia y estado de derechos documentados.
 3. Mantener los textos originales separados de los futuros ejemplos SFT.
+4. Auditar integridad, metadatos, longitud mínima y duplicados tras cada adquisición.
 4. No iniciar entrenamiento hasta tener corpus inspeccionado, deduplicado y un holdout independiente.
 
 ## Modelo base
@@ -30,7 +31,7 @@ GPT-2-base-bne es un modelo causal base, no un modelo de chat con plantilla de c
 El workflow `Prepare model and expand corpus` se ejecuta manualmente, al cambiar los scripts/manifiestos de adquisición en `main` y cada lunes. También puede lanzarse desde **Actions → Prepare model and expand corpus → Run workflow**.
 
 El workflow ejecuta dos trabajos en paralelo:
-- `corpus`: explora categorías filosóficas de Wikisource y genera una cola de candidatos **sin aprobar**; después descarga únicamente las entradas del manifiesto con `download: true` y `rights_status: approved_pd_es`. Los candidatos nunca se convierten automáticamente en documentos aceptados.
+- `corpus`: explora categorías filosóficas de Wikisource y genera una cola de candidatos **sin aprobar**; después descarga únicamente las entradas del manifiesto con `download: true` y `rights_status: approved_pd_es`. Los candidatos nunca se convierten automáticamente en documentos aceptados. La cola `corpus/discovery/external-review-queue.json` incorpora registros de la Biblioteca Virtual Miguel de Cervantes y BIVALDI, todos en revisión de derechos. Tras la descarga se ejecuta `scripts/audit_corpus.py`, que informa de textos ausentes/cortos, metadatos incompletos y duplicados; su pase técnico no sustituye la revisión jurídica humana.
 - `model`: descarga el snapshot completo de Hugging Face, incluidos pesos, configuración y tokenizer.
 
 Los resultados se publican como artefactos de Actions. No se guardan pesos binarios ni grandes shards en Git. Los artefactos de Actions tienen retención limitada; el workflow permite reconstruirlos.
@@ -42,7 +43,8 @@ corpus/
   sources.json          # catálogo curado, licencias y URLs
   raw/wikisource/       # textos originales descargados
   manifests/            # procedencia, fecha y hashes
-  discovery/            # candidatos pendientes de revisión; no son corpus aceptado
+  discovery/            # candidatos Wikisource y cola externa pendiente de revisión
+  audit/                # informe de integridad, hashes y duplicados
 model/
   README.md             # ficha y política de almacenamiento
 scripts/
