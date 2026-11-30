@@ -1,198 +1,205 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a12">
-<title>MARPER — Prueba de combate</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>MARPER · El códice del sueño</title>
 <style>
-:root{--ink:#090a12;--panel:#111522eF;--line:#66533c;--paper:#e8d5a3;--copper:#c47b3a;--teal:#00e5c7;--purple:#8d54a8;--gold:#d9a441;--red:#a83d4b}
-*{box-sizing:border-box}body{margin:0;background:#080910;color:var(--paper);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid #80613d;background:linear-gradient(180deg,#30251d,#17151a);padding:10px 13px;border-radius:8px;min-height:42px}
-button:hover:not(:disabled){border-color:var(--teal);filter:brightness(1.15)}button:disabled{opacity:.35;cursor:not-allowed}
-button.primary{border-color:var(--teal);color:#cafff5}button.warn{border-color:var(--red)}button.gold{border-color:var(--gold)}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(12px,3vw,30px);border-bottom:1px solid #493b30;background:#0d1019}
-.brand{font-family:Georgia,serif;letter-spacing:.18em;color:var(--gold);font-size:19px}.sub{color:#9e9a91;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-main{max-width:1180px;margin:auto;padding:16px;display:grid;gap:12px}
-.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.pill{border:1px solid #514532;padding:5px 9px;border-radius:30px;font-size:12px;color:#cfc1a3;background:#14141b}
-.arena{position:relative;overflow:hidden;border:1px solid #69503a;border-radius:12px;min-height:330px;background:#151322;box-shadow:0 12px 40px #0009}
-.arena-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76}
-.arena:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08091020 0%,#090a12a0 100%);pointer-events:none}
-.arena-label{position:absolute;z-index:2;top:12px;left:14px;font:12px Georgia,serif;letter-spacing:.15em;color:#e8d5a3;text-shadow:0 2px 6px #000}
-.enemy-row,.party-row{position:absolute;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,24px);width:100%}
-.enemy-row{top:42px;height:47%}.party-row{bottom:0;height:47%;align-items:flex-end}
-.unit{position:relative;display:flex;cursor:pointer;flex-direction:column;align-items:center;min-width:0;width:26%;max-width:170px;text-align:center}
-.unit.boss{width:32%;max-width:210px}.enemy-row .unit.selected{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}.unit .sprite{width:100%;height:clamp(112px,24vw,205px);object-fit:contain;filter:drop-shadow(0 8px 6px #000b)}
-.party-row .unit .sprite{height:clamp(125px,25vw,205px)}
-.sprite{display:block}
-.unit-name{font:13px Georgia,serif;color:#f0dfb8;text-shadow:0 2px 5px #000;margin-top:1px}
-.hp{height:7px;width:90%;background:#27232a;border:1px solid #75644c;border-radius:8px;overflow:hidden;margin-top:4px}.hp>i{display:block;height:100%;background:linear-gradient(90deg,#8c293a,#e05b55);width:100%;transition:width .25s}
-.party-row .hp>i{background:linear-gradient(90deg,#167b73,#00e5c7)}
-.unit .tag{font-size:10px;color:#d5b879}
-.card{background:var(--panel);border:1px solid #4d4034;border-radius:10px;padding:12px;backdrop-filter:blur(8px)}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.metric{background:#121722;border:1px solid #393d42;border-radius:8px;padding:8px 10px}
-.metric label{display:flex;justify-content:space-between;font-size:11px;color:#b8ad99}.bar{height:8px;background:#292a31;border-radius:8px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:20%;transition:width .2s}.bar.sleep i{background:var(--purple)}.bar.lucid i{background:var(--teal)}.bar.gloss i{background:var(--gold)}
-.controls{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.section-title{font:16px Georgia,serif;color:var(--gold);margin:0 0 9px}
-.action-note{font-size:11px;color:#aaa08d;margin-top:3px;display:block}
-.log{height:154px;overflow:auto;background:#090c13;border:1px solid #383a40;border-radius:8px;padding:9px;font-size:12px;color:#c8c0b0}
-.log p{margin:0 0 6px}.log .good{color:#8ce5ce}.log .bad{color:#e69aa0}.log .story{color:#e2c47f}
-.statusline{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-footer{color:#8e887c;text-align:center;font-size:11px;padding:6px 12px 20px}
-.overlay{position:absolute;z-index:5;inset:0;display:none;align-items:center;justify-content:center;background:#070810d9;padding:18px;text-align:center}.overlay.show{display:flex}.overlay-box{max-width:440px;background:#151722;border:1px solid var(--gold);border-radius:12px;padding:24px}.overlay h2{font:26px Georgia,serif;color:var(--gold)}
-@media(max-width:680px){main{padding:10px}.metrics{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr}.arena{min-height:300px}.enemy-row{top:38px;height:45%}.party-row{height:44%}.unit-name{font-size:11px}.unit .sprite{height:clamp(100px,28vw,150px)}.party-row .unit .sprite{height:clamp(110px,29vw,155px)}header{padding:10px 12px}}
+:root{--bg:#09090d;--panel:#111117;--panel2:#191820;--line:#73583b;--bone:#ead9b4;--muted:#a89c86;--copper:#bd7541;--teal:#00d9c0;--gold:#d8aa52;--violet:#74458c;--blood:#9d3e4a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--bone);font:14px/1.35 Georgia,serif}
+body{background:radial-gradient(ellipse at 50% 0%,#25202a 0,#0a0a10 60%)}
+button{font:inherit;color:var(--bone);background:linear-gradient(#29232a,#14131a);border:1px solid #73583b;border-radius:4px;padding:10px 12px;cursor:pointer;transition:.15s}
+button:hover:not(:disabled),button.active{border-color:var(--teal);color:#e4fff9;box-shadow:0 0 12px #00d9c033}
+button:disabled{opacity:.35;cursor:not-allowed}
+.shell{max-width:1500px;margin:auto;padding:12px;display:grid;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #6c5135;padding:4px 4px 10px}
+.logo{font-size:clamp(18px,2.4vw,27px);letter-spacing:.2em;color:var(--gold);text-shadow:0 0 18px #d8aa5233}
+.kicker{font:10px/1.4 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a89b84}
+.header-right{display:flex;gap:8px;align-items:center}.seal{border:1px solid var(--line);padding:6px 10px;color:var(--gold);font:10px system-ui;letter-spacing:.14em}
+.location-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}
+.location-strip button{white-space:nowrap;font:10px system-ui;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px}
+.location-strip button.active{background:#26302d}
+.stage{position:relative;isolation:isolate;min-height:clamp(430px,54vw,660px);height:min(67vh,720px);border:1px solid #73583b;overflow:hidden;background:#17141c;box-shadow:0 16px 55px #000b}
+.stage-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:saturate(.88) contrast(1.05)}
+.stage:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#09090d55 0%,transparent 23%,#09090d18 52%,#09090de8 100%),linear-gradient(90deg,#09090d55,transparent 25%,transparent 75%,#09090d66)}
+.stage:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,#07070bb0 100%)}
+.scene-title{position:absolute;top:15px;left:18px;text-transform:uppercase;letter-spacing:.2em;color:#f0d7a4;text-shadow:0 2px 6px #000;font:11px system-ui}
+.chapter{position:absolute;top:15px;right:18px;color:#d9b66d;font:10px system-ui;letter-spacing:.14em;text-align:right}
+.enemies,.allies{position:absolute;left:0;right:0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,4vw,52px);pointer-events:none}
+.enemies{top:8%;height:42%}.allies{bottom:0;height:47%;align-items:flex-end}
+.figure{position:relative;width:clamp(95px,15vw,190px);height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 10px 7px #000b)}
+.figure.boss{width:clamp(125px,19vw,240px)}
+.figure .art{width:100%;height:calc(100% - 34px);object-fit:contain;object-position:center bottom}
+.figure canvas.art{display:block}
+.figure .name{width:100%;text-align:center;font-size:clamp(10px,1.1vw,14px);color:#f3e5c7;text-shadow:0 2px 5px #000;white-space:nowrap}
+.figure .hp{width:82%;height:5px;margin:4px auto 2px;background:#1a171b;border:1px solid #7d6b52}
+.figure .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8e2939,#e36a59)}
+.figure.ally .hp i{background:linear-gradient(90deg,#087d70,#00d9c0)}
+.figure.selected:after{content:"";position:absolute;inset:4px 0 18px;border:1px solid var(--gold);box-shadow:0 0 16px #d8aa5266;pointer-events:none}
+.figure.dead{opacity:.18;filter:grayscale(1)}
+.figure .role{font:9px system-ui;color:var(--gold);text-shadow:0 1px 5px #000}
+.floating-status{position:absolute;top:52px;left:18px;display:flex;gap:7px;flex-wrap:wrap}
+.stat-chip{background:#0b0b10bd;border:1px solid #8a6c45;padding:5px 8px;color:#e8d8b8;font:10px system-ui;backdrop-filter:blur(4px)}
+.bottom-ui{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:10px}
+.panel{background:linear-gradient(135deg,#17151bfa,#0d0e14fa);border:1px solid #594632;padding:12px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.panel-title{font-size:16px;color:var(--gold);letter-spacing:.06em}
+.turn{font:10px system-ui;color:var(--teal);letter-spacing:.12em;text-transform:uppercase}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.meter{background:#0b0d12;border:1px solid #39343a;padding:7px}
+.meter-head{display:flex;justify-content:space-between;gap:4px;font:9px system-ui;letter-spacing:.1em;color:#b8aa91}
+.track{height:5px;background:#29252c;margin-top:6px}.track i{display:block;height:100%;width:20%;background:var(--gold)}
+.track.sleep i{background:var(--violet)}.track.lucid i{background:var(--teal)}.track.gloss i{background:var(--gold)}.track.tokens i{background:var(--copper)}
+.commands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.command{text-align:left;min-height:58px}.command strong{display:block;font-size:13px;font-weight:normal}.command small{display:block;color:#a99d88;font:10px system-ui;margin-top:4px}
+.command.primary{border-color:#00a994}.command.danger{border-color:#8c3944}.command.gold{border-color:#a47b36}
+.right-col{display:grid;grid-template-rows:auto 1fr;gap:9px}
+.statuses{display:flex;gap:6px;flex-wrap:wrap}
+.log{height:155px;overflow:auto;background:#090a0f;border:1px solid #353039;padding:9px;font:11px/1.5 system-ui;color:#c9bda7}
+.log p{margin:0 0 5px}.log .good{color:#7fe0c8}.log .bad{color:#e18a91}.log .story{color:#e2c47f}
+.bottom-note{display:flex;justify-content:space-between;gap:10px;color:#817766;font:9px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.overlay{display:none;position:absolute;inset:0;z-index:5;background:#08080de8;align-items:center;justify-content:center;text-align:center;padding:20px}
+.overlay.show{display:flex}.overlay-card{max-width:430px;border:1px solid var(--gold);background:#15131a;padding:26px;box-shadow:0 0 40px #000}.overlay h2{color:var(--gold);font-size:27px;font-weight:normal}
+@media(max-width:760px){.shell{padding:7px;gap:7px}.stage{height:58vh;min-height:410px}.enemies{top:11%;height:37%;gap:0}.allies{height:43%;gap:0}.figure{width:30vw}.figure.boss{width:34vw}.figure .art{height:calc(100% - 32px)}.scene-title{font-size:9px;left:10px}.chapter{right:10px;font-size:9px}.floating-status{top:42px;left:10px}.bottom-ui{grid-template-columns:1fr}.meters{grid-template-columns:repeat(4,1fr)}.right-col{grid-template-columns:1fr 1fr;grid-template-rows:auto}.log{height:125px}.commands{grid-template-columns:repeat(3,minmax(0,1fr))}.command{padding:8px 6px;min-height:55px}.command strong{font-size:11px}.command small{font-size:9px}}
+@media(max-width:430px){.logo{font-size:16px}.seal{font-size:8px}.stage{min-height:390px;height:53vh}.enemies{top:14%;height:34%}.allies{height:42%}.figure{width:31vw}.figure.boss{width:36vw}.figure .name{font-size:9px}.meters{gap:4px}.meter{padding:5px}.meter-head{font-size:8px}.right-col{grid-template-columns:1fr}.log{height:95px}.commands{gap:5px}.command small{font-size:8px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">CÓDICE DE MARPER</div><div class="sub">Prueba web · Combate griego</div></div><div class="pill">PROTOTIPO 0.1</div></header>
-<main>
- <div class="topline"><div><strong>Revelación II — Orfeo</strong><div class="sub">La glosa no explica. La glosa registra.</div></div><div class="pill" id="turnLabel">Turno 1 · Soñador</div></div>
- <section class="arena" aria-label="Campo de combate">
-  <img class="arena-bg" alt="" src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/backgrounds/06_arena_greek.png">
-  <div class="arena-label">ARENA GRIEGA · SUEÑO DE MARPER</div>
-  <div class="enemy-row">
-   <div class="unit boss" id="unit-boss" onclick="selectTarget('boss')"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/05_orpheus_corrupt.png"></canvas><div class="unit-name">Orfeo corrupto</div><div class="hp"><i id="hp-boss"></i></div><div class="tag" id="tag-boss">Jefe · 110 PV</div></div>
-   <div class="unit" id="unit-eagle" onclick="selectTarget('eagle')"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/SombraQueTeHaceMirarAtr%C3%A1s.jpeg"></canvas><div class="unit-name">Sombra que mira atrás</div><div class="hp"><i id="hp-eagle"></i></div><div class="tag" id="tag-eagle">35 PV</div></div>
-   <div class="unit" id="unit-shadow" onclick="selectTarget('shadow')"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/%20EnemigoSombraPeque%C3%B1a.jpeg"></canvas><div class="unit-name">Sombra pequeña</div><div class="hp"><i id="hp-shadow"></i></div><div class="tag" id="tag-shadow">30 PV</div></div>
-  </div>
-  <div class="party-row">
-   <div class="unit" id="unit-dreamer"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/01_dreamer.png"></canvas><div class="unit-name">Soñador</div><div class="hp"><i id="hp-dreamer"></i></div><div class="tag" id="tag-dreamer">100 PV</div></div>
-   <div class="unit" id="unit-monk"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/02_monk_glossator.png"></canvas><div class="unit-name">Monje</div><div class="hp"><i id="hp-monk"></i></div><div class="tag" id="tag-monk">70 PV · Glosador</div></div>
-   <div class="unit" id="unit-summon"><div id="summonPlaceholder" class="pill">Invocación<br>pendiente</div><canvas class="sprite" id="summonSprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/04_prometheus_pure.png" style="display:none"></canvas><div class="unit-name" id="summonName">Prometeo puro</div><div class="hp"><i id="hp-summon"></i></div><div class="tag" id="tag-summon">No invocado</div></div>
-  </div>
-  <div class="overlay" id="endOverlay"><div class="overlay-box"><h2 id="endTitle">Combate terminado</h2><p id="endText"></p><button class="primary" onclick="location.reload()">Volver a empezar</button></div></div>
- </section>
- <section class="metrics">
-  <div class="metric"><label><span>SUEÑO</span><b id="sleepText">20 / 100</b></label><div class="bar sleep"><i id="sleepBar"></i></div></div>
-  <div class="metric"><label><span>LUCIDEZ</span><b id="lucidText">20 / 100</b></label><div class="bar lucid"><i id="lucidBar"></i></div></div>
-  <div class="metric"><label><span>GLOSA</span><b id="glossText">0 / 100</b></label><div class="bar gloss"><i id="glossBar"></i></div></div>
-  <div class="metric"><label><span>FICHAS</span><b id="tokensText">5</b></label><div class="sub">Moneda · invocación</div></div>
- </section>
- <section class="controls">
-  <div class="card"><h3 class="section-title" id="actionTitle">Turno del Soñador</h3><div class="actions" id="dreamerActions">
-   <button class="primary" onclick="dreamerAction('doubt')">Dudar <span class="action-note">Ataque básico · +5 Glosa</span></button>
-   <button class="warn" onclick="dreamerAction('cut')">Cortar Hilo <span class="action-note">Golpe fuerte · aumenta Sueño</span></button>
-   <button class="gold" onclick="dreamerAction('cover')">Cubrir al Monje <span class="action-note">Recibe por él este turno</span></button>
-  </div>
-  <div class="actions" id="monkActions" style="display:none">
-   <button class="primary" onclick="monkAction('gloss')">Glosar <span class="action-note">+25 Glosa · +5 Lucidez</span></button>
-   <button onclick="monkAction('whisper')">Susurrar <span class="action-note">Cura y reduce Sueño</span></button>
-   <button class="gold" id="summonButton" onclick="monkAction('summon')">Invocar <span class="action-note">100 Glosa · 3 Fichas</span></button>
-   <button onclick="monkAction('regloss')">Re-glosar <span class="action-note">Elimina Corrupción</span></button>
-  </div>
-  <div class="actions" id="summonActions" style="display:none">
-   <button class="primary" onclick="summonAction('fire')">Fuego Devuelto <span class="action-note">Daña a todos los corruptos</span></button>
-   <button onclick="summonAction('foresee')">Prever <span class="action-note">Revela quién atacará al Monje</span></button>
-  </div>
-  <div class="statusline"><span class="pill" id="coverStatus">Cobertura: inactiva</span><span class="pill" id="corruptStatus">Corrupción: 0%</span><span class="pill" id="durationStatus">Invocado: —</span></div>
-  </div>
-  <div class="card"><h3 class="section-title">Crónica del combate</h3><div class="log" id="log" aria-live="polite"><p class="story">El Monje abre el códice. Orfeo todavía mira hacia atrás.</p><p>El Soñador debe proteger al glosador mientras la página se corrige.</p></div><div class="sub" style="margin-top:8px">Orden: Soñador → Enemigos → Monje → Invocado</div></div>
- </section>
- <footer>Prototipo jugable no oficial · Valores de daño y curación provisionales para probar el ritmo; las reglas estructurales proceden de la Biblia de MARPER.</footer>
-</main>
+<div class="shell">
+<header><div><div class="logo">CÓDICE DE MARPER</div><div class="kicker">La glosa no explica · La glosa registra</div></div><div class="header-right"><div class="seal">REVELACIÓN II<br>EL MÚSICO QUE MIRÓ ATRÁS</div></div></header>
+<nav class="location-strip" id="locations" aria-label="Escenarios">
+<button class="active" data-bg="ArenaGriega.jpeg" data-label="Arena griega">Arena griega</button>
+<button data-bg="ArenaNórdica.jpeg" data-label="Arena nórdica">Arena nórdica</button>
+<button data-bg="ArenaEgipcia.jpeg" data-label="Arena egipcia">Arena egipcia</button>
+<button data-bg="ArenaJaponesa.jpeg" data-label="Arena japonesa">Arena japonesa</button>
+<button data-bg="Scriptorium.jpeg" data-label="Scriptorium">Scriptorium</button>
+<button data-bg="Convento.jpeg" data-label="Convento">Convento</button>
+<button data-bg="Celda.jpeg" data-label="Celda">Celda</button>
+<button data-bg="Consola.jpeg" data-label="Consola">Consola</button>
+<button data-bg="AbadíadeSilicio.jpeg" data-label="Abadía de Silicio">Abadía de Silicio</button>
+</nav>
+<section class="stage" id="stage">
+<img class="stage-bg" id="sceneBg" src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/ArenaGriega.jpeg" alt="">
+<div class="scene-title" id="sceneLabel">Arena griega · Sueño de Marper</div><div class="chapter">CAPÍTULO I · MITO GRIEGO<br>ENCUENTRO DE PURIFICACIÓN</div>
+<div class="floating-status"><span class="stat-chip" id="roundLabel">RONDA 01</span><span class="stat-chip">TURNO DEL SOÑADOR</span></div>
+<div class="enemies">
+<div class="figure boss selected" id="figure-boss" onclick="selectTarget('boss')"><canvas class="art" data-file="OrfeoCorrupto.jpeg"></canvas><div class="name">Orfeo corrupto</div><div class="hp"><i id="hp-boss"></i></div><div class="role" id="role-boss">MITO · JEFE</div></div>
+<div class="figure" id="figure-eagle" onclick="selectTarget('eagle')"><canvas class="art" data-file="SombraQueTeHaceMirarAtrás.jpeg"></canvas><div class="name">Sombra que mira atrás</div><div class="hp"><i id="hp-eagle"></i></div><div class="role" id="role-eagle">SOMBRA</div></div>
+<div class="figure" id="figure-shadow" onclick="selectTarget('shadow')"><canvas class="art" data-file=" EnemigoSombraPequeña.jpeg"></canvas><div class="name">Sombra pequeña</div><div class="hp"><i id="hp-shadow"></i></div><div class="role" id="role-shadow">SOMBRA</div></div>
+</div>
+<div class="allies">
+<div class="figure ally" id="figure-dreamer"><canvas class="art" data-file="Soñador.jpeg"></canvas><div class="name">Soñador</div><div class="hp"><i id="hp-dreamer"></i></div><div class="role" id="role-dreamer">PROTECTOR</div></div>
+<div class="figure ally" id="figure-monk"><canvas class="art" data-file="Monje.jpeg"></canvas><div class="name">Monje</div><div class="hp"><i id="hp-monk"></i></div><div class="role" id="role-monk">GLOSADOR</div></div>
+<div class="figure ally" id="figure-summon"><div id="summonBlank" class="role">SIN<br>INVOCAR</div><canvas class="art" id="summonArt" data-file="PrometeoPuro.jpeg" style="display:none"></canvas><div class="name">Prometeo puro</div><div class="hp"><i id="hp-summon"></i></div><div class="role" id="role-summon">INVOCACIÓN</div></div>
+</div>
+<div class="overlay" id="overlay"><div class="overlay-card"><h2 id="endTitle">MITO LIBERADO</h2><p id="endText"></p><button onclick="location.reload()">Volver a jugar</button></div></div>
+</section>
+<section class="bottom-ui">
+<div class="panel">
+<div class="panel-head"><div class="panel-title" id="actionTitle">El Soñador · Elige una acción</div><div class="turn" id="turn">TU TURNO</div></div>
+<div class="meters">
+<div class="meter"><div class="meter-head"><span>SUEÑO</span><b id="sleepText">20</b></div><div class="track sleep"><i id="sleepBar"></i></div></div>
+<div class="meter"><div class="meter-head"><span>LUCIDEZ</span><b id="lucidText">20</b></div><div class="track lucid"><i id="lucidBar"></i></div></div>
+<div class="meter"><div class="meter-head"><span>GLOSA</span><b id="glossText">0</b></div><div class="track gloss"><i id="glossBar"></i></div></div>
+<div class="meter"><div class="meter-head"><span>FICHAS</span><b id="tokenText">5</b></div><div class="track tokens"><i id="tokenBar"></i></div></div>
+</div>
+<div class="commands" id="dreamerCommands">
+<button class="command primary" onclick="dreamerAction('doubt')"><strong>Dudar</strong><small>Golpe preciso · +5 Glosa</small></button>
+<button class="command danger" onclick="dreamerAction('cut')"><strong>Cortar hilo</strong><small>Daño alto · +Sueño</small></button>
+<button class="command gold" onclick="dreamerAction('cover')"><strong>Cubrir al Monje</strong><small>Interponerse al ataque</small></button>
+</div>
+<div class="commands" id="monkCommands" style="display:none">
+<button class="command primary" onclick="monkAction('gloss')"><strong>Glosar</strong><small>+25 Glosa · +Lucidez</small></button>
+<button class="command" onclick="monkAction('whisper')"><strong>Susurrar</strong><small>Curar · reducir Sueño</small></button>
+<button class="command gold" id="summonButton" onclick="monkAction('summon')"><strong>Invocar</strong><small>100 Glosa · 3 Fichas</small></button>
+<button class="command" onclick="monkAction('regloss')"><strong>Re-glosar</strong><small>Limpiar corrupción</small></button>
+</div>
+<div class="commands" id="summonCommands" style="display:none">
+<button class="command primary" onclick="summonAction('fire')"><strong>Fuego devuelto</strong><small>Daño a todos</small></button>
+<button class="command" onclick="summonAction('foresee')"><strong>Prever</strong><small>Anticipar el ataque</small></button>
+</div>
+</div>
+<div class="right-col">
+<div class="panel statuses"><span class="stat-chip" id="coverStatus">COBERTURA · NO</span><span class="stat-chip" id="corruptStatus">CORRUPCIÓN · 0%</span><span class="stat-chip" id="summonStatus">PROMETEO · AUSENTE</span></div>
+<div class="panel"><div class="panel-head"><div class="panel-title">Crónica del margen</div><div class="turn">REGISTRO</div></div><div class="log" id="log"><p class="story">El Monje abre el códice. Orfeo todavía mira hacia atrás.</p><p>El Soñador protege al glosador. Selecciona un enemigo y decide cómo responder.</p></div></div>
+</div>
+</section>
+<div class="bottom-note"><span>MARPER · PROTOTIPO DE COMBATE</span><span>VALORES DE DAÑO PROVISIONALES · CANON SEGÚN LA BIBLIA</span></div>
+</div>
 <script>
-const BASE="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/";
-const S={
- dreamer:{hp:100,max:100},monk:{hp:70,max:70},
- boss:{hp:110,max:110,alive:true},eagle:{hp:35,max:35,alive:true},shadow:{hp:30,max:30,alive:true},
- summon:{hp:55,max:55,active:false,corruption:0,turns:0}
-};
-let sleep=20,lucid=20,gloss=0,tokens=5,round=1,cover=false,foresee=false,monkInterrupted=false,monkAsleep=false,dreamerAsleep=false,phase="dreamer",finished=false;
-const $=id=>document.getElementById(id);
-function log(msg,kind=""){const p=document.createElement("p");p.textContent=msg;if(kind)p.className=kind;$("log").appendChild(p);$("log").scrollTop=$("log").scrollHeight}
-function clamp(v){return Math.max(0,Math.min(100,v))}
-function setMeter(id,v,max){$(id).style.width=(Math.max(0,v)/max*100)+"%"}
+const ART='https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/';
+const state={dreamer:{hp:100,max:100},monk:{hp:70,max:70},boss:{hp:110,max:110,alive:true},eagle:{hp:35,max:35,alive:true},shadow:{hp:30,max:30,alive:true},summon:{hp:55,max:55,active:false,corruption:0,turns:0}};
+let sleep=20,lucid=20,gloss=0,tokens=5,round=1,cover=false,phase='dreamer',selected='boss',finished=false,monkInterrupted=false,monkAsleep=false,dreamerAsleep=false,foresee=false;
+const el=id=>document.getElementById(id);
+function log(s,c=''){const p=document.createElement('p');p.textContent=s;if(c)p.className=c;el('log').append(p);el('log').scrollTop=el('log').scrollHeight}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function setbar(id,v,max=100){el(id).style.width=(Math.max(0,v)/max*100)+'%'}
 function update(){
- $("sleepText").textContent=sleep+" / 100";setMeter("sleepBar",sleep,100);
- $("lucidText").textContent=lucid+" / 100";setMeter("lucidBar",lucid,100);
- $("glossText").textContent=gloss+" / 100";setMeter("glossBar",gloss,100);
- $("tokensText").textContent=tokens;
- ["dreamer","monk","boss","eagle","shadow","summon"].forEach(k=>{const x=S[k];const bar=$("hp-"+k);if(bar)bar.style.width=(Math.max(0,x.hp)/x.max*100)+"%"});
- $("tag-dreamer").textContent=S.dreamer.hp+" PV";$("tag-monk").textContent=S.monk.hp+" PV · Glosador";
- $("tag-boss").textContent=S.boss.alive?S.boss.hp+" PV · Jefe":"Liberado";
- $("tag-eagle").textContent=S.eagle.alive?S.eagle.hp+" PV":"Derrotada";
- $("tag-shadow").textContent=S.shadow.alive?S.shadow.hp+" PV":"Disipada";
- $("summonPlaceholder").style.display=S.summon.active?"none":"block";$("summonSprite").style.display=S.summon.active?"block":"none";
- $("tag-summon").textContent=S.summon.active?S.summon.hp+" PV": "No invocado";
- $("corruptStatus").textContent="Corrupción: "+S.summon.corruption+"%";
- $("durationStatus").textContent="Invocado: "+(S.summon.active?S.summon.turns+" turnos":"—");
- $("coverStatus").textContent="Cobertura: "+(cover?"activa":"inactiva");
- $("turnLabel").textContent="Turno "+round+" · "+({dreamer:"Soñador",monk:"Monje",summon:"Invocado"}[phase]||"Enemigos");
- $("actionTitle").textContent=phase==="dreamer"?(dreamerAsleep?"Soñador dormido":"Turno del Soñador"):phase==="monk"?(monkAsleep?"Monje dormido":"Turno del Monje"):"Turno del Invocado";
- $("dreamerActions").style.display=phase==="dreamer"&&!finished?"grid":"none";
- $("monkActions").style.display=phase==="monk"&&!finished?"grid":"none";
- $("summonActions").style.display=phase==="summon"&&!finished?"grid":"none";
- $("summonButton").disabled=!(gloss>=100&&tokens>=3&&!S.summon.active);
- if(phase==="monk"){$("summonButton").disabled=!(gloss>=100&&tokens>=3&&!S.summon.active);$("summonActions").style.display="none"}
- if(phase==="summon"&&!S.summon.active)$("summonActions").style.display="none";
+ el('sleepText').textContent=sleep;el('lucidText').textContent=lucid;el('glossText').textContent=gloss;el('tokenText').textContent=tokens;
+ setbar('sleepBar',sleep);setbar('lucidBar',lucid);setbar('glossBar',gloss);setbar('tokenBar',tokens,10);
+ ['dreamer','monk','boss','eagle','shadow','summon'].forEach(k=>{const x=state[k];const b=el('hp-'+k);if(b)b.style.width=(Math.max(0,x.hp)/x.max*100)+'%'});
+ ['boss','eagle','shadow'].forEach(k=>{el('figure-'+k).classList.toggle('dead',!state[k].alive)});
+ el('figure-summon').style.opacity=state.summon.active?'1':'.38';el('summonBlank').style.display=state.summon.active?'none':'block';el('summonArt').style.display=state.summon.active?'block':'none';
+ el('role-boss').textContent=state.boss.alive?state.boss.hp+' PV · JEFE':'MITO LIBERADO';
+ el('role-eagle').textContent=state.eagle.alive?state.eagle.hp+' PV':'DISIPADA';el('role-shadow').textContent=state.shadow.alive?state.shadow.hp+' PV':'DISIPADA';
+ el('role-dreamer').textContent=state.dreamer.hp+' PV';el('role-monk').textContent=state.monk.hp+' PV · GLOSADOR';el('role-summon').textContent=state.summon.active?state.summon.hp+' PV':'INVOCACIÓN';
+ el('coverStatus').textContent='COBERTURA · '+(cover?'SÍ':'NO');el('corruptStatus').textContent='CORRUPCIÓN · '+state.summon.corruption+'%';el('summonStatus').textContent='PROMETEO · '+(state.summon.active?state.summon.turns+' TURNOS':'AUSENTE');
+ el('roundLabel').textContent='RONDA '+String(round).padStart(2,'0');
+ el('turn').textContent=phase==='dreamer'?'TU TURNO':phase==='monk'?'GLOSA DEL MONJE':phase==='summon'?'ACCIÓN DEL INVOCADO':'RESPUESTA ENEMIGA';
+ el('actionTitle').textContent=phase==='dreamer'?'El Soñador · Elige una acción':phase==='monk'?'El Monje · Escribe la glosa':'Prometeo · El fuego devuelto';
+ el('dreamerCommands').style.display=phase==='dreamer'&&!finished?'grid':'none';el('monkCommands').style.display=phase==='monk'&&!finished?'grid':'none';el('summonCommands').style.display=phase==='summon'&&!finished?'grid':'none';
+ el('summonButton').disabled=!(gloss>=100&&tokens>=3&&!state.summon.active);
 }
-function changeDream(n){sleep=clamp(sleep+n);if(sleep>=100)end(false,"El Soñador se ha dormido. Marper sigue soñando.");}
+function changeSleep(n){sleep=clamp(sleep+n);if(sleep>=100)end(false,'El Soñador se ha dormido. Marper sigue soñando.')}
 function damage(target,n,source){
- if(finished)return;
- const x=S[target];x.hp=Math.max(0,x.hp-n);log(source+" causa "+n+" de daño.", "bad");
- if(target==="monk"){gloss=Math.max(0,gloss-20);monkInterrupted=true;log("El Monje es interrumpido: −20 Glosa y pierde su acción.","bad");}
- if(target==="dreamer"||target==="monk")changeDream(3);
- if(target==="summon"&&S.summon.active){S.summon.corruption=Math.min(100,S.summon.corruption+20);log("La Corrupción del invocado sube a "+S.summon.corruption+"%.","bad");if(S.summon.corruption>=100)corruptSummon();}
- if((target==="dreamer"&&x.hp<=0)||(target==="monk"&&x.hp<=0)){end(false,target==="monk"?"El Monje ha caído. La glosa queda interrumpida.":"El Soñador ha caído.");}
+ if(finished)return;const x=state[target];x.hp=Math.max(0,x.hp-n);log(source+' inflige '+n+' de daño.','bad');
+ if(target==='monk'){gloss=Math.max(0,gloss-20);monkInterrupted=true;log('El golpe interrumpe al Monje: pierde 20 Glosa y su acción.','bad')}
+ if(target==='dreamer'||target==='monk')changeSleep(3);
+ if(target==='summon'&&state.summon.active){state.summon.corruption=clamp(state.summon.corruption+20);if(state.summon.corruption>=100)corruptSummon()}
+ if((target==='dreamer'||target==='monk')&&x.hp<=0)end(false,target==='monk'?'El Monje ha caído. La glosa queda interrumpida.':'El Soñador ha caído.');
  update();
 }
-function heal(target,n){const x=S[target];const old=x.hp;x.hp=Math.min(x.max,x.hp+n);log((target==="monk"?"El Monje":"El Soñador")+" recupera "+(x.hp-old)+" PV.","good")}
-function enemyPhase(){
- phase="enemy";update();log("Los enemigos responden.");
- const coverNow=cover;
- if(S.boss.alive){
-  if(round%3===0){
-   const t=coverNow?"dreamer":"monk";
-   if(t==="monk")monkAsleep=true;else dreamerAsleep=true;
-   log("Orfeo usa Canto Roto: "+(t==="monk"?"el Monje":"el Soñador")+" queda dormido un turno.","bad");
-  }else{
-   const t=coverNow?"dreamer":"monk";damage(t,coverNow?8:7,"Orfeo · lira rota");
-  }
- }
- if(!finished&&S.eagle.alive){damage("dreamer",5,"Sombra que te hace mirar atrás")}
- if(!finished&&S.shadow.alive){damage(S.summon.active?"summon":(coverNow?"dreamer":"monk"),4,"Sombra pequeña")}
- cover=false;update();
-}
-function nextAfterDreamer(){if(finished)return;enemyPhase();if(finished)return;phase="monk";if(monkInterrupted||monkAsleep){monkInterrupted=false;monkAsleep=false;log("El Monje no puede actuar este turno.","bad");afterMonk();}else update()}
+function heal(k,n){const x=state[k],old=x.hp;x.hp=Math.min(x.max,x.hp+n);log((k==='monk'?'El Monje':'El Soñador')+' recupera '+(x.hp-old)+' PV.','good')}
+function selectTarget(k){if(!state[k].alive)return;selected=k;['boss','eagle','shadow'].forEach(x=>el('figure-'+x).classList.toggle('selected',x===k));log('Objetivo: '+({boss:'Orfeo corrupto',eagle:'Sombra que te hace mirar atrás',shadow:'Sombra pequeña'}[k])+'.')}
+function hit(k,n,move){if(!state[k].alive)return;state[k].hp=Math.max(0,state[k].hp-n);log(move+' alcanza a '+({boss:'Orfeo',eagle:'la Sombra que mira atrás',shadow:'la Sombra pequeña'}[k])+': '+n+' daño.','good');if(state[k].hp===0){state[k].alive=false;log(({boss:'Orfeo cae. La lira deja de sonar.',eagle:'La sombra que miraba atrás se disipa.',shadow:'La sombra pequeña se disipa.'})[k],'story')}if(!state.boss.alive&&!state.eagle.alive&&!state.shadow.alive)end(true,'Orfeo ha sido liberado. La glosa queda completada.');update()}
 function dreamerAction(a){
- if(phase!=="dreamer"||finished)return;
- if(dreamerAsleep){dreamerAsleep=false;log("El Soñador pierde su acción por Canto Roto.","bad");nextAfterDreamer();update();return;}
- if(a==="doubt"){const target=chooseEnemy();if(!target)return;hitEnemy(target,12,"Dudar");gloss=clamp(gloss+5);log("Dudar: +5 Glosa.");}
- if(a==="cut"){const target=chooseEnemy();if(!target)return;hitEnemy(target,25,"Cortar Hilo");changeDream(10);log("Cortar Hilo aumenta el Sueño.");}
- if(a==="cover"){cover=true;log("El Soñador se interpone. Los ataques dirigidos al Monje irán contra él.","good");}
+ if(phase!=='dreamer'||finished)return;
+ if(dreamerAsleep){dreamerAsleep=false;log('El Soñador pierde su acción por Canto Roto.','bad');nextAfterDreamer();return}
+ if(a==='doubt'){hit(selected,12,'Dudar');gloss=clamp(gloss+5);log('+5 Glosa.')}
+ if(a==='cut'){hit(selected,25,'Cortar Hilo');changeSleep(10);log('El esfuerzo aumenta el Sueño.')}
+ if(a==='cover'){cover=true;log('El Soñador se interpone para proteger al Monje.','good')}
  nextAfterDreamer();update();
 }
-let selectedTarget="boss";function selectTarget(k){if(S[k].alive){selectedTarget=k;document.querySelectorAll(".enemy-row .unit").forEach(x=>x.classList.remove("selected"));$("unit-"+k).classList.add("selected");log("Objetivo seleccionado: "+({boss:"Orfeo",eagle:"Sombra que te hace mirar atrás",shadow:"Sombra pequeña"}[k])+".");}}function chooseEnemy(){const keys=["boss","eagle","shadow"].filter(k=>S[k].alive);if(!keys.length)return null;if(S[selectedTarget]&&S[selectedTarget].alive)return selectedTarget;selectedTarget=keys[0];return selectedTarget}
-function hitEnemy(k,n,move){S[k].hp=Math.max(0,S[k].hp-n);log(move+" golpea a "+({boss:"Orfeo",eagle:"la Sombra que mira atrás",shadow:"la Sombra pequeña"}[k])+" ("+n+" daño).","good");if(S[k].hp===0){S[k].alive=false;log(({boss:"Orfeo cae. La lira deja de sonar.",eagle:"La Sombra que miraba atrás se disipa.",shadow:"La Sombra pequeña se disipa."})[k],"story")}if(!S.boss.alive&&!S.eagle.alive&&!S.shadow.alive)end(true,"Orfeo ha sido liberado. La glosa queda completada.");update()}
+function enemyPhase(){
+ phase='enemy';update();log('Los enemigos responden.');
+ const target=cover?'dreamer':'monk';
+ if(state.boss.alive){if(round%3===0){if(target==='monk')monkAsleep=true;else dreamerAsleep=true;log('Orfeo usa Canto Roto: '+(target==='monk'?'el Monje':'el Soñador')+' queda dormido un turno.','bad')}else damage(target,cover?8:7,'Orfeo · lira rota')}
+ if(!finished&&state.eagle.alive)damage('dreamer',5,'Sombra que te hace mirar atrás');
+ if(!finished&&state.shadow.alive)damage(state.summon.active?'summon':(cover?'dreamer':'monk'),4,'Sombra pequeña');
+ cover=false;update();
+}
+function nextAfterDreamer(){if(finished)return;enemyPhase();if(finished)return;phase='monk';if(monkInterrupted||monkAsleep){monkInterrupted=false;monkAsleep=false;log('El Monje no puede escribir este turno.','bad');afterMonk()}else update()}
 function monkAction(a){
- if(phase!=="monk"||finished)return;
- if(a==="gloss"){gloss=clamp(gloss+25);lucid=clamp(lucid+5);log("El Monje glosa: +25 Glosa y +5 Lucidez.","good")}
- if(a==="whisper"){heal("dreamer",15);heal("monk",10);changeDream(-15);log("Susurrar calma el sueño.","good")}
- if(a==="summon"){if(gloss<100||tokens<3||S.summon.active)return;gloss=0;tokens-=3;S.summon.active=true;S.summon.turns=3;log("Prometeo puro responde a la invocación. Coste: 3 Fichas y 100 Glosa.","story");}
- if(a==="regloss"){if(!S.summon.active){log("No hay invocado que re-glosar.");afterMonk();return}S.summon.corruption=0;log("El Monje re-glosa al invocado. Corrupción a cero.","good")}
+ if(phase!=='monk'||finished)return;
+ if(a==='gloss'){gloss=clamp(gloss+25);lucid=clamp(lucid+5);log('El Monje glosa: +25 Glosa y +5 Lucidez.','good')}
+ if(a==='whisper'){heal('dreamer',15);heal('monk',10);changeSleep(-15);log('El susurro calma el sueño.','good')}
+ if(a==='summon'){if(gloss<100||tokens<3||state.summon.active)return;gloss=0;tokens-=3;state.summon.active=true;state.summon.turns=3;log('Prometeo puro responde a la invocación. 3 Fichas y 100 Glosa.','story')}
+ if(a==='regloss'){if(!state.summon.active){log('No hay invocado que re-glosar.');afterMonk();return}state.summon.corruption=0;log('El Monje re-glosa a Prometeo. Corrupción eliminada.','good')}
  afterMonk();update();
 }
-function afterMonk(){if(finished)return;if(S.summon.active){phase="summon";update()}else finishRound()}
+function afterMonk(){if(finished)return;if(state.summon.active){phase='summon';update()}else finishRound()}
 function summonAction(a){
- if(phase!=="summon"||finished||!S.summon.active)return;
- if(a==="fire"){["boss","eagle","shadow"].forEach(k=>{if(S[k].alive)hitEnemy(k,20,"Fuego Devuelto")});}
- if(a==="foresee"){foresee=true;const will=cover?"Soñador (cubriendo al Monje)":"Monje";log("Prever: el próximo ataque dirigido al Monje lo recibirá "+will+".","good")}
- if(finished)return;
- S.summon.turns--;if(S.summon.turns<=0){S.summon.active=false;log("Prometeo puro se despide: su invocación ha terminado.","story")}
- finishRound();update();
+ if(phase!=='summon'||finished||!state.summon.active)return;
+ if(a==='fire'){['boss','eagle','shadow'].forEach(k=>{if(state[k].alive)hit(k,20,'Fuego devuelto')})}
+ if(a==='foresee'){foresee=true;log('Prever: el siguiente ataque contra el Monje queda anticipado.','good')}
+ if(finished)return;state.summon.turns--;if(state.summon.turns<=0){state.summon.active=false;log('Prometeo puro se despide y abandona el combate.','story')}finishRound();
 }
-function corruptSummon(){log("El invocado alcanza 100% de Corrupción y se vuelve contra el equipo durante un turno.","bad");damage("dreamer",12,"Prometeo corrompido");S.summon.active=false;S.summon.corruption=0;log("El invocado desaparece tras su turno corrupto.","bad")}
-function finishRound(){if(finished)return;round++;phase="dreamer";cover=false;update();if(foresee){log("Prever ya ha cumplido su función.");foresee=false}}
-function end(win,msg){if(finished)return;finished=true;if(win){tokens+=3;log("Victoria: +3 Fichas y glosa completada.","good")}$("endTitle").textContent=win?"MITO LIBERADO":"GAME OVER";$("endText").textContent=msg;$("endOverlay").classList.add("show");$("dreamerActions").style.display="none";$("monkActions").style.display="none";$("summonActions").style.display="none";update()}
-function keyImage(canvas){
- const src=canvas.dataset.src;const img=new Image();img.crossOrigin="anonymous";
- img.onload=()=>{const ctx=canvas.getContext("2d",{willReadFrequently:true});const w=img.naturalWidth,h=img.naturalHeight;canvas.width=w;canvas.height=h;ctx.drawImage(img,0,0);try{const frame=ctx.getImageData(0,0,w,h),d=frame.data;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];if(r>175&&b>145&&r>g*1.55&&b>g*1.45){const strength=Math.min(1,(r-g)/150,(b-g)/130);d[i+3]=Math.round(d[i+3]*(1-strength));}}ctx.putImageData(frame,0,0)}catch(e){log("No se pudo aplicar chroma key a un sprite externo.","bad")}};
- img.onerror=()=>{canvas.style.display="none";log("No se pudo cargar un sprite: "+src.split("/").pop(),"bad")};img.src=src;
-}
-document.querySelectorAll("canvas[data-src]").forEach(keyImage);
+function corruptSummon(){log('Prometeo alcanza el 100% de Corrupción.','bad');damage('dreamer',12,'Prometeo corrompido');state.summon.active=false;state.summon.corruption=0}
+function finishRound(){if(finished)return;round++;phase='dreamer';cover=false;if(foresee){log('La previsión se desvanece.');foresee=false}update()}
+function end(win,msg){if(finished)return;finished=true;if(win){tokens+=3;log('Victoria: +3 Fichas.','good')}el('endTitle').textContent=win?'MITO LIBERADO':'EL SUEÑO SE CIERRA';el('endText').textContent=msg;el('overlay').classList.add('show');update()}
+function loadKeyed(canvas){const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{const c=canvas.getContext('2d',{willReadFrequently:true});canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;c.drawImage(img,0,0);try{const f=c.getImageData(0,0,canvas.width,canvas.height),d=f.data;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];if(r>150&&b>125&&r>g*1.35&&b>g*1.25){const a=Math.min(1,(r-g)/125,(b-g)/110);d[i+3]=Math.round(d[i+3]*(1-a))}}c.putImageData(f,0,0)}catch(e){log('No se pudo recortar el fondo magenta de un sprite.','bad')}};img.onerror=()=>{log('No se pudo cargar '+canvas.dataset.file,'bad')};img.src=ART+encodeURIComponent(canvas.dataset.file)}
+document.querySelectorAll('canvas[data-file]').forEach(loadKeyed);
+document.querySelectorAll('#locations button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#locations button').forEach(x=>x.classList.remove('active'));b.classList.add('active');el('sceneBg').src=ART+encodeURIComponent(b.dataset.bg);el('sceneLabel').textContent=b.dataset.label+' · Sueño de Marper'}));
 update();
 </script>
 </body></html>
