@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "source": "Biblioteca Virtual Miguel de Cervantes catalogue search, subject pages and linked BIVALDI records",
+  "note": "Research queue only. None of these records is approved for download or training. Review author, translator, edition, jurisdiction and repository reuse terms individually.",
+  "candidate_count": 12,
+  "accepted_count": 0,
+  "candidates": [
+    {
+      "title": "Las bases morales y sociológicas de la anarquía",
+      "author": "Pietro Gori",
+      "translator": "J. Prat",
+      "publication": "Barcelona, Imprenta Germinal, 1918",
+      "catalog_url": "https://www.cervantesvirtual.com/obras/materia/anarquismo-25236",
+      "relation": "fe_personal",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Traducción atribuida a J. Prat; verificar identidad y fecha de fallecimiento del traductor y derechos de la reproducción."
+    },
+    {
+      "title": "El capitalista y el trabajador y los inocentes",
+      "author": "José Sánchez Rosa",
+      "publication": "Sevilla, Tip. de R. Madolell, 1918",
+      "catalog_url": "https://www.cervantesvirtual.com/obras/materia/anarquismo-25236",
+      "relation": "fe_personal",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Autor fallecido en 1936; verificar edición digital y condiciones de reutilización del PDF."
+    },
+    {
+      "title": "Contestación a una creyente",
+      "author": "Sébastien Faure",
+      "publication": "Barcelona, Imprenta Germinal, 1916 (aprox.)",
+      "catalog_url": "https://www.cervantesvirtual.com/obras/materia/anarquismo-25236",
+      "relation": "fe_personal",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Comprobar edición y reproducción; el autor falleció en 1942."
+    },
+    {
+      "title": "Los crímenes de Dios",
+      "author": "Sébastien Faure",
+      "translator": "J. Prat",
+      "publication": "Barcelona, Imprenta Germinal, 1919",
+      "catalog_url": "https://www.cervantesvirtual.com/obras/materia/anarquismo-25236",
+      "relation": "fe_personal",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Traducción de J. Prat; revisar derechos del traductor y reproducción."
+    },
+    {
+      "title": "El fin de la anarquía",
+      "author": "Charles Bigot",
+      "translator": "José Orozco",
+      "publication": "Madrid/Málaga, 1880",
+      "catalog_url": "https://www.cervantesvirtual.com/portales/festival_de_teatro_clasico_de_almagro/obras/materia/anarquismo-25236",
+      "relation": "adversario_intelectual",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Verificar datos biográficos del traductor y localizar el recurso original."
+    },
+    {
+      "title": "La Rusia Roja. Cómo tomaron el poder los bolcheviques",
+      "author": "Manuel Buenacasa",
+      "publication": "Biblioteca Renovación Proletaria, vol. 5, abril de 1920",
+      "catalog_url": "https://www.cervantesvirtual.com/obras/materia/anarquismo-25236",
+      "relation": "adversario_intelectual",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Autor fallecido en 1964; todavía no está en dominio público en España."
+    },
+    {
+      "title": "¿Qué es el Sindicato Único?",
+      "author": "Manuel Buenacasa",
+      "publication": "Editorial Aurora, 1919 (aprox.)",
+      "catalog_url": "https://www.cervantesvirtual.com/portales/instituto_literatura_y_linguistica_portuondo_valdor/obras/materia/anarquismo-25236",
+      "relation": "fe_personal",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Autor fallecido en 1964; derechos vigentes."
+    },
+    {
+      "title": "La Barbarie gubernamental en España",
+      "author": "Autor por verificar",
+      "publication": "Brooklyn, Imp. de El Despertar, 1897",
+      "catalog_url": "https://www.cervantesvirtual.com/portales/clasicos_en_la_biblioteca_nacional/obras/materia/anarquismo-y-anarquistas-espana-historia-31718",
+      "relation": "fe_personal",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Falta autoría identificada; no descargar hasta resolverla."
+    },
+    {
+      "title": "Curso de Derecho Político según la filosofía política moderna y la legislación vigente",
+      "author": "Vicente Santamaría de Paredes; Eduardo Pérez Pujol",
+      "publication": "Valencia, 1880",
+      "catalog_url": "https://www.cervantesvirtual.com/obra/curso-de-derecho-politico-segun-la-filosofia-politica-moderna-y-la-legislacion-vigente/",
+      "relation": "adversario_intelectual",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Catálogo enlaza a BIVALDI y declara Public Domain Mark; revisar las condiciones del archivo fuente."
+    },
+    {
+      "title": "Los ocho libros de República",
+      "author": "Pedro Simón Abril; Luis Ganareo; Diego de Robles",
+      "publication": "Zaragoza, 1584",
+      "catalog_url": "https://cervantesvirtual.com/portales/biblioteca_virtual_del_banco_de_la_republica/obra/los-ocho-libros-de-republica-texto-impreso/",
+      "relation": "adversario_intelectual",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Registro declara Public Domain Mark; comprobar descarga, OCR y atribución editorial."
+    },
+    {
+      "title": "Filosofía crítica",
+      "author": "Ramón Turró; Gabriel Miró",
+      "publication": "Atenea S. E., 1919",
+      "catalog_url": "https://www.cervantesvirtual.com/portales/biblioteca_americana/obra/filosofia-critica-texto-impreso/",
+      "relation": "adversario_intelectual",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Registro señala Public Domain Mark; verificar coautoría, edición y derechos de reproducción."
+    },
+    {
+      "title": "Filosofia racional, natural, metafísica i moral",
+      "author": "Juan Bautista Berni; Antonio Bordazar de Artazu",
+      "publication": "1736",
+      "catalog_url": "https://cervantesvirtual.com/portales/real_academia_espanola/obra/filosofia-racional-natural-metafisica-i-moral-texto-impreso/",
+      "relation": "adversario_intelectual",
+      "rights_status": "review_required",
+      "download": false,
+      "reason": "Registro señala Public Domain Mark; revisar archivo original y OCR."
+    }
+  ]
+}
