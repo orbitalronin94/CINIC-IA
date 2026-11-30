@@ -1,37 +1,43 @@
 extends Control
 
 const PROLOGUE_PATH := "res://data/story/prologue.json"
+const StageViewScript = preload("res://scripts/ui/stage_view.gd")
+const DialogueBoxScript = preload("res://scripts/ui/dialogue_box.gd")
+const SceneDirectorScript = preload("res://scripts/scene_director.gd")
 
 var _story: Dictionary = {}
-var _line_index: int = 0
-var _speaker_label: Label
-var _dialogue_label: Label
-var _continue_button: Button
+var _dialogue: Control
+var _director: Node
 
 
 func _ready() -> void:
+	_director = SceneDirectorScript.new()
+	add_child(_director)
+	_director.line_changed.connect(_on_line_changed)
+	_director.scene_finished.connect(_on_scene_finished)
+	_director.scene_error.connect(_show_error)
 	_show_title()
 
 
 func _clear_screen() -> void:
 	for child in get_children():
+		if child == _director:
+			continue
 		remove_child(child)
 		child.queue_free()
 
 
-func _make_background(color: Color) -> ColorRect:
+func _make_background(color: Color) -> void:
 	var background := ColorRect.new()
 	background.color = color
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
-	return background
 
 
 func _make_centered_column() -> VBoxContainer:
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-
 	var column := VBoxContainer.new()
 	column.custom_minimum_size = Vector2(560, 0)
 	column.add_theme_constant_override("separation", 22)
@@ -87,109 +93,46 @@ func _start_new_game() -> void:
 	if file == null:
 		_show_error("No se pudo abrir el prólogo: " + PROLOGUE_PATH)
 		return
-
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	if not parsed is Dictionary:
 		_show_error("El archivo de prólogo no contiene un objeto JSON válido.")
 		return
-
 	_story = parsed
-	_line_index = 0
-	if not _story.has("lines") or not _story["lines"] is Array or _story["lines"].is_empty():
-		_show_error("El prólogo no contiene líneas narrativas.")
-		return
-
 	_show_story()
+	_director.start_from_file(PROLOGUE_PATH)
 
 
 func _show_story() -> void:
 	_clear_screen()
-	_make_background(Color("#17151b"))
-
 	var layout := VBoxContainer.new()
 	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layout.add_theme_constant_override("separation", 0)
 	add_child(layout)
 
-	var stage := Control.new()
+	var stage: Control = StageViewScript.new()
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	layout.add_child(stage)
+	stage.configure(str(_story.get("background_source", "")), str(_story.get("location_label", "MARPER")))
 
-	var stage_color := ColorRect.new()
-	stage_color.color = Color("#29252d")
-	stage_color.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	stage.add_child(stage_color)
-
-	var location := Label.new()
-	location.text = str(_story.get("location_label", "MARPER"))
-	location.position = Vector2(34, 24)
-	location.add_theme_font_size_override("font_size", 14)
-	location.add_theme_color_override("font_color", Color("#c5b99d"))
-	stage.add_child(location)
-
-	var pending := Label.new()
-	pending.text = "FONDO PENDIENTE DE IMPORTACIÓN\n" + str(_story.get("background_source", ""))
-	pending.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pending.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	pending.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	pending.add_theme_font_size_override("font_size", 18)
-	pending.add_theme_color_override("font_color", Color("#77717d"))
-	stage.add_child(pending)
-
-	var dialogue_panel := PanelContainer.new()
-	dialogue_panel.custom_minimum_size.y = 210
-	dialogue_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	layout.add_child(dialogue_panel)
-
-	var story_panel := VBoxContainer.new()
-	story_panel.add_theme_constant_override("separation", 12)
-	dialogue_panel.add_child(story_panel)
-
-	_speaker_label = Label.new()
-	_speaker_label.add_theme_font_size_override("font_size", 17)
-	_speaker_label.add_theme_color_override("font_color", Color("#83c9bf"))
-	story_panel.add_child(_speaker_label)
-
-	_dialogue_label = Label.new()
-	_dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_dialogue_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_dialogue_label.add_theme_font_size_override("font_size", 24)
-	_dialogue_label.add_theme_color_override("font_color", Color("#eee9df"))
-	story_panel.add_child(_dialogue_label)
-
-	var controls := HBoxContainer.new()
-	controls.alignment = BoxContainer.ALIGNMENT_END
-	story_panel.add_child(controls)
-
-	_continue_button = _make_button("Continuar")
-	_continue_button.pressed.connect(_advance_story)
-	controls.add_child(_continue_button)
-
-	_render_current_line()
+	_dialogue = DialogueBoxScript.new()
+	_dialogue.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_child(_dialogue)
+	_dialogue.advance_requested.connect(_director.advance)
 
 
-func _render_current_line() -> void:
-	var lines: Array = _story["lines"]
-	var line: Dictionary = lines[_line_index]
-	_speaker_label.text = str(line.get("speaker", ""))
-	_dialogue_label.text = str(line.get("text", ""))
-	_continue_button.text = "Continuar" if _line_index < lines.size() - 1 else "Volver al título"
+func _on_line_changed(line: Dictionary, current_index: int, total_lines: int) -> void:
+	if is_instance_valid(_dialogue):
+		_dialogue.present(line, current_index, total_lines)
 
 
-func _advance_story() -> void:
-	var lines: Array = _story["lines"]
-	if _line_index < lines.size() - 1:
-		_line_index += 1
-		_render_current_line()
-	else:
-		_show_prologue_end()
+func _on_scene_finished() -> void:
+	_show_prologue_end()
 
 
 func _show_prologue_end() -> void:
 	_clear_screen()
 	_make_background(Color("#100e17"))
 	var column := _make_centered_column()
-
 	var heading := Label.new()
 	heading.text = "PRÓLOGO · PRIMERA ESCENA"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -198,7 +141,7 @@ func _show_prologue_end() -> void:
 	column.add_child(heading)
 
 	var note := Label.new()
-	note.text = "La secuencia de diálogo ya se carga desde datos externos.\nFaltan integrar el fondo y los sprites revisados, y continuar el guion."
+	note.text = "La escena se carga desde datos externos y utiliza componentes reutilizables.\nEl fondo aparecerá aquí cuando se apruebe e importe el recurso."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_font_size_override("font_size", 17)
