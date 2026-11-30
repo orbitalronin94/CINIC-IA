@@ -1,8 +1,8 @@
 {
   "block": "MARPER-SEED-01",
   "style_seed_family": "MARPER-SEINEN-CYBERPUNK-01",
-  "model": "rupeshs/sdxs-512-0.9-openvino",
-  "engine": "FastSD CPU / OpenVINO / TAESD",
+  "model": "rupeshs/SDXL-Lightning-2steps-openvino-int8",
+  "engine": "FastSD CPU / OpenVINO INT8 / SDXL-Lightning 2-step",
   "base_seed": 20271130,
   "style_variant": "crisp modern seinen anime cel shading, confident clean ink contours, restrained painterly highlights",
   "resolution_generated": "512x512",
@@ -340,5 +340,5 @@
     }
   ],
   "completed_assets": 47,
-  "elapsed_seconds": 228.78
+  "elapsed_seconds": 395.72
 }
