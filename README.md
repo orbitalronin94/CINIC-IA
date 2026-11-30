@@ -59,6 +59,15 @@ scripts/
 - No se entrenará directamente con textos completos sin conservar fuente, edición, traductor y estado de derechos.
 - No se confundirán libros fuente con diálogos sintéticos SFT.
 
+## Mapa de afinidades y adversarios filosóficos
+
+Cada documento del manifiesto lleva una etiqueta `philosophical_relation`:
+
+- **FE PERSONAL (`fe_personal`):** autores y corrientes de afinidad, inspiración o convicción filosófica de DIÓGENES.
+- **ADVERSARIO INTELECTUAL (`adversario_intelectual`):** autores y corrientes que debe estudiar en su versión más sólida para debatirlos y someterlos a crítica.
+
+La etiqueta no decide quién tiene razón. DIÓGENES debe reconocer argumentos válidos en sus adversarios, criticar errores de sus referentes y evitar caricaturizar cualquier corriente. El manifiesto incluye también una lista de autores pendientes de incorporar, ya clasificados según esta relación.
+
 ## Corpus fuente incorporado al manifiesto
 
 El catálogo curado contiene **25 documentos** (23 marcados para descarga automática y 2 pendientes de revisión de derechos):
