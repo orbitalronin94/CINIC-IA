@@ -137,6 +137,88 @@
       "rights_status": "approved_pd_es",
       "rights_note": "Artículo original publicado en Solidaridad Obrera, Gijón, 25-XII-1909. Autor fallecido en 1925; mantener atribución y procedencia.",
       "download": true
+    },
+    {
+      "id": "barrett_la_antinomia_probabilidad",
+      "title": "La antinomia y la probabilidad",
+      "author": "Rafael Barrett",
+      "publication_year": null,
+      "translator": null,
+      "source": "Wikisource",
+      "page_title": "La_antinomia_y_la_probabilidad",
+      "url": "https://es.wikisource.org/wiki/La_antinomia_y_la_probabilidad",
+      "domain": "es.wikisource.org",
+      "category": [
+        "filosofía",
+        "lógica",
+        "probabilidad",
+        "epistemología",
+        "pensamiento_crítico"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Ensayo original en español. Rafael Barrett falleció en 1910; Wikisource identifica sus obras originales como dominio público. Mantener atribución y procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_la_esclavitud_estado_1908",
+      "title": "La esclavitud y el estado",
+      "author": "Rafael Barrett",
+      "publication_year": 1908,
+      "translator": null,
+      "source": "Wikisource",
+      "page_title": "La_esclavitud_y_el_estado",
+      "url": "https://es.wikisource.org/wiki/La_esclavitud_y_el_estado",
+      "domain": "es.wikisource.org",
+      "category": [
+        "crítica_del_estado",
+        "trabajo",
+        "explotación",
+        "anarquismo",
+        "historia_social"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Artículo original publicado en El Diario, Asunción, 15 de junio de 1908. Barrett falleció en 1910; mantener atribución y procedencia.",
+      "download": true
+    },
+    {
+      "id": "claramunt_la_acracia_justicia_mujer_1899",
+      "title": "La acracia... hará justicia a la mujer",
+      "author": "Teresa Claramunt",
+      "publication_year": 1899,
+      "translator": null,
+      "source": "Wikisource",
+      "page_title": "La_acracia..._hará_justicia_a_la_mujer",
+      "url": "https://es.wikisource.org/wiki/La_acracia..._har%C3%A1_justicia_a_la_mujer",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "feminismo",
+        "igualdad",
+        "crítica_social"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Texto original extraído de A la mujer, Fraternidad, n.º 4, Gijón, 1899. Teresa Claramunt falleció en 1931/1932; supera el plazo de 80 años aplicable en España. Mantener atribución y procedencia.",
+      "download": true
+    },
+    {
+      "id": "claramunt_en_la_carcel",
+      "title": "En la cárcel",
+      "author": "Teresa Claramunt",
+      "publication_year": 1896,
+      "translator": null,
+      "source": "Wikisource",
+      "page_title": "En_la_cárcel",
+      "url": "https://es.wikisource.org/wiki/En_la_c%C3%A1rcel",
+      "domain": "es.wikisource.org",
+      "category": [
+        "memoria",
+        "represión",
+        "historia_social",
+        "anarquismo"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Relato autobiográfico original en español sobre su detención en 1896. Autora fallecida en 1931/1932; supera el plazo de 80 años aplicable en España. Mantener atribución y procedencia.",
+      "download": true
     }
   ]
 }
