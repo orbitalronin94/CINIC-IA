@@ -25,8 +25,8 @@ jobs:
         with:
           path: |
             models
-            bin
-          key: marper-flux2-klein-q4-cpu-server-v2-${{ runner.os }}
+            sd-build
+          key: marper-flux2-klein-q4-cpu-server-source-v3-${{ runner.os }}
       - name: Install download tools
         run: |
           sudo apt-get update
@@ -46,20 +46,18 @@ jobs:
           test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf
           test -s models/vae/flux2-vae.safetensors
           du -h models/*/*
-      - name: Download pinned stable-diffusion.cpp CPU server binary
+      - name: Build current stable-diffusion.cpp CPU server with FLUX.2 Klein support
         run: |
-          TAG="master-945-a1ded76"
-          API="https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/tags/$TAG"
-          URL="$(curl -fsSL "$API" | grep -o '"browser_download_url": *"[^"]*"' | cut -d'"' -f4 | grep -E 'bin-Linux-Ubuntu-24\.04-x86_64\.zip' | head -n1)"
-          test -n "$URL"
-          curl -fL "$URL" -o /tmp/sd-cli.zip
-          unzip -oq /tmp/sd-cli.zip -d bin
-          test -x bin/sd-server
-          ./bin/sd-server --help | head -50
+          sudo apt-get install -y build-essential cmake pkg-config libwebp-dev libcurl4-openssl-dev
+          git clone --depth 1 --recurse-submodules --branch master-1158-b3319c0 https://github.com/leejet/stable-diffusion.cpp /tmp/stable-diffusion.cpp
+          cmake -S /tmp/stable-diffusion.cpp -B sd-build -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON
+          cmake --build sd-build --config Release --parallel 4
+          test -x sd-build/bin/sd-server
+          sd-build/bin/sd-server --help | head -50
       - name: Cache size and runner memory
         run: |
           free -h
-          du -sh models bin
+          du -sh models sd-build
 
   generate:
     name: V3 seed ${{ matrix.seed }} — 40 assets (one persistent model load)
@@ -86,11 +84,13 @@ jobs:
         with:
           path: |
             models
-            bin
-          key: marper-flux2-klein-q4-cpu-server-v2-${{ runner.os }}
-      - name: Verify model bundle and server
+            sd-build
+          key: marper-flux2-klein-q4-cpu-server-source-v3-${{ runner.os }}
+      - name: Install runtime libraries and verify model bundle/server
         run: |
-          test -x bin/sd-server
+          sudo apt-get update
+          sudo apt-get install -y libwebp-dev libcurl4-openssl-dev
+          test -x sd-build/bin/sd-server
           test -s models/diffusion_models/flux-2-klein-4b-q4_0.gguf
           test -s models/text_encoders/Qwen3-4B-Q4_K_S.gguf
           test -s models/vae/flux2-vae.safetensors
