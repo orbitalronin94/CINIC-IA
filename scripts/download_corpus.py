@@ -34,8 +34,8 @@ def main():
     records=[]; failures=[]; session=requests.Session(); session.headers.update(HEADERS)
     for offset in range(0,len(approved),20):
         batch=approved[offset:offset+20]
-        params={"action":"query","format":"json","prop":"extracts|revisions","rvprop":"ids",
-            "rvlimit":1,"explaintext":1,"redirects":1,"exchars":1000000,"maxlag":5,
+        params={"action":"query","format":"json","prop":"extracts|info","inprop":"url",
+            "explaintext":1,"redirects":1,"exchars":1000000,"maxlag":5,
             "titles":"|".join(x["page_title"] for x in batch)}
         try:
             response,payload=get_json(session,params)
@@ -61,7 +61,7 @@ def main():
                     digest=hashlib.sha256(body.encode("utf-8")).hexdigest()
                     records.append({"id":item["id"],"title":item["title"],"author":item["author"],
                         "translator":item.get("translator"),"source_url":item["url"],"retrieved_url":response.url,
-                        "page_id":page.get("pageid"),"revision_id":page.get("revisions",[{}])[0].get("revid") if page.get("revisions") else None,
+                        "page_id":page.get("pageid"),"revision_id":page.get("lastrevid"),
                         "rights_status":item["rights_status"],"rights_note":item.get("rights_note"),
                         "sha256":digest,"characters":len(body),"file":str(path.relative_to(ROOT)),
                         "retrieved_at":datetime.now(timezone.utc).isoformat()})
