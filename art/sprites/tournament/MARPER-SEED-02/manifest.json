@@ -1,8 +1,8 @@
 {
   "block": "MARPER-SEED-02",
   "style_seed_family": "MARPER-SEINEN-CYBERPUNK-01",
-  "model": "rupeshs/sdxs-512-0.9-openvino",
-  "engine": "FastSD CPU / OpenVINO / TAESD",
+  "model": "gsdf/Counterfeit-V2.5_fp16 + latent-consistency/lcm-lora-sdv1-5",
+  "engine": "FastSD CPU / PyTorch CPU / SD1.5 LCM-LoRA 4-step",
   "base_seed": 20281130,
   "style_variant": "dark seinen manga inkwork, subtle crosshatching, dramatic but readable shapes, controlled cel shading",
   "resolution_generated": "512x512",
@@ -340,5 +340,5 @@
     }
   ],
   "completed_assets": 47,
-  "elapsed_seconds": 222.24
+  "elapsed_seconds": 3456.87
 }
