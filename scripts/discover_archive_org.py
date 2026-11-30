@@ -150,12 +150,19 @@ def main():
             for f in files:
                 name=f.get("name","")
                 fmt=s(f.get("format")).lower()
-                if name.lower().endswith(".txt") and any(k in fmt for k in ("djvu text","text","plain")):
-                    if int(f.get("size") or 0) <= 80_000_000: usable.append(f)
+                # IA commonly labels OCR derivatives as "DjVuTXT" (not
+                # "DjVu text"). Trust the derivative filename extension rather
+                # than a brittle format-label whitelist; EPUB is also supported.
+                if name.lower().endswith((".txt", ".epub")):
+                    size = int(f.get("size") or 0)
+                    if 2_500 <= size <= 80_000_000:
+                        usable.append(f)
             if not usable:
                 failures.append({"identifier":ident,"error":"no_usable_txt_derivative"})
                 continue
-            chosen=max(usable,key=lambda f:int(f.get("size") or 0))
+            # Prefer the largest TXT OCR derivative; fall back to EPUB.
+            txt_files=[f for f in usable if f.get("name","").lower().endswith(".txt")]
+            chosen=max(txt_files or usable,key=lambda f:int(f.get("size") or 0))
             url=BASE+quote(ident,safe="")+"/"+quote(chosen["name"],safe="")
             r=session.get(url,timeout=120);r.raise_for_status()
             body=extract_text(r.content,chosen["name"])
@@ -200,6 +207,10 @@ def main():
       "failures":failures,"note":"A file downloaded under explicit item-level reuse metadata is not yet legally or semantically approved for Spanish training. Translation and edition rights must be reviewed separately."}
     out=MANIFEST_DIR/f"archive-org-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.json"
     out.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    from collections import Counter
+    failure_counts=Counter(x.get("error","unknown") for x in failures)
+    print(f"IA_FAILURE_BREAKDOWN={json.dumps(failure_counts,ensure_ascii=False)}",flush=True)
     print(f"IA_DOWNLOAD_TOTAL={len(downloaded)} FAILURES={len(failures)} MANIFEST={out}",flush=True)
-    return 0
+    # A successful run must have acquired at least one full text.
+    return 0 if downloaded else 2
 if __name__=="__main__": raise SystemExit(main())
