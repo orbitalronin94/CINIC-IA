@@ -33,14 +33,13 @@ def main():
       ("backgrounds",catalog.BACKGROUNDS,catalog.COMMON+catalog.BG_RULE,4),
     ]
     total=sum(len(x[1]) for x in groups)
-    report={"model":"latentdivergence/sdxl-lightning-4step-int8","runtime":"Optimum ONNX Runtime + OpenVINO CPU Execution Provider",
+    report={"model":"latentdivergence/sdxl-lightning-4step-int8","runtime":"Optimum ONNX Runtime + bundled OpenVINO CPU Execution Provider",
       "steps":4,"guidance_scale":1.0,"scheduler":"EulerDiscreteScheduler / trailing",
       "seed_block":"MARPER-SEED-01","base_seed":20261130+10000,
       "generated_resolution":"1024x1024","delivered_resolution":"1024x1024","assets":[]}
     started=time.time()
     try:
         import onnxruntime as ort
-        import onnxruntime_ep_openvino as openvino_ep
         from optimum.onnxruntime import ORTStableDiffusionXLPipeline
         from transformers import CLIPTokenizer
         from diffusers import EulerDiscreteScheduler
@@ -49,28 +48,22 @@ def main():
         so.intra_op_num_threads=int(os.environ.get("OMP_NUM_THREADS","4"))
         so.inter_op_num_threads=1
         so.graph_optimization_level=ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-        # The UNet contains quantized ConvInteger nodes unsupported by the generic CPU EP.
-        ort.register_execution_provider_library("openvino_ep",openvino_ep.get_library_path())
-        ep_name=openvino_ep.get_ep_name()
-        all_devices=ort.get_ep_devices()
-        print("ORT_AVAILABLE_PROVIDERS="+str(ort.get_available_providers()),flush=True)
-        print("ORT_EP_DEVICES="+str([(d.ep_name,d.ep_metadata) for d in all_devices]),flush=True)
-        # Plugin metadata keys vary by release; select by EP name, not a guessed key.
-        ov_devices=[d for d in all_devices if d.ep_name==ep_name]
-        if ov_devices:
-            so.add_provider_for_devices(ov_devices,{"load_config":json.dumps({"CPU":{"INFERENCE_NUM_THREADS":"4"}})})
-            print("OPENVINO_EP_REGISTERED devices="+str([(d.ep_name,d.ep_metadata) for d in ov_devices]),flush=True)
-        elif ep_name in ort.get_available_providers():
-            so.append_execution_provider(ep_name,{"device_type":"CPU","INFERENCE_NUM_THREADS":"4"})
-            print("OPENVINO_EP_REGISTERED via provider fallback="+ep_name,flush=True)
-        else:
-            raise RuntimeError(f"OpenVINO EP unavailable after registration: ep={ep_name}, providers={ort.get_available_providers()}")
+        # Use the bundled OpenVINO EP wheel: it exposes the provider directly
+        # in ORT and avoids runtime plugin registration ABI issues.
+        providers=ort.get_available_providers()
+        print("ORT_VERSION="+ort.__version__+" AVAILABLE_PROVIDERS="+str(providers),flush=True)
+        if "OpenVINOExecutionProvider" not in providers:
+            raise RuntimeError("Bundled onnxruntime-openvino failed to expose OpenVINOExecutionProvider")
+        so=ort.SessionOptions()
+        so.intra_op_num_threads=int(os.environ.get("OMP_NUM_THREADS","4"))
+        so.inter_op_num_threads=1
+        so.graph_optimization_level=ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         sessions={}
         for name in ("text_encoder","text_encoder_2","unet","vae_decoder"):
             model_path=MODEL_DIR/name/"model.onnx"
             if not model_path.exists():
                 raise FileNotFoundError(f"Missing ONNX component: {model_path}")
-            sessions[name]=ort.InferenceSession(str(model_path),sess_options=so)
+            sessions[name]=ort.InferenceSession(str(model_path),sess_options=so,\n                providers=["OpenVINOExecutionProvider","CPUExecutionProvider"])
             print("ONNX_IO "+name+" inputs="+str([(x.name,x.shape,x.type) for x in sessions[name].get_inputs()])+" outputs="+str([(x.name,x.shape,x.type) for x in sessions[name].get_outputs()]),flush=True)
         tokenizer=CLIPTokenizer(vocab_file=str(MODEL_DIR/"tokenizer"/"vocab.json"),
             merges_file=str(MODEL_DIR/"tokenizer"/"merges.txt"),model_max_length=77,
