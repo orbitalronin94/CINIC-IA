@@ -1,3 +1,1 @@
-Prepare the SDXL-Lightning 4-step INT8 model as a reusable 90-day Actions artifact.
-Rebuild artifact to trigger corrected SDXL 4-step pilot with syntax preflight.
-Retry with explicit onnx==1.17.0 runtime dependency.
+Retry after isolating OpenVINO to the quantized UNet and reducing ONNX session memory.
