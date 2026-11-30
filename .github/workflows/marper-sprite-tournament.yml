@@ -1,10 +1,11 @@
-name: MARPER — 20-seed sprite tournament
+name: MARPER — 20-seed SDXL-Lightning sprite tournament
 
 on:
+  # Push trigger is a dedicated marker so workflow and script edits can be committed
+  # before starting the expensive 20-run matrix.
   push:
     paths:
-      - ".github/workflows/marper-sprite-tournament.yml"
-      - "scripts/marper_sprite_tournament.py"
+      - ".github/workflows/dispatch-marper-lightning.txt"
   workflow_dispatch:
 
 permissions:
@@ -15,13 +16,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare-model-cache:
+    name: Download SDXL-Lightning INT8 once
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Checkout tournament
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Restore shared model cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface/hub
+          key: sdxl-lightning-openvino-int8-v1-${{ runner.os }}
+
+      - name: Download complete OpenVINO INT8 model into shared cache
+        run: |
+          python -m pip install --upgrade "huggingface_hub>=0.26,<1.0"
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          repo = "rupeshs/SDXL-Lightning-2steps-openvino-int8"
+          path = snapshot_download(repo_id=repo, cache_dir=os.path.join(os.environ["HF_HOME"], "hub"))
+          print(f"MODEL_CACHE_READY={path}")
+          PY
+          du -sh .cache/huggingface/hub
+
   generate:
     name: Generate MARPER-SEED-${{ matrix.block }}
+    needs: prepare-model-cache
     runs-on: ubuntu-22.04
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 20
       matrix:
         block: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10",
                 "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
@@ -35,8 +71,10 @@ jobs:
       OPENBLAS_NUM_THREADS: "2"
 
     steps:
-      - name: Checkout tournament
+      - name: Checkout tournament history
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Checkout FastSD CPU at pinned revision
         uses: actions/checkout@v4
@@ -52,13 +90,11 @@ jobs:
           cache: pip
           cache-dependency-path: fastsdcpu/requirements.txt
 
-      - name: Restore Hugging Face model cache
+      - name: Restore pre-downloaded SDXL-Lightning model cache
         uses: actions/cache@v4
         with:
           path: .cache/huggingface/hub
-          key: sdxs-openvino-taesd-v1-${{ runner.os }}-${{ hashFiles('fastsdcpu/requirements.txt') }}
-          restore-keys: |
-            sdxs-openvino-taesd-v1-${{ runner.os }}-
+          key: sdxl-lightning-openvino-int8-v1-${{ runner.os }}
 
       - name: Show free runner resources
         run: |
@@ -66,6 +102,7 @@ jobs:
           nproc
           free -h
           df -h .
+          du -sh .cache/huggingface/hub
 
       - name: Install FastSD CPU dependencies
         run: |
@@ -77,13 +114,22 @@ jobs:
           python -m pip install -r fastsdcpu/requirements.txt
           python -m pip install "Pillow==10.4.0" "PyYAML==6.0.2"
 
+      - name: Verify the selected model is cached before generation
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          repo = "rupeshs/SDXL-Lightning-2steps-openvino-int8"
+          path = snapshot_download(repo_id=repo, cache_dir=os.path.join(os.environ["HF_HOME"], "hub"), local_files_only=True)
+          print(f"LOCAL_MODEL_READY={path}")
+          PY
+
       - name: Generate all 47 assets for this seed
         run: python scripts/marper_sprite_tournament.py
 
       - name: Publish seed sprites into repository
         if: success()
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
@@ -93,7 +139,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$DEST"
-          git commit -m "Add MARPER sprite batch SEED-${SEED_BLOCK}" || {
+          git commit -m "Add MARPER SDXL-Lightning sprite batch SEED-${SEED_BLOCK}" || {
             echo "No changes to publish"
             exit 0
           }
