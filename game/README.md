@@ -1,40 +1,38 @@
-# MARPER — Proyecto Godot
+# MARPER — Godot production project
 
-Esta carpeta contiene la **base inicial del juego de producción**, separada de la demo web experimental.
+Proyecto 2D para Godot 4.x. La raíz del proyecto es esta carpeta (game/).
 
-## Estado actual
+## Estado
 
-- Proyecto Godot 4.x en 2D.
-- Pantalla de título funcional.
-- Primera escena narrativa cargada desde JSON.
-- Avance de diálogo y retorno al título.
-- Validación básica del archivo narrativo y pantalla de error.
-- No se han integrado todavía los JPEG originales ni sprites del torneo.
-- No hay todavía combate, guardado ni campaña completa.
+- Pantalla de título y arranque de partida.
+- Prólogo cargado desde JSON.
+- MarperSceneDirector: lectura y avance de escenas narrativas desde datos.
+- MarperDialogueBox: panel reutilizable de diálogo.
+- MarperStageView: fondo de escena con fallback visible si el arte aún no está importado.
+- Importador explícito de arte aprobado; nunca modifica los originales de ../art/.
+- Aún no se ha certificado la ejecución en el editor/runtime de Godot. No declarar esta base como build jugable hasta pasar la validación headless y la revisión visual.
 
-## Abrir
+## Importación de arte
 
-1. Instalar una versión estable de Godot 4.x.
-2. Importar el archivo `project.godot` de esta carpeta.
-3. Ejecutar el proyecto desde el editor.
+Los originales viven en ../art/, fuera de la raíz del proyecto Godot. Un recurso solo se copia si su entrada en data/asset_manifest.json tiene status: "approved".
 
-No se fija aquí una versión menor: se registrará cuando se realice la primera validación con el editor estable disponible.
+Ejecuta desde la raíz del repositorio:
 
-## Estructura
+    python game/scripts/import_approved_assets.py
 
-- `scenes/`: escenas de Godot.
-- `scripts/`: lógica de presentación.
-- `data/story/`: secuencias narrativas externas.
-- `assets/`: reservado para copias aprobadas de los originales.
-- `tests/`: reservado para pruebas de datos y reglas.
+Los recursos importados se guardan bajo assets/imported/ y se indexan en assets/imported/import-index.json. Los recursos pendientes no se copian. No se renombran ni modifican los JPEG originales.
 
-Los originales permanecen en `../art/` y no se modifican. El JSON del prólogo señala la ruta de origen del fondo, pero la imagen aún no está copiada dentro del proyecto; por eso la escena muestra una superficie temporal con el estado pendiente explícito.
+Para el fondo del prólogo, la vista busca assets/imported/backgrounds/Celda.jpeg.
 
-## Siguiente implementación
+## Estructura principal
 
-1. Pipeline de importación de assets aprobados y manifiesto de rutas.
-2. StageView para fondos, capas y personajes.
-3. Controlador de escenas y transiciones.
-4. Guion de campaña convertido a datos.
-5. Combate separado entre reglas y presentación.
-6. Guardado local de un único slot, respetando la Biblia.
+- scenes/: escenas Godot.
+- scripts/: lógica y componentes.
+- scripts/ui/: componentes reutilizables de escenario y diálogo.
+- data/story/: escenas narrativas JSON.
+- data/asset_manifest.json: catálogo y estado de aprobación de arte.
+- assets/imported/: salida generada por el importador; no editar a mano.
+
+## Validación de datos
+
+    python game/scripts/validate_data.py
