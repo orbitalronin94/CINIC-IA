@@ -95,7 +95,7 @@ jobs:
       - name: Verify model cache and set local model path
         run: |
           set -euo pipefail
-          MODEL="$(find .cache/huggingface/hub -type f -name 'Counterfeit-V2.5_fp16.safetensors' -print -quit)"
+          MODEL="$(find -L .cache/huggingface/hub -type f -name 'Counterfeit-V2.5_fp16.safetensors' -print -quit)"
           test -n "$MODEL"
           test -s "$MODEL"
           echo "COUNTERFEIT_MODEL_PATH=$MODEL" >> "$GITHUB_ENV"
