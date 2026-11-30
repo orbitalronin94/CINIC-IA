@@ -219,6 +219,274 @@
       "rights_status": "approved_pd_es",
       "rights_note": "Relato autobiográfico original en español sobre su detención en 1896. Autora fallecida en 1931/1932; supera el plazo de 80 años aplicable en España. Mantener atribución y procedencia.",
       "download": true
+    },
+    {
+      "id": "gonzalez_prada_el_deber_anarquico",
+      "title": "El deber anárquico",
+      "author": "Manuel González Prada",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "El_deber_anárquico",
+      "url": "https://es.wikisource.org/wiki/El_deber_an%C3%A1rquico",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "ética",
+        "revolución",
+        "filosofía_política"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Texto original en español, publicado hacia 1910; autor fallecido en 1918. Wikisource atribuye el texto al autor. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "gonzalez_prada_el_estado",
+      "title": "El estado",
+      "author": "Manuel González Prada",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "El_estado_(Manuel_González_Prada)",
+      "url": "https://es.wikisource.org/wiki/El_estado_(Manuel_Gonz%C3%A1lez_Prada)",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "crítica_del_estado",
+        "filosofía_política"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Artículo original en español catalogado en la categoría de artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "gonzalez_prada_el_individuo",
+      "title": "El individuo",
+      "author": "Manuel González Prada",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "El_individuo",
+      "url": "https://es.wikisource.org/wiki/El_individuo",
+      "domain": "es.wikisource.org",
+      "category": [
+        "individualismo",
+        "ética",
+        "filosofía_política"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Artículo original en español catalogado entre los artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "gonzalez_prada_la_autoridad",
+      "title": "La autoridad",
+      "author": "Manuel González Prada",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "La_autoridad",
+      "url": "https://es.wikisource.org/wiki/La_autoridad",
+      "domain": "es.wikisource.org",
+      "category": [
+        "autoridad",
+        "anarquismo",
+        "filosofía_política"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Artículo original en español catalogado entre los artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "gonzalez_prada_la_comuna_paris",
+      "title": "La Comuna de París",
+      "author": "Manuel González Prada",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "La_Comuna_de_París",
+      "url": "https://es.wikisource.org/wiki/La_Comuna_de_Par%C3%ADs",
+      "domain": "es.wikisource.org",
+      "category": [
+        "historia",
+        "revolución",
+        "anarquismo"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Artículo original en español catalogado entre los artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "gonzalez_prada_socialismo_anarquia",
+      "title": "Socialismo y anarquía",
+      "author": "Manuel González Prada",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "Socialismo_y_anarquía",
+      "url": "https://es.wikisource.org/wiki/Socialismo_y_anarqu%C3%ADa",
+      "domain": "es.wikisource.org",
+      "category": [
+        "socialismo",
+        "anarquismo",
+        "filosofía_política"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Artículo original en español catalogado entre los artículos del autor; fallecido en 1918. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_el_esfuerzo",
+      "title": "El esfuerzo",
+      "author": "Rafael Barrett",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "El_esfuerzo",
+      "url": "https://es.wikisource.org/wiki/El_esfuerzo",
+      "domain": "es.wikisource.org",
+      "category": [
+        "ética",
+        "trabajo",
+        "filosofía",
+        "crítica_social"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_el_manicomio",
+      "title": "El manicomio",
+      "author": "Rafael Barrett",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "El_manicomio",
+      "url": "https://es.wikisource.org/wiki/El_manicomio",
+      "domain": "es.wikisource.org",
+      "category": [
+        "crítica_social",
+        "instituciones",
+        "filosofía"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_el_projimo",
+      "title": "El prójimo",
+      "author": "Rafael Barrett",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "El_prójimo",
+      "url": "https://es.wikisource.org/wiki/El_pr%C3%B3jimo",
+      "domain": "es.wikisource.org",
+      "category": [
+        "ética",
+        "sociedad",
+        "filosofía_moral"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_el_veterano",
+      "title": "El veterano",
+      "author": "Rafael Barrett",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "El_veterano",
+      "url": "https://es.wikisource.org/wiki/El_veterano",
+      "domain": "es.wikisource.org",
+      "category": [
+        "guerra",
+        "crítica_social",
+        "ética"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_epifonemas",
+      "title": "Epifonemas",
+      "author": "Rafael Barrett",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "Epifonemas",
+      "url": "https://es.wikisource.org/wiki/Epifonemas",
+      "domain": "es.wikisource.org",
+      "category": [
+        "aforismos",
+        "filosofía",
+        "pensamiento_crítico"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Texto original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_la_beneficencia",
+      "title": "La beneficencia",
+      "author": "Rafael Barrett",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "La_beneficencia",
+      "url": "https://es.wikisource.org/wiki/La_beneficencia",
+      "domain": "es.wikisource.org",
+      "category": [
+        "crítica_social",
+        "pobreza",
+        "ética"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_la_nueva_religion",
+      "title": "La nueva religión",
+      "author": "Rafael Barrett",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "La_nueva_religión",
+      "url": "https://es.wikisource.org/wiki/La_nueva_religi%C3%B3n",
+      "domain": "es.wikisource.org",
+      "category": [
+        "religión",
+        "crítica",
+        "filosofía"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
+    },
+    {
+      "id": "barrett_mi_anarquismo",
+      "title": "Mi anarquismo",
+      "author": "Rafael Barrett",
+      "translator": null,
+      "publication_year": null,
+      "source": "Wikisource",
+      "page_title": "Mi_anarquismo",
+      "url": "https://es.wikisource.org/wiki/Mi_anarquismo",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "filosofía_política",
+        "ética"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Ensayo original en español de Rafael Barrett (1876–1910); Wikisource declara sus obras originales en dominio público. Mantener atribución, URL y metadatos de procedencia.",
+      "download": true
     }
   ]
 }
