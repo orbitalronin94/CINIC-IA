@@ -10,6 +10,7 @@ El workflow \`.github/workflows/deploy-marper-web-demo.yml\` publica el contenid
 
 ## Alcance
 - Encuentro de prueba: Orfeo corrupto + Sombra que te hace mirar atrás + Sombra pequeña.
+- Orfeo usa Canto Roto para dormir a un aliado un turno; el prototipo permite seleccionar el objetivo enemigo pulsando su sprite.
 - Equipo: Soñador, Monje y Prometeo puro invocable (liberado en el encuentro anterior).
 - Orden: Soñador → Enemigos → Monje → Invocado.
 - Acciones y condiciones estructurales tomadas de MARPER-BIBLIA-COMPLETA.md.
