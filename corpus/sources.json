@@ -77,6 +77,66 @@
       "rights_status": "review_required",
       "rights_note": "La traducción y revisiones modernas tienen derechos que requieren autorización o verificación. No descargar automáticamente.",
       "download": false
+    },
+    {
+      "id": "mella_la_ley_del_numero_1893",
+      "title": "La ley del número",
+      "author": "Ricardo Mella",
+      "publication_year": 1893,
+      "translator": null,
+      "source": "Wikisource",
+      "page_title": "La_ley_del_número",
+      "url": "https://es.wikisource.org/wiki/La_ley_del_n%C3%BAmero",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "crítica_de_la_democracia",
+        "filosofía_política",
+        "argumentación"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Obra original de Ricardo Mella (fallecido en 1925); Wikisource la identifica como obra del autor y su página de autor declara sus obras originales en dominio público. Mantener atribución y procedencia.",
+      "download": true
+    },
+    {
+      "id": "mella_organizacion_1893",
+      "title": "Organización",
+      "author": "Ricardo Mella",
+      "publication_year": 1893,
+      "translator": null,
+      "source": "Wikisource",
+      "page_title": "Organización",
+      "url": "https://es.wikisource.org/wiki/Organizaci%C3%B3n",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "organización_social",
+        "cooperación",
+        "argumentación"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Artículo original publicado en El Corsario, n.º 160, 23 de julio de 1893. Autor fallecido en 1925; mantener atribución y procedencia.",
+      "download": true
+    },
+    {
+      "id": "mella_vota_pero_escucha_1909",
+      "title": "Vota, pero escucha",
+      "author": "Ricardo Mella",
+      "publication_year": 1909,
+      "translator": null,
+      "source": "Wikisource",
+      "page_title": "Vota,_pero_escucha",
+      "url": "https://es.wikisource.org/wiki/Vota,_pero_escucha",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "crítica_del_parlamentarismo",
+        "acción_directa",
+        "argumentación"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Artículo original publicado en Solidaridad Obrera, Gijón, 25-XII-1909. Autor fallecido en 1925; mantener atribución y procedencia.",
+      "download": true
     }
   ]
 }
