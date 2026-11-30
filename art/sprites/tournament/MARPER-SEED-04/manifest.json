@@ -1,8 +1,8 @@
 {
   "block": "MARPER-SEED-04",
   "style_seed_family": "MARPER-SEINEN-CYBERPUNK-01",
-  "model": "rupeshs/sdxs-512-0.9-openvino",
-  "engine": "FastSD CPU / OpenVINO / TAESD",
+  "model": "gsdf/Counterfeit-V2.5_fp16 + latent-consistency/lcm-lora-sdv1-5",
+  "engine": "FastSD CPU / PyTorch CPU / SD1.5 LCM-LoRA 4-step",
   "base_seed": 20301130,
   "style_variant": "premium indie JRPG concept art, clean graphic silhouettes, precise linework, soft painted shadows",
   "resolution_generated": "512x512",
@@ -340,5 +340,5 @@
     }
   ],
   "completed_assets": 47,
-  "elapsed_seconds": 86.08
+  "elapsed_seconds": 3485.67
 }
