@@ -23,7 +23,34 @@ El Monje no es un narrador omnisciente: registra al margen. El Soñador no puede
 6. **La repetición tiene coste:** Sueño, Lucidez, Corrupción y Ragnarok son presiones narrativas ya definidas, no adornos de HUD.
 7. **La huida cambia de sentido:** Grecia enseña a huir; Japón revela que cada mito los introduce más profundamente en el sueño.
 
-## 3. Estructura dramática de campaña
+## 3. Por qué este orden — la tragedia implícita
+
+El orden de las cuatro mitologías no debe sentirse como una ruta turística ni como una clasificación de culturas. Es una progresión de conciencia. El jugador cree que viaja hacia fuera, pero cada capítulo estrecha el significado de escapar. Esta lectura es una propuesta de dirección dramática subordinada a los acontecimientos canónicos: no añade escenas, reglas ni explicaciones dentro del mundo.
+
+**Grecia — La libertad parece posible.**
+El viaje comienza con una injusticia que parece legible: Prometeo encadenado. El Soñador cree que basta con romper la cadena y devolver el fuego. Orfeo introduce la primera herida: amar no permite deshacer la pérdida, y mirar atrás puede destruir lo que se intenta salvar. Hades y Perséfone complican la idea de liberación: salir no equivale a ser libre si la elección no es propia. El capítulo enseña a huir, pero deja intacta la ilusión de que el Soñador comprende qué está liberando.
+
+**Nórdica — La libertad no dura.**
+Thor representa la confianza en la fuerza: golpear lo que no se comprende. Fenrir revela el mecanismo terrible que esa confianza oculta: el miedo encadena aquello que teme y ayuda a fabricar el monstruo. Ragnarok no es un adversario que se pueda vencer, sino el instante en que el sueño de Marper se agita. La corrupción que puede regresar a los invocados destruye la fantasía de una victoria definitiva. El jugador descubre que escapar una vez no significa haber escapado.
+
+**Egipcia — Toda salvación tiene un peso.**
+Osiris aparece fragmentado; reconstruirlo requiere trabajo y glosa, no un gesto milagroso. Isis intenta reunirlo, pero no ve que Marper vuelve a soñarlo dividido: el amor y la reparación también pueden quedar atrapados en una mentira. Maat desplaza el juicio desde los dioses hasta el Soñador. La pregunta ya no es solamente a quién ha liberado, sino qué ha hecho durante el camino y qué decidió no registrar. La aventura se convierte en responsabilidad.
+
+**Japonesa — La salida era una entrada.**
+Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que nada ocurrió. Izanagi e Izanami llevan la historia hasta un origen que no puede convertirse en recompensa: no tienen forma pura, no se unen al grupo y se despiden. El espejo devuelve la pregunta al propio viajero: también el Soñador y el Monje son soñados. El camino hacia fuera ha conducido al interior de la identidad. No queda un enemigo externo al que culpar.
+
+**La inversión trágica:** al principio, el Soñador protege al Monje para que ambos puedan liberar a otros. Al final, la posibilidad de liberar al Monje exige que el Soñador acepte ser glosado y desaparecer. La campaña pasa de salvar a los demás a consentir que la propia existencia sea registrada y sacrificada.
+
+### Cómo contar esta progresión sin explicarla
+
+- Repetir discretamente motivos visuales: cadenas, miradas hacia atrás, fragmentos, reflejos. Cada repetición debe cambiar de sentido, no ser un simple guiño.
+- Hacer que la confianza inicial del Soñador se vaya transformando en cautela, después en responsabilidad y finalmente en aceptación. No convertirlo en un héroe cínico de repente.
+- El Monje debe registrar cada vez más contradicciones, pero no anticipar el giro del espejo con explicaciones. Sus silencios y correcciones importan tanto como sus frases.
+- No presentar las formas puras como una colección de premios. Algunas liberaciones terminan en compañía; otras, como Izanagi e Izanami, terminan en despedida.
+- El jugador debe poder sentir el cambio aunque no lea una sola explicación del simbolismo: composición, transiciones, estados del mundo, diálogos y consecuencias tienen que sostenerlo.
+- No añadir un narrador que anuncie el significado de cada capítulo. La estructura debe ser legible retrospectivamente: al terminar Japón, el jugador comprende de otra manera las cadenas de Grecia.
+
+## 4. Estructura dramática de campaña
 
 ### Prólogo — El Monasterio (año 2078)
 
@@ -81,7 +108,7 @@ El Monje no es un narrador omnisciente: registra al margen. El Soñador no puede
 - Final secreto con Lucidez 100: se revela la recursión infinita de soñadores. El Monje responde: «Entonces hay que seguir glosando».
 - Mantener los finales distintos y no convertir el secreto en una simple escena alternativa sin peso.
 
-## 4. Personajes nuevos — encuentros propios, no sistemas globales
+## 5. Personajes nuevos — encuentros propios, no sistemas globales
 
 Estos personajes fueron añadidos por el usuario después de la Biblia v1.0. Su lore debe conservarse como contenido específico de encuentro. No generalizar sus efectos a todos los combates.
 
@@ -111,7 +138,7 @@ Estos personajes fueron añadidos por el usuario después de la Biblia v1.0. Su 
 - La escena debe dejar claro que no es un enemigo al que se vence por fuerza: la interacción correcta es compasiva y específica.
 - Oscuridad y su contador pertenecen a este encuentro; no añadirlos como sistema global del juego.
 
-## 5. Voz y escritura
+## 6. Voz y escritura
 
 - **Soñador:** directo, urgente, protector, emocional; habla desde la acción y el miedo de perder al Monje.
 - **Monje:** sobrio, contemplativo, preciso; registra contradicciones, no pontifica ni conoce todas las respuestas.
@@ -120,7 +147,7 @@ Estos personajes fueron añadidos por el usuario después de la Biblia v1.0. Su 
 - **Formas puras:** conservan identidad y memoria; no son skins cosméticas intercambiables.
 - Reutilizar las 20 frases de cada protagonista del banco de diálogos. Las doce glosas principales son textos únicos y manuales.
 
-## 6. Gramática visual y puesta en escena
+## 7. Gramática visual y puesta en escena
 
 - **Teal:** escritura, tinta, conocimiento, señal del pergamino.
 - **Morado:** corrupción, glitch, deformación del sueño.
@@ -131,7 +158,7 @@ Estos personajes fueron añadidos por el usuario después de la Biblia v1.0. Su 
 - Las escenas importantes deben variar encuadre: plano general para escala, medio para diálogo, primer plano para contradicción/revelación y fundido para transiciones.
 - No tapar los fondos con HUD permanente; reservar la interfaz densa para combate.
 
-## 7. Plantilla de ficha de escena para producción
+## 8. Plantilla de ficha de escena para producción
 
 Cada escena del guion implementable tendrá:
 
@@ -147,7 +174,7 @@ Cada escena del guion implementable tendrá:
 - Variables canónicas que consulta o modifica, sin crear otras.
 - Referencia a la Biblia/glosa que la justifica.
 
-## 8. Contradicciones y datos que deben resolverse antes de programar
+## 9. Contradicciones y datos que deben resolverse antes de programar
 
 1. **Fichas:** la Biblia da ejemplos de cinco cifras, pero incluye `173207` (seis cifras). No truncar ni corregir sin decisión explícita.
 2. **Plantilla procedural:** el campo `[N]` no tiene rango definido. Mantenerlo sin generar cifras hasta que se decida.
@@ -157,7 +184,7 @@ Cada escena del guion implementable tendrá:
 6. **Guardado:** Biblia: guardado automático al terminar combate y al salir del Hub, un único slot. La arquitectura debe respetarlo.
 7. **Fenrir puro:** la Biblia lo llama opcional; decidir si forma parte del contenido final antes de cerrar selección de invocables.
 
-## 9. Secuencia de trabajo
+## 10. Secuencia de trabajo
 
 1. Cerrar catálogo de arte y revisar los originales.
 2. Cerrar el mapa de 24 combates y la secuencia completa de escenas.
