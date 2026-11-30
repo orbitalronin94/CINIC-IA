@@ -49,13 +49,13 @@ footer{color:#8e887c;text-align:center;font-size:11px;padding:6px 12px 20px}
 <body>
 <header><div><div class="brand">CÓDICE DE MARPER</div><div class="sub">Prueba web · Combate griego</div></div><div class="pill">PROTOTIPO 0.1</div></header>
 <main>
- <div class="topline"><div><strong>Revelación I — Prometeo</strong><div class="sub">La glosa no explica. La glosa registra.</div></div><div class="pill" id="turnLabel">Turno 1 · Soñador</div></div>
+ <div class="topline"><div><strong>Revelación II — Orfeo</strong><div class="sub">La glosa no explica. La glosa registra.</div></div><div class="pill" id="turnLabel">Turno 1 · Soñador</div></div>
  <section class="arena" aria-label="Campo de combate">
   <img class="arena-bg" alt="" src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/backgrounds/06_arena_greek.png">
   <div class="arena-label">ARENA GRIEGA · SUEÑO DE MARPER</div>
   <div class="enemy-row">
-   <div class="unit boss" id="unit-boss"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/03_prometheus_corrupt.png"></canvas><div class="unit-name">Prometeo corrupto</div><div class="hp"><i id="hp-boss"></i></div><div class="tag" id="tag-boss">Jefe · 110 PV</div></div>
-   <div class="unit" id="unit-eagle"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/AguilaDePrometeo.jpeg"></canvas><div class="unit-name">Águila sombra</div><div class="hp"><i id="hp-eagle"></i></div><div class="tag" id="tag-eagle">35 PV</div></div>
+   <div class="unit boss" id="unit-boss"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/sprites/tournament/MARPER-SEED-01/characters/05_orpheus_corrupt.png"></canvas><div class="unit-name">Orfeo corrupto</div><div class="hp"><i id="hp-boss"></i></div><div class="tag" id="tag-boss">Jefe · 110 PV</div></div>
+   <div class="unit" id="unit-eagle"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/SombraQueTeHaceMirarAtr%C3%A1s.jpeg"></canvas><div class="unit-name">Sombra que mira atrás</div><div class="hp"><i id="hp-eagle"></i></div><div class="tag" id="tag-eagle">35 PV</div></div>
    <div class="unit" id="unit-shadow"><canvas class="sprite" data-src="https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/art/%20EnemigoSombraPeque%C3%B1a.jpeg"></canvas><div class="unit-name">Sombra pequeña</div><div class="hp"><i id="hp-shadow"></i></div><div class="tag" id="tag-shadow">30 PV</div></div>
   </div>
   <div class="party-row">
@@ -89,7 +89,7 @@ footer{color:#8e887c;text-align:center;font-size:11px;padding:6px 12px 20px}
   </div>
   <div class="statusline"><span class="pill" id="coverStatus">Cobertura: inactiva</span><span class="pill" id="corruptStatus">Corrupción: 0%</span><span class="pill" id="durationStatus">Invocado: —</span></div>
   </div>
-  <div class="card"><h3 class="section-title">Crónica del combate</h3><div class="log" id="log" aria-live="polite"><p class="story">El Monje abre el códice. Prometeo todavía lleva las cadenas de Marper.</p><p>El Soñador debe proteger al glosador mientras la página se corrige.</p></div><div class="sub" style="margin-top:8px">Orden: Soñador → Enemigos → Monje → Invocado</div></div>
+  <div class="card"><h3 class="section-title">Crónica del combate</h3><div class="log" id="log" aria-live="polite"><p class="story">El Monje abre el códice. Orfeo todavía mira hacia atrás.</p><p>El Soñador debe proteger al glosador mientras la página se corrige.</p></div><div class="sub" style="margin-top:8px">Orden: Soñador → Enemigos → Monje → Invocado</div></div>
  </section>
  <footer>Prototipo jugable no oficial · Valores de daño y curación provisionales para probar el ritmo; las reglas estructurales proceden de la Biblia de MARPER.</footer>
 </main>
@@ -100,7 +100,7 @@ const S={
  boss:{hp:110,max:110,alive:true},eagle:{hp:35,max:35,alive:true},shadow:{hp:30,max:30,alive:true},
  summon:{hp:55,max:55,active:false,corruption:0,turns:0}
 };
-let sleep=20,lucid=20,gloss=0,tokens=5,round=1,cover=false,foresee=false,monkInterrupted=false,phase="dreamer",finished=false;
+let sleep=20,lucid=20,gloss=0,tokens=5,round=1,cover=false,foresee=false,monkInterrupted=false,monkAsleep=false,dreamerAsleep=false,phase="dreamer",finished=false;
 const $=id=>document.getElementById(id);
 function log(msg,kind=""){const p=document.createElement("p");p.textContent=msg;if(kind)p.className=kind;$("log").appendChild(p);$("log").scrollTop=$("log").scrollHeight}
 function clamp(v){return Math.max(0,Math.min(100,v))}
@@ -121,7 +121,7 @@ function update(){
  $("durationStatus").textContent="Invocado: "+(S.summon.active?S.summon.turns+" turnos":"—");
  $("coverStatus").textContent="Cobertura: "+(cover?"activa":"inactiva");
  $("turnLabel").textContent="Turno "+round+" · "+({dreamer:"Soñador",monk:"Monje",summon:"Invocado"}[phase]||"Enemigos");
- $("actionTitle").textContent=phase==="dreamer"?"Turno del Soñador":phase==="monk"?"Turno del Monje":"Turno del Invocado";
+ $("actionTitle").textContent=phase==="dreamer"?(dreamerAsleep?"Soñador dormido":"Turno del Soñador"):phase==="monk"?(monkAsleep?"Monje dormido":"Turno del Monje"):"Turno del Invocado";
  $("dreamerActions").style.display=phase==="dreamer"&&!finished?"grid":"none";
  $("monkActions").style.display=phase==="monk"&&!finished?"grid":"none";
  $("summonActions").style.display=phase==="summon"&&!finished?"grid":"none";
@@ -145,10 +145,10 @@ function enemyPhase(){
  const coverNow=cover;
  if(S.boss.alive){
   if(round%3===0){
-   log("Prometeo usa Picotazo del Águila: golpea a todo el equipo.","bad");
-   damage("dreamer",7,"Picotazo del Águila");if(!finished)damage("monk",7,"Picotazo del Águila");if(!finished&&S.summon.active)damage("summon",7,"Picotazo del Águila");
+   log("Prometeo usa Picotazo del Sombra: golpea a todo el equipo.","bad");
+   damage("dreamer",7,"Picotazo dla Sombra");if(!finished)damage("monk",7,"Picotazo del Águila");if(!finished&&S.summon.active)damage("summon",7,"Picotazo del Águila");
   }else{
-   const t=coverNow?"dreamer":"monk";damage(t,coverNow?8:7,"Prometeo · cadenas");
+   const t=coverNow?"dreamer":"monk";damage(t,coverNow?8:7,"Orfeo · lira rota");
   }
   if(round%3===0&&S.boss.alive){S.boss.hp=Math.min(S.boss.max,S.boss.hp+12);log("Hígado Regenerado: Prometeo recupera 12 PV.","bad")}
  }
@@ -156,16 +156,17 @@ function enemyPhase(){
  if(!finished&&S.shadow.alive){damage(coverNow?"dreamer":"monk",4,"Sombra pequeña")}
  cover=false;update();
 }
-function nextAfterDreamer(){if(finished)return;enemyPhase();if(finished)return;phase="monk";if(monkInterrupted){monkInterrupted=false;log("El Monje no puede actuar este turno.","bad");afterMonk();}else update()}
+function nextAfterDreamer(){if(finished)return;enemyPhase();if(finished)return;phase="monk";if(monkInterrupted||monkAsleep){monkInterrupted=false;monkAsleep=false;log("El Monje no puede actuar este turno.","bad");afterMonk();}else update()}
 function dreamerAction(a){
  if(phase!=="dreamer"||finished)return;
+ if(dreamerAsleep){dreamerAsleep=false;log("El Soñador pierde su acción por Canto Roto.","bad");nextAfterDreamer();update();return;}
  if(a==="doubt"){const target=chooseEnemy();if(!target)return;hitEnemy(target,12,"Dudar");gloss=clamp(gloss+5);log("Dudar: +5 Glosa.");}
  if(a==="cut"){const target=chooseEnemy();if(!target)return;hitEnemy(target,25,"Cortar Hilo");changeDream(10);log("Cortar Hilo aumenta el Sueño.");}
  if(a==="cover"){cover=true;log("El Soñador se interpone. Los ataques dirigidos al Monje irán contra él.","good");}
  nextAfterDreamer();update();
 }
 function chooseEnemy(){const keys=["boss","eagle","shadow"].filter(k=>S[k].alive);if(!keys.length)return null;return keys[0]}
-function hitEnemy(k,n,move){S[k].hp=Math.max(0,S[k].hp-n);log(move+" golpea a "+({boss:"Prometeo",eagle:"el Águila",shadow:"la Sombra"}[k])+" ("+n+" daño).","good");if(S[k].hp===0){S[k].alive=false;log(({boss:"Prometeo cae. Las cadenas se aflojan.",eagle:"El Águila se deshace en píxeles morados.",shadow:"La Sombra pequeña se disipa."})[k],"story")}if(!S.boss.alive&&!S.eagle.alive&&!S.shadow.alive)end(true,"Prometeo ha sido liberado. La glosa queda completada.");update()}
+function hitEnemy(k,n,move){S[k].hp=Math.max(0,S[k].hp-n);log(move+" golpea a "+({boss:"Prometeo",eagle:"el Águila",shadow:"la Sombra"}[k])+" ("+n+" daño).","good");if(S[k].hp===0){S[k].alive=false;log(({boss:"Orfeo cae. La lira deja de sonar.",eagle:"La Sombra se deshace en píxeles morados.",shadow:"La Sombra pequeña se disipa."})[k],"story")}if(!S.boss.alive&&!S.eagle.alive&&!S.shadow.alive)end(true,"Orfeo ha sido liberado. La glosa queda completada.");update()}
 function monkAction(a){
  if(phase!=="monk"||finished)return;
  if(a==="gloss"){gloss=clamp(gloss+25);lucid=clamp(lucid+5);log("El Monje glosa: +25 Glosa y +5 Lucidez.","good")}
