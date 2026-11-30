@@ -44,7 +44,9 @@ def main() -> int:
         params = {
             "action": "query",
             "format": "json",
-            "prop": "extracts",
+            "prop": "extracts|revisions",
+            "rvprop": "ids",
+            "rvlimit": 1,
             "explaintext": 1,
             "redirects": 1,
             "titles": item["page_title"],
