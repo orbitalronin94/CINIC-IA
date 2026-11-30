@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "language": "es",
+  "policy": "Only download entries explicitly marked download=true and rights_status=approved_pd_es. Verify author, translator, edition and jurisdiction before promotion to training.",
+  "sources": [
+    {
+      "id": "bakunin_dios_estado_mella_1894",
+      "title": "Dios y el Estado",
+      "author": "Mijaíl Bakunin",
+      "translator": "Ricardo Mella",
+      "translation_year": 1894,
+      "source": "Wikisource",
+      "page_title": "Dios_y_el_Estado",
+      "url": "https://es.wikisource.org/wiki/Dios_y_el_Estado",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "crítica_del_estado",
+        "filosofía_politica"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Traducción atribuida a Ricardo Mella (fallecido en 1925); comprobar metadatos de edición y mantener la atribución. La obra original de Bakunin es de dominio público.",
+      "download": true
+    },
+    {
+      "id": "gonzalez_prada_la_anarquia_1907",
+      "title": "La anarquía",
+      "author": "Manuel González Prada",
+      "translator": null,
+      "publication_year": 1907,
+      "source": "Wikisource",
+      "page_title": "La_anarquía",
+      "url": "https://es.wikisource.org/wiki/La_anarqu%C3%ADa",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "ensayo",
+        "argumentacion"
+      ],
+      "rights_status": "approved_pd_es",
+      "rights_note": "Texto original en español; autor fallecido en 1918. Conservar fuente y metadatos.",
+      "download": true
+    },
+    {
+      "id": "malatesta_carta_fabbri_1923",
+      "title": "Carta de Errico Malatesta a Luigi Fabbri",
+      "author": "Errico Malatesta",
+      "translator": "Diego Abad de Santillán",
+      "publication_year": 1923,
+      "source": "Wikisource",
+      "page_title": "Carta_de_Errico_Malatesta_a_Luigi_Fabbri",
+      "url": "https://es.wikisource.org/wiki/Carta_de_Errico_Malatesta_a_Luigi_Fabbri",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "debate",
+        "historia"
+      ],
+      "rights_status": "review_required",
+      "rights_note": "La traducción se atribuye a Diego Abad de Santillán; no descargar automáticamente hasta verificar derechos de la traducción.",
+      "download": false
+    },
+    {
+      "id": "kropotkin_conquista_pan_modern_translation",
+      "title": "La conquista del pan",
+      "author": "Piotr Kropotkin",
+      "translator": "León-Ignacio; revisión de Frank Mintz y Rubén Reches",
+      "source": "Wikisource",
+      "page_title": "La_conquista_del_pan",
+      "url": "https://es.wikisource.org/wiki/La_conquista_del_pan",
+      "domain": "es.wikisource.org",
+      "category": [
+        "anarquismo",
+        "economia",
+        "cooperacion"
+      ],
+      "rights_status": "review_required",
+      "rights_note": "La traducción y revisiones modernas tienen derechos que requieren autorización o verificación. No descargar automáticamente.",
+      "download": false
+    }
+  ]
+}
