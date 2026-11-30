@@ -1,0 +1,155 @@
+name: MARPER — Anima Turbo 1.1 Q4 CPU full V3 tournament
+
+on:
+  push:
+    paths:
+      - ".github/workflows/dispatch-marper-anima.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marper-anima-turbo-v3-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    name: Prepare Anima Q4 weights and reuse portable sd-server build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore cached Anima model bundle
+        uses: actions/cache@v4
+        with:
+          path: anima-models
+          key: marper-anima-turbo-q4-models-v1-${{ runner.os }}
+      - name: Download Anima Q4 and its matching components only on cache miss
+        run: |
+          set -euo pipefail
+          mkdir -p anima-models/diffusion_models anima-models/text_encoders anima-models/vae anima-models/locks
+          fetch() {
+            local url="$1" dest="$2"
+            if ! test -s "$dest"; then
+              echo "DOWNLOADING=$dest"
+              curl -L --fail --retry 5 --retry-delay 3 --connect-timeout 30 "$url" -o "$dest"
+            else
+              echo "MODEL_CACHE_FILE_HIT=$dest"
+            fi
+            test -s "$dest"
+          }
+          fetch "https://huggingface.co/JoyFusionAI/gguf-anima/resolve/main/anima-turbo-v1.1-Q4_0.gguf?download=true" "anima-models/diffusion_models/anima-turbo-v1.1-Q4_0.gguf"
+          fetch "https://huggingface.co/JoyFusionAI/gguf-components/resolve/main/Qwen3-0.6B-Base.Q8_0.gguf?download=true" "anima-models/text_encoders/Qwen3-0.6B-Base.Q8_0.gguf"
+          fetch "https://huggingface.co/JoyFusionAI/gguf-components/resolve/main/qwen_image_vae.safetensors?download=true" "anima-models/vae/qwen_image_vae.safetensors"
+          echo "8e57a293c36788ea646460108e6f9c43d80e608f82f24fe1adf110dd2114c712  anima-models/diffusion_models/anima-turbo-v1.1-Q4_0.gguf" > anima-models/locks/MARPER-ANIMA-TURBO-Q4.sha256
+          sha256sum -c anima-models/locks/MARPER-ANIMA-TURBO-Q4.sha256
+          sha256sum anima-models/text_encoders/Qwen3-0.6B-Base.Q8_0.gguf anima-models/vae/qwen_image_vae.safetensors >> anima-models/locks/MARPER-ANIMA-TURBO-Q4.sha256
+          cat anima-models/locks/MARPER-ANIMA-TURBO-Q4.sha256
+          du -sh anima-models
+      - name: Restore the already-built portable stable-diffusion.cpp server
+        uses: actions/cache@v4
+        with:
+          path: sd-build-generic
+          key: marper-sd-server-generic-x86_64-v1-${{ runner.os }}
+      - name: Build portable server only if the existing build cache is absent
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libwebp-dev libcurl4-openssl-dev
+          if ! test -x sd-build-generic/bin/sd-server; then
+            echo "PORTABLE_SERVER_CACHE_MISS=1"
+            git clone --depth 1 --recurse-submodules --branch master-1158-b3319c0 https://github.com/leejet/stable-diffusion.cpp /tmp/stable-diffusion.cpp
+            SOURCE_DATE_EPOCH=1 cmake -S /tmp/stable-diffusion.cpp -B sd-build-generic -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON -DGGML_NATIVE=OFF -DGGML_SSE42=ON -DGGML_AVX=OFF -DGGML_AVX2=OFF -DGGML_BMI2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_AVX512=OFF -DGGML_AVX512_VBMI=OFF -DGGML_AVX512_VNNI=OFF -DGGML_AVX512_BF16=OFF
+            cmake --build sd-build-generic --config Release --parallel 4
+          else
+            echo "REUSED_EXISTING_PORTABLE_SERVER_BUILD=1"
+          fi
+          test -x sd-build-generic/bin/sd-server
+          sd-build-generic/bin/sd-server --help | head -40
+          free -h
+          du -sh sd-build-generic anima-models
+
+  generate:
+    name: Anima V3 seed ${{ matrix.seed }} — 40 images
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seed: ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20"]
+    env:
+      SEED_BLOCK: ${{ matrix.seed }}
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Checkout tournament repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore exact Anima model cache
+        uses: actions/cache@v4
+        with:
+          path: anima-models
+          key: marper-anima-turbo-q4-models-v1-${{ runner.os }}
+      - name: Reuse the same portable sd-server binary
+        uses: actions/cache@v4
+        with:
+          path: sd-build-generic
+          key: marper-sd-server-generic-x86_64-v1-${{ runner.os }}
+      - name: Verify weights, checksums and cached runtime
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libwebp-dev libcurl4-openssl-dev
+          test -x sd-build-generic/bin/sd-server
+          test -s anima-models/diffusion_models/anima-turbo-v1.1-Q4_0.gguf
+          test -s anima-models/text_encoders/Qwen3-0.6B-Base.Q8_0.gguf
+          test -s anima-models/vae/qwen_image_vae.safetensors
+          mkdir -p anima-models/locks
+          test -s anima-models/locks/MARPER-ANIMA-TURBO-Q4.sha256
+          sha256sum -c anima-models/locks/MARPER-ANIMA-TURBO-Q4.sha256
+          free -h
+          df -h .
+      - name: Install image tooling and validate generator
+        run: |
+          python -m pip install --disable-pip-version-check "Pillow==10.4.0"
+          python -m py_compile scripts/marper_anima_turbo_tournament.py
+      - name: Run 40 Anima Turbo generations on persistent server
+        run: python scripts/marper_anima_turbo_tournament.py
+      - name: Publish seed folder to repository
+        if: success()
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          DEST="art/sprites/anima-turbo-v3/MARPER-SEED-${SEED_BLOCK}"
+          mkdir -p "$DEST"
+          cp -a "output/MARPER-ANIMA-TURBO-SEED-${SEED_BLOCK}/." "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Add MARPER Anima Turbo V3 seed ${SEED_BLOCK}" || exit 0
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$TARGET_BRANCH"
+            git rebase "origin/$TARGET_BRANCH"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              echo "PUBLISHED=$DEST"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 4))
+          done
+          exit 1
+      - name: Upload full seed artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPER-ANIMA-TURBO-SEED-${{ matrix.seed }}
+          path: output/MARPER-ANIMA-TURBO-SEED-${{ matrix.seed }}
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
