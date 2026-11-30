@@ -6,7 +6,7 @@
 
 ## 1. Principio rector
 
-Marper no es un dios ni un antagonista malvado: es anterior a los dioses, duerme y crea la realidad soñando. Su indiferencia es más inquietante que una maldad consciente. Los humanos son proyecciones y los dioses sueños mayores. El conflicto no es matar dioses, sino reconocer que las versiones corruptas de los mitos son páginas mal soñadas y registrar sus contradicciones mediante la Glosa.
+La hipótesis que organiza el viaje sostiene que Marper podría ser el origen de lo soñado, pero el juego nunca la convierte en un hecho demostrado. Marper no aparece, no habla, no adopta avatar y no interviene directamente en escena. Tampoco se ofrece una prueba definitiva de que exista como lo imagina el Monje, ni una explicación que descarte esa posibilidad. Los mitos corruptos pueden leerse como páginas deformadas de un mismo sueño, pero esa lectura permanece abierta. El conflicto consiste en registrar sus contradicciones mediante la Glosa sin obtener una respuesta final sobre quién —si alguien— sueña el mundo.
 
 El Monje no es un narrador omnisciente: registra al margen. El Soñador no puede sustituirlo; lo protege para que pueda escribir. El combate y la puesta en escena deben mantener esa dependencia.
 
@@ -19,7 +19,7 @@ El Monje no es un narrador omnisciente: registra al margen. El Soñador no puede
 2. **La glosa es un acto, no exposición:** escritura visible, tinta teal, margen, interrupciones y registro.
 3. **La protección permite la verdad:** cuando el Monje escribe, el Soñador se expone.
 4. **La corrupción es una versión impuesta:** morado/glitch no equivale a maldad intrínseca; oro significa liberación o forma purificada, no premio moral simple.
-5. **El mundo se filtra por Marper:** sus estados cambian atmósfera, claridad, enemigos y estabilidad; nunca mostrarlo entero.
+5. **La hipótesis de Marper permanece fuera de campo:** los estados del mundo cambian atmósfera, claridad, enemigos y estabilidad, pero nunca deben convertirse en pruebas concluyentes de quién los causa. Marper no se muestra, ni siquiera parcialmente.
 6. **La repetición tiene coste:** Sueño, Lucidez, Corrupción y Ragnarok son presiones narrativas ya definidas, no adornos de HUD.
 7. **La huida cambia de sentido:** Grecia enseña a huir; Japón revela que cada mito los introduce más profundamente en el sueño.
 
@@ -37,7 +37,7 @@ Thor representa la confianza en la fuerza: golpear lo que no se comprende. Fenri
 Osiris aparece fragmentado; reconstruirlo requiere trabajo y glosa, no un gesto milagroso. Isis intenta reunirlo, pero no ve que Marper vuelve a soñarlo dividido: el amor y la reparación también pueden quedar atrapados en una mentira. Maat desplaza el juicio desde los dioses hasta el Soñador. La pregunta ya no es solamente a quién ha liberado, sino qué ha hecho durante el camino y qué decidió no registrar. La aventura se convierte en responsabilidad.
 
 **Japonesa — La salida era una entrada.**
-Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que nada ocurrió. Izanagi e Izanami llevan la historia hasta un origen que no puede convertirse en recompensa: no tienen forma pura, no se unen al grupo y se despiden. El espejo devuelve la pregunta al propio viajero: también el Soñador y el Monje son soñados. El camino hacia fuera ha conducido al interior de la identidad. No queda un enemigo externo al que culpar.
+Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que nada ocurrió. Izanagi e Izanami llevan la historia hasta un origen que no puede convertirse en recompensa: no tienen forma pura, no se unen al grupo y se despiden. El espejo devuelve la pregunta al propio viajero: quizá el Soñador y el Monje también sean parte de aquello que intentan interpretar. La imagen permite esa lectura, pero no la certifica. El camino hacia fuera parece conducir al interior de la identidad; el juego no decide si esa impresión es verdad, error o una glosa incompleta.
 
 **La inversión trágica:** al principio, el Soñador protege al Monje para que ambos puedan liberar a otros. Al final, la posibilidad de liberar al Monje exige que el Soñador acepte ser glosado y desaparecer. La campaña pasa de salvar a los demás a consentir que la propia existencia sea registrada y sacrificada.
 
@@ -97,15 +97,15 @@ Tsukuyomi y Amaterasu encarnan una separación que no se resuelve fingiendo que 
 - Tsukuyomi y Amaterasu están separados, aunque Sol y Luna pertenecen a un mismo sueño. El plato roto y la muerte de Uke Mochi no se borran con una reconciliación fácil.
 - Amaterasu no tiene forma corrupta: su conflicto es no querer ver a su hermano. Tsukuyomi puro puede separar Sol y Luna; Amaterasu pura cura Sueño y refleja ataques.
 - Izanagi e Izanami son el encuentro más triste. No tienen forma pura, no son invocables y no se quedan como aliados. Al liberarlos se despiden y se van.
-- El espejo revela que el Monje y el Soñador también son soñados, y que Marper sueña que es ambos.
-- El giro debe prepararse mediante reflejos, dobles, repeticiones de frases y encuadres; no explicar antes de tiempo lo que el espejo revelará.
+- El espejo produce una anomalía que permite sospechar que el Monje y el Soñador podrían formar parte del mismo sueño que intentan comprender. No demuestra quién los sueña ni confirma que Marper exista.
+- El giro debe prepararse mediante reflejos, dobles, repeticiones de frases y encuadres; no explicar antes de tiempo la interpretación que el espejo hará posible.
 
 ### Final — La elección
 
-- Marper, medio despierto, ofrece quedarse como sueños favoritos, sin dolor.
-- Final malo: el Soñador acepta; el Monje continúa glosando solo; Marper vuelve a dormir y sueña a 15781 humanos más.
-- Final bueno: el Soñador pide al Monje que lo glos(e). El Monje registra que el Soñador no es real, sino Marper soñando que es Soñador; el Soñador se borra y abre una grieta por la que huye el Monje con la glosa.
-- Final secreto con Lucidez 100: se revela la recursión infinita de soñadores. El Monje responde: «Entonces hay que seguir glosando».
+- No aparece Marper ni se escucha una voz atribuible a él. La tentación final debe surgir de la propia situación de los protagonistas y de lo que desean creer, no de una oferta pronunciada por una entidad.
+- Final malo: el Soñador elige permanecer en la quietud del sueño; el Monje continúa glosando solo. El registro final puede sugerir que el ciclo continúa, pero no certificar quién lo sostiene ni qué significa la cifra de humanos.
+- Final bueno: el Soñador pide al Monje que lo glos(e). El Monje registra su interpretación —que el Soñador podría no ser una persona independiente, sino una figura soñada—, pero el texto no la valida como verdad objetiva. El Soñador se borra y el Monje atraviesa la grieta con la glosa; tampoco se confirma qué hay al otro lado.
+- Final secreto con Lucidez 100: una repetición o correspondencia imposible sugiere una recursión de soñadores, sin demostrarla. El Monje responde: «Entonces hay que seguir glosando».
 - Mantener los finales distintos y no convertir el secreto en una simple escena alternativa sin peso.
 
 ## 5. Personajes nuevos — encuentros propios, no sistemas globales
@@ -142,7 +142,7 @@ Estos personajes fueron añadidos por el usuario después de la Biblia v1.0. Su 
 
 - **Soñador:** directo, urgente, protector, emocional; habla desde la acción y el miedo de perder al Monje.
 - **Monje:** sobrio, contemplativo, preciso; registra contradicciones, no pontifica ni conoce todas las respuestas.
-- **Marper:** no convertirlo en villano que amenaza o se burla. Su presencia debe ser indirecta, indiferente y casi involuntaria.
+- **Marper:** no convertirlo en personaje. No tiene diálogo, retrato, cuerpo, avatar, jefe ni aparición. No atribuirle de forma inequívoca fenómenos del mundo. Su posible existencia y su relación con el sueño permanecen como hipótesis.
 - **Mitos corruptos:** no son caricaturas malvadas. Cada uno expresa una deformación concreta de su mito.
 - **Formas puras:** conservan identidad y memoria; no son skins cosméticas intercambiables.
 - Reutilizar las 20 frases de cada protagonista del banco de diálogos. Las doce glosas principales son textos únicos y manuales.
@@ -153,7 +153,7 @@ Estos personajes fueron añadidos por el usuario después de la Biblia v1.0. Su 
 - **Morado:** corrupción, glitch, deformación del sueño.
 - **Oro:** forma pura, restauración y revelación.
 - **Cobre:** Fichas, rosario, registro y continuidad.
-- No mostrar a Marper entero. Usar ojos dilatados, mano temblorosa, sombra dormida, rosario de tokens o presencia parcial.
+- No mostrar a Marper de ninguna manera: ni entero ni fragmentado, ni ojos, manos, sombra, silueta, voz o presencia personificada. Los cambios del mundo deben sostenerse por sí mismos y no funcionar como una aparición encubierta.
 - Los escenarios son fondos narrativos: dejar que Scriptorium, Celda, Convento, Consola, Abadía y arenas cuenten dónde estamos.
 - Las escenas importantes deben variar encuadre: plano general para escala, medio para diálogo, primer plano para contradicción/revelación y fundido para transiciones.
 - No tapar los fondos con HUD permanente; reservar la interfaz densa para combate.
