@@ -32,8 +32,6 @@ func _ready() -> void:
 
 
 func configure(source_path: String, location_label: String) -> void:
-	if not is_node_ready():
-		await ready
 	_location.text = location_label
 	var imported_path := IMPORTED_BACKGROUNDS + source_path.get_file()
 	if ResourceLoader.exists(imported_path):
