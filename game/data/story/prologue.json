@@ -1,0 +1,26 @@
+{
+  "scene_id": "prologue.cell.wake",
+  "chapter": "prologue",
+  "location_label": "CELDA DE PERGAMINOS",
+  "background_source": "art/Celda.jpeg",
+  "background_status": "pending_visual_review_and_import",
+  "canon_reference": "Biblia MARPER — Prólogo, El Monasterio (año 2078)",
+  "lines": [
+    {
+      "kind": "narration",
+      "speaker": "",
+      "text": "El Monje lleva años glosando un códice infinito."
+    },
+    {
+      "kind": "dialogue",
+      "speaker": "Soñador",
+      "text": "He soñado que soñaba."
+    },
+    {
+      "kind": "dialogue",
+      "speaker": "Monje",
+      "text": "Entonces tú eres el que puede pelear. Yo solo puedo escribir."
+    }
+  ],
+  "next_scene": null
+}
