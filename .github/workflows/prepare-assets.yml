@@ -66,6 +66,7 @@ jobs:
           HF_HUB_DISABLE_TELEMETRY: "1"
         run: |
           python - <<'PY'
+          import pathlib
           from huggingface_hub import snapshot_download
           root = pathlib.Path("artifacts/gpt2-base-bne")
           snapshot_download(
