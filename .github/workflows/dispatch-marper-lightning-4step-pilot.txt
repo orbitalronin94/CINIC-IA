@@ -5,3 +5,5 @@ Retry after explicit ONNX component loading and CPU-only torch.
 Retry with OpenVINO EP for quantized ConvInteger CPU inference.
 
 Retry after removing OpenVINO metadata-key assumption and adding provider diagnostics/fallback.
+
+Retry with bundled onnxruntime-openvino 1.24.1 on Python 3.11; bypass plugin registration and explicitly select OpenVINOExecutionProvider.
