@@ -31,7 +31,7 @@ GPT-2-base-bne es un modelo causal base, no un modelo de chat con plantilla de c
 El workflow `Prepare model and expand corpus` se ejecuta manualmente, al cambiar los scripts/manifiestos de adquisición en `main` y cada lunes. También puede lanzarse desde **Actions → Prepare model and expand corpus → Run workflow**.
 
 El workflow ejecuta dos trabajos en paralelo:
-- `corpus`: explora categorías filosóficas de Wikisource y genera una cola de candidatos **sin aprobar**; después descarga únicamente las entradas del manifiesto con `download: true` y `rights_status: approved_pd_es`. Los candidatos nunca se convierten automáticamente en documentos aceptados. La cola `corpus/discovery/external-review-queue.json` incorpora registros de la Biblioteca Virtual Miguel de Cervantes y BIVALDI, todos en revisión de derechos. Tras la descarga se ejecuta `scripts/audit_corpus.py`, que informa de textos ausentes/cortos, metadatos incompletos y duplicados; su pase técnico no sustituye la revisión jurídica humana.
+- `corpus`: descubre candidatos en Wikisource, BNE Digital y Project Gutenberg. BNE publica un conjunto específico de documentos en dominio público bajo condiciones CC-BY 4.0; Gutenberg sirve para localizar libros en español, pero su condición de dominio público estadounidense no se traslada automáticamente a España. Además conserva una cola de investigación de Cervantes Virtual y BIVALDI. Después descarga únicamente las entradas autorizadas del manifiesto de Wikisource y ejecuta `scripts/audit_corpus.py` para detectar textos ausentes/cortos, metadatos incompletos y duplicados. Descubrir un registro no significa haber descargado ni aceptado el texto.
 - `model`: descarga el snapshot completo de Hugging Face, incluidos pesos, configuración y tokenizer.
 
 Los textos y manifiestos se publican como artefactos de Actions. No se guardan pesos binarios ni grandes shards en Git. Los artefactos de Actions tienen retención limitada; el workflow permite reconstruirlos. La descarga del modelo permanece bloqueada hasta localizar y verificar el archivo de pesos auténtico.
@@ -43,7 +43,8 @@ corpus/
   sources.json          # catálogo curado, licencias y URLs
   raw/wikisource/       # textos originales descargados
   manifests/            # procedencia, fecha y hashes
-  discovery/            # candidatos Wikisource y cola externa pendiente de revisión
+  discovery/            # candidatos BNE, Gutenberg, Wikisource y cola externa pendiente de revisión
+  source-registry.json  # bibliotecas, licencias y política de reutilización
   audit/                # informe de integridad, hashes y duplicados
 model/
   README.md             # ficha y política de almacenamiento
@@ -84,7 +85,11 @@ El catálogo curado contiene **29 documentos** (27 marcados para descarga autom�
 - **ADVERSARIOS INTELECTUALES:** [La República o El Estado](https://es.wikisource.org/wiki/Rep%C3%BAblica_(Plat%C3%B3n)) de Platón (traducción de Patricio de Azcárate, 1872); [El contrato social](https://es.wikisource.org/wiki/El_contrato_social_(1819)) de Rousseau (edición española de 1819); [El criterio](https://es.wikisource.org/wiki/El_criterio) de Jaime Balmes; [Discurso sobre la dictadura](https://es.wikisource.org/wiki/Discurso_sobre_la_dictadura) de Juan Donoso Cortés.
 - **Pendientes de revisión:** [Carta de Malatesta a Luigi Fabbri](https://es.wikisource.org/wiki/Carta_de_Errico_Malatesta_a_Luigi_Fabbri) y [La conquista del pan](https://es.wikisource.org/wiki/La_conquista_del_pan), por derechos de traducción/edición.
 
-Bibliotecas para seguir ampliando la selección:
+Bibliotecas y catálogos incorporados al proceso de descubrimiento:
+- [BNE Digital — conjunto de documentos en dominio público](https://datos.gob.es/es/catalogo/ea0019768-biblioteca-digital-documentos-en-dominio-publico1): metadatos y OCR descargable; el dataset declara dominio público y CC-BY 4.0.
+- [Project Gutenberg](https://www.gutenberg.org/): descubrimiento automático de ebooks en español mediante Gutendex; cada obra queda pendiente de comprobar derechos en España y los derechos de traducción.
+- [Biblioteca Saavedra Fajardo](https://saavedrafajardo.org/): fuente de investigación para pensamiento político hispánico; sin descarga automática hasta verificar licencia por documento.
+- [Proyecto Filosofía en español](https://www.filosofia.org/): útil para localizar autores y bibliografía, pero sus condiciones reservan derechos sobre las ediciones digitales; se trata como referencia, no como corpus descargable.
 - [Biblioteca Anarquista](https://es.anarchistlibraries.net/): catálogo amplio para localizar obras; cada edición se revisa individualmente.
 - [Wikisource — Portal de Anarquismo](https://es.wikisource.org/wiki/Portal:Anarquismo): autores y textos digitalizados.
 - [The Libertarian Labyrinth — textos en español](https://www.libertarian-labyrinth.org/spanish-texts/spanish-language-texts/): bibliografía y facsímiles para investigar; no se incorporan automáticamente.
@@ -92,4 +97,4 @@ Bibliotecas para seguir ampliando la selección:
 
 ## Estado
 
-**Fase: adquisición y auditoría de corpus.** El catálogo contiene 29 entradas; 27 están habilitadas por la política actual, pero eso no demuestra que se hayan descargado ni aceptado. El nuevo descubridor amplía la cola de candidatos desde categorías de Wikisource, sin aprobar derechos ni incorporarlos al entrenamiento. Objetivo de fase: 500 documentos descargados, íntegros, deduplicados y con derechos/procedencia revisados. No hay entrenamiento lanzado ni corpus SFT declarado como terminado.
+**Fase: adquisición y auditoría de corpus.** El catálogo contiene 29 entradas; 27 están habilitadas por la política actual, pero eso no demuestra que se hayan descargado ni aceptado. Los descubridores de Wikisource, BNE y Gutenberg amplían las colas de candidatos. El registro de fuentes documenta qué catálogos permiten reutilización y cuáles solo sirven para investigación. Ningún candidato se incorpora automáticamente al entrenamiento. Objetivo de fase: 500 documentos descargados, íntegros, deduplicados y con derechos/procedencia revisados. No hay entrenamiento lanzado ni corpus SFT declarado como terminado.
