@@ -3,3 +3,5 @@ RELAUNCH — repaired setup-python cache issue. Full single-seed generation: 47 
 Retry after explicit ONNX component loading and CPU-only torch.
 
 Retry with OpenVINO EP for quantized ConvInteger CPU inference.
+
+Retry after removing OpenVINO metadata-key assumption and adding provider diagnostics/fallback.
