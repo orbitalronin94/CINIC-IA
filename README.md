@@ -59,11 +59,22 @@ scripts/
 - No se entrenará directamente con textos completos sin conservar fuente, edición, traductor y estado de derechos.
 - No se confundirán libros fuente con diálogos sintéticos SFT.
 
-## Fuentes iniciales
+## Corpus fuente incorporado al manifiesto
 
-- Wikisource: [Dios y el Estado](https://es.wikisource.org/wiki/Dios_y_el_Estado), traducción de Ricardo Mella (1894).
-- Wikisource: [La anarquía](https://es.wikisource.org/wiki/La_anarqu%C3%ADa), de Manuel González Prada.
-- [Biblioteca Anarquista](https://es.anarchistlibraries.net/): catálogo para investigación y selección; no se descargan automáticamente obras con derechos o traducciones sin verificar.
+El catálogo curado contiene **11 documentos** (9 marcados para descarga automática y 2 pendientes de revisión de derechos):
+
+- **Bakunin:** [Dios y el Estado](https://es.wikisource.org/wiki/Dios_y_el_Estado), traducción histórica de Ricardo Mella (1894).
+- **Manuel González Prada:** [La anarquía](https://es.wikisource.org/wiki/La_anarqu%C3%ADa).
+- **Ricardo Mella:** [La ley del número](https://es.wikisource.org/wiki/La_ley_del_n%C3%BAmero), [Organización](https://es.wikisource.org/wiki/Organizaci%C3%B3n) y [Vota, pero escucha](https://es.wikisource.org/wiki/Vota,_pero_escucha).
+- **Rafael Barrett:** [La antinomia y la probabilidad](https://es.wikisource.org/wiki/La_antinomia_y_la_probabilidad) y [La esclavitud y el estado](https://es.wikisource.org/wiki/La_esclavitud_y_el_estado).
+- **Teresa Claramunt:** [La acracia... hará justicia a la mujer](https://es.wikisource.org/wiki/La_acracia..._har%C3%A1_justicia_a_la_mujer) y [En la cárcel](https://es.wikisource.org/wiki/En_la_c%C3%A1rcel).
+- **Manuel González Prada:** [La anarquía](https://es.wikisource.org/wiki/La_anarqu%C3%ADa).
+- **Pendientes de revisión:** [Carta de Malatesta a Luigi Fabbri](https://es.wikisource.org/wiki/Carta_de_Errico_Malatesta_a_Luigi_Fabbri) y [La conquista del pan](https://es.wikisource.org/wiki/La_conquista_del_pan), por derechos de traducción/edición.
+
+Bibliotecas para seguir ampliando la selección:
+- [Biblioteca Anarquista](https://es.anarchistlibraries.net/): catálogo amplio para localizar obras; cada edición se revisa individualmente.
+- [Wikisource — Portal de Anarquismo](https://es.wikisource.org/wiki/Portal:Anarquismo): autores y textos digitalizados.
+- [The Libertarian Labyrinth — textos en español](https://www.libertarian-labyrinth.org/spanish-texts/spanish-language-texts/): bibliografía y facsímiles para investigar; no se incorporan automáticamente.
 - [SLR-Bench-Spanish](https://huggingface.co/datasets): candidato para evaluación lógica; no se mezcla con los libros fuente.
 
 ## Estado
