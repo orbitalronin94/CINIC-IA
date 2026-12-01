@@ -52,6 +52,6 @@ jobs:
           assert len(registry["cards"])==151
           assert sum(len(x["candidates"]) for x in registry["cards"])==3020
           print("VALID: 151 cards, batches 47+47+47+10, 3020 candidate slots, unique IDs/seeds, full-background prompts")
+          PY
       - name: Test registry ingestion
         run: python tests/test_marper_registry_ingestion.py
-          PY
