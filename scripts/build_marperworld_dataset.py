@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Build the first human-curated MarperWorld dataset from the audited image inventory.
+
+The curation decisions are deliberately conservative. Legacy prompt-tournament
+images and external game references are not silently promoted to positives.
+"""
+from pathlib import Path
+from collections import Counter, defaultdict
+import hashlib, json
+
+ROOT=Path(__file__).resolve().parents[1]
+BASE=ROOT/"training/marperworld_v1"
+INVENTORY=BASE/"image_inventory.jsonl"
+OUT=BASE
+
+ROOT_POS={
+"AbadíadeSilicio.jpeg","AguilaDePrometeo.jpeg","ArenaEgipcia.jpeg","ArenaGriega.jpeg",
+"ArenaJaponesa.jpeg","ArenaNórdica.jpeg","Celda.jpeg","Consola.jpeg","Convento.jpeg",
+"EscribaCiego.jpeg","FenrirCorrupto.jpeg","FenrirPuro.jpeg","IzanagieIzanamiCorruptos.jpeg",
+"MaatPura.jpeg","Monje.jpeg","OsirisCorrupto.jpeg","OsirisPuro.jpeg","PrometeoCorrupto.jpeg",
+"PrometeoPuro.jpeg","Scriptorium.jpeg","SombraQueTeHaceMirarAtrás.jpeg","Soñador.jpeg","ThorCorrupto.jpeg"}
+ROOT_NEG={
+" EnemigoSombraPequeña.jpeg","AmaterasuPura.jpeg","GargolaDelCampanario.jpeg",
+"HadesyPerséfoneCorruptos.jpeg","HadesyPerséfonePuros.jpeg","NiñaDeLaVela.jpeg",
+"OrfeoCorrupto.jpeg","ThorPuro.jpeg","TsukuyomiPuro.jpeg"}
+ROOT_REVIEW={"IsisPura.jpeg","OrfeoPuro.jpeg","TsukuyomiCorrupto.jpeg"}
+SANA_ENV={
+"01_hub_scriptorium.png","02_hub_cloister.png","03_hub_scroll_cell.png",
+"04_hub_console.png","05_hub_silicon_abbey.png","06_arena_greek.png",
+"07_arena_norse.png","08_arena_egyptian.png","09_arena_japanese.png",
+"10_special_final_mirror.png"}
+SANA_REVIEW={"02_monk_glossator.png","07_lyre_pair.png","08_maat_balance.png",
+"09_amaterasu_solar_disc.png","11_special_marper_dream.png"}
+SANA_NEG={
+"01_dreamer.png","01_dreamer_stylus.png","02_monk_hologram_scroll.png",
+"03_monk_token_rosary.png","03_prometheus_corrupt.png","04_prometheus_pure.png",
+"04_token_triptych.png","05_orpheus_corrupt.png","05_pomegranate_pair.png",
+"06_orpheus_pure.png","06_mjolnir_pair.png","07_thor_corrupt.png","08_thor_pure.png",
+"10_fenrir_pure.png","09_fenrir_corrupt.png","10_maat_feather.png",
+"11_hades_persephone_corrupt.png","12_hades_persephone_pure.png","11_isis_ankh.png",
+"13_osiris_corrupt.png","14_osiris_pure.png","15_isis_pure.png","16_maat_pure.png",
+"17_tsukuyomi_corrupt.png","18_tsukuyomi_pure.png","19_amaterasu_pure.png",
+"20_izanagi_izanami_corrupt.png","21_marper_fragment.png","12_final_mirror.png",
+"13_teal_ink_bottle.png","14_belladonna_flower.png","15_ergot_and_blank_scroll.png"}
+REASONS={
+"root_positive":"Visually reviewed legacy artwork; selected as a useful MarperWorld style/game-asset reference.",
+"root_negative":"Visually reviewed; rejected for this style dataset due to chibi/kawaii proportions, framing or inconsistent rendering (not a judgement on the lore subject).",
+"root_review":"Visually reviewed; promising but needs comparison/cleanup before positive training.",
+"sana_env":"Visually reviewed contact sheets; strong environment/architecture concept with useful Marper palette, lighting and spatial language. Candidate positive, not yet a sprite/tile.",
+"sana_neg":"Visually reviewed contact sheets; chibi/mascot character treatment or wrong asset presentation for the mature MarperWorld direction. Keep as reject/evaluation material only.",
+"sana_review":"Visually reviewed contact sheets; useful subject/material idea but uncertain canon, silhouette or game-asset readiness. Hold out.",
+"legacy":"Legacy seed tournament. Contact-sheet review shows substantial style/domain mismatch (monochrome generic anime, chibi variants, presentation sheets and character imagery in inconsistent folders). Preserve as reference only; not a positive training set.",
+"external":"External/reference image. Excluded from model training pending explicit licence and intended-use verification.",
+"derived":"Generated contact sheet, not a source training image."
+}
+def priority(row):
+ p=row["path"]
+ if p.startswith("art/") and p.endswith(".jpeg"): return 0
+ if row["source_group"]=="sana_sprint_1_6b": return 1
+ if row["source_group"]=="legacy_seed_tournament": return 2
+ return 3
+
+def main():
+ rows=[json.loads(x) for x in INVENTORY.open(encoding="utf-8") if x.strip()]
+ # Select a deterministic canonical file for exact byte-identical copies.
+ byhash=defaultdict(list)
+ for r in rows:
+  if r.get("sha256"): byhash[r["sha256"]].append(r)
+ canonical={}
+ for h,group in byhash.items():
+  canonical[h]=sorted(group,key=lambda x:(priority(x),x["path"]))[0]["path"]
+ out=[]; counts=Counter(); train=[]; neg=[]; review=[]; excluded=[]
+ for r in rows:
+  p=r["path"]; name=Path(p).name; grp=r["source_group"]
+  label="excluded_reference_only"; reason=REASONS["external"]; split="excluded"
+  visual="contact_sheet_reviewed" if grp in {"legacy_root_art","sana_sprint_1_6b","legacy_seed_tournament"} else "not_visual_training_asset"
+  if grp=="legacy_root_art":
+   if name in ROOT_POS: label="positive_selected"; reason=REASONS["root_positive"]; split="train_candidate"; visual="manual_visual_review"
+   elif name in ROOT_NEG: label="negative_selected"; reason=REASONS["root_negative"]; split="negative_only"; visual="manual_visual_review"
+   elif name in ROOT_REVIEW: label="review_candidate"; reason=REASONS["root_review"]; split="holdout"; visual="manual_visual_review"
+   else: label="review_candidate"; reason="Root art not explicitly classified; hold out."; split="holdout"
+  elif grp=="sana_sprint_1_6b":
+   if name in SANA_ENV: label="positive_selected"; reason=REASONS["sana_env"]; split="train_candidate"; visual="manual_contact_sheet_review"
+   elif name in SANA_NEG: label="negative_candidate"; reason=REASONS["sana_neg"]; split="negative_only"; visual="manual_contact_sheet_review"
+   elif name in SANA_REVIEW: label="review_candidate"; reason=REASONS["sana_review"]; split="holdout"; visual="manual_contact_sheet_review"
+   else: label="review_candidate"; reason="Sana output not yet assigned to a confident class; hold out."; split="holdout"
+  elif grp=="legacy_seed_tournament":
+   label="reference_only_style_mismatch"; reason=REASONS["legacy"]; split="excluded"; visual="contact_sheet_batch_review"
+  elif grp=="derived_contact_sheet":
+   label="derived_not_training"; reason=REASONS["derived"]; split="excluded"
+  elif grp=="external_game_asset" or grp=="other_repository_image":
+   label="external_reference"; reason=REASONS["external"]; split="excluded"
+  is_dup=bool(r.get("sha256") and canonical.get(r["sha256"])!=p)
+  if is_dup:
+   split="duplicate_excluded"
+  item={k:r.get(k) for k in ("asset_id","path","source_group","category","width","height","format","has_alpha","sha256")}
+  item.update(curation_label=label,reason=reason,review_status=visual,split=split,
+              exact_duplicate_of=canonical.get(r.get("sha256")) if is_dup else None)
+  out.append(item); counts[(label,split)]+=1
+  if split=="train_candidate" and not is_dup: train.append(item)
+  elif split=="negative_only" and not is_dup: neg.append(item)
+  elif split=="holdout" and not is_dup: review.append(item)
+  else: excluded.append(item)
+ def write(name,items):
+  (OUT/name).write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in items),encoding="utf-8")
+ write("curation_manifest.jsonl",out); write("train_candidates.jsonl",train)
+ write("negative_and_rejects.jsonl",neg); write("review_queue.jsonl",review)
+ write("excluded_and_duplicates.jsonl",excluded)
+ summary={
+ "dataset_id":"MARPERWORLD-CURATED-DATASET-V1",
+ "status":"initial_manual_contact_sheet_curation_complete_requires_final_asset_level_approval",
+ "inventory_records":len(rows),"unique_sha256_assets":len(canonical),
+ "exact_duplicate_extra_files":sum(1 for x in out if x["split"]=="duplicate_excluded"),
+ "counts_by_label_split":[{"label":k[0],"split":k[1],"count":v} for k,v in sorted(counts.items())],
+ "training_candidate_files":len(train),"negative_reject_files":len(neg),"holdout_review_files":len(review),
+ "training_policy":"Only positive_selected files are candidate positives. Sana environment concepts are candidate positives, not yet production-ready sprite/tile data. All exact duplicate copies are excluded. Negative examples are not mixed into ordinary supervised positive training. Legacy seed tournament images and external references are excluded.",
+ "limitations":"Contact-sheet/manual curation is a first-pass visual review. Near-duplicate but non-identical images are not automatically removed. Final per-file approval and licence checks remain required before training."
+ }
+ (OUT/"curated_dataset_summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ print(json.dumps(summary,ensure_ascii=False))
+if __name__=="__main__": main()
