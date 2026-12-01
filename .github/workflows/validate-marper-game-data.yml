@@ -1,5 +1,9 @@
 name: Validate MARPER game data and Godot runtime
 
+concurrency:
+  group: marper-game-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     paths:
