@@ -15,7 +15,7 @@ Construir un dataset de preferencias para adaptar Sana-Sprint 1.6B a la direcci�
 - Mantener prompts, seed, modelo, bloque, guidance, resolución y metadatos cuando estén disponibles.
 
 ## Fuentes detectadas en el repositorio
-- `art/*.jpeg`: 35 JPEG en la raíz de `art`. El usuario los identificó como su colección antigua seleccionada y fondos. La lista visible no permite identificar sin ambigüedad cuáles son exactamente los 23 positivos; por eso quedan como referencias/candidatos y no se marcan todavía como aprobados para entrenamiento.
+- `art/*.jpeg`: 35 JPEG en la raíz de `art`. El usuario los identificó como su colección antigua seleccionada y fondos. El inventario detecta 35 JPEG: 9 de entorno y 26 de personaje/criatura. Como el subconjunto exacto de 23 imágenes elegidas no está identificado mediante metadatos, quedan como referencias/candidatos y no se marcan todavía como aprobados para entrenamiento.
 - `art/sprites/tournament/MARPER-SEED-01..20/characters/`: candidatos negativos prioritarios. Los prompts heredados solicitan explícitamente estética `chibi-seinen` y proporción de cabeza 1:3. Se conserva la revisión visual antes de confirmar cada rechazo.
 - `art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/`: imágenes del modelo nuevo. Se mantienen como candidatas; los Soñadores de BLOCK-11, BLOCK-12 y BLOCK-14 se marcan como negativos candidatos por la revisión visual previa. Los monjes quedan para revisión, no como rechazo confirmado.
 - El inventario completo está en `manifest.json`.
