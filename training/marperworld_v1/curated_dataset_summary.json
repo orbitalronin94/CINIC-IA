@@ -1,0 +1,69 @@
+{
+  "dataset_id": "MARPERWORLD-CURATED-DATASET-V1",
+  "status": "initial_manual_contact_sheet_curation_complete_requires_final_asset_level_approval",
+  "inventory_records": 1558,
+  "unique_sha256_assets": 1463,
+  "exact_duplicate_extra_files": 95,
+  "counts_by_label_split": [
+    {
+      "label": "derived_not_training",
+      "split": "excluded",
+      "count": 60
+    },
+    {
+      "label": "external_reference",
+      "split": "duplicate_excluded",
+      "count": 1
+    },
+    {
+      "label": "external_reference",
+      "split": "excluded",
+      "count": 5
+    },
+    {
+      "label": "negative_candidate",
+      "split": "duplicate_excluded",
+      "count": 64
+    },
+    {
+      "label": "negative_candidate",
+      "split": "negative_only",
+      "count": 288
+    },
+    {
+      "label": "negative_selected",
+      "split": "negative_only",
+      "count": 9
+    },
+    {
+      "label": "positive_selected",
+      "split": "duplicate_excluded",
+      "count": 20
+    },
+    {
+      "label": "positive_selected",
+      "split": "train_candidate",
+      "count": 113
+    },
+    {
+      "label": "reference_only_style_mismatch",
+      "split": "excluded",
+      "count": 940
+    },
+    {
+      "label": "review_candidate",
+      "split": "duplicate_excluded",
+      "count": 10
+    },
+    {
+      "label": "review_candidate",
+      "split": "holdout",
+      "count": 48
+    }
+  ],
+  "training_candidate_files": 113,
+  "negative_reject_files": 297,
+  "holdout_review_files": 48,
+  "training_policy": "Only positive_selected files are candidate positives. Sana environment concepts are candidate positives, not yet production-ready sprite/tile data. All exact duplicate copies are excluded. Negative examples are not mixed into ordinary supervised positive training. Legacy seed tournament images and external references are excluded.",
+  "limitations": "Contact-sheet/manual curation is a first-pass visual review. Near-duplicate but non-identical images are not automatically removed. Final per-file approval and licence checks remain required before training."
+}
