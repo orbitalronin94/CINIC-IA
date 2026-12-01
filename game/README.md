@@ -50,3 +50,17 @@ Se ha añadido un primer mapa temporal del Monasterio en vista cenital:
 - El mapa usa geometría dibujada por código como placeholder; no marca ningún arte como aprobado ni modifica los JPEG originales.
 
 Flujo actual: título → prólogo → pantalla de cierre del prólogo → explorar el Monasterio. Los puntos de interés muestran texto provisional; todavía no inician capítulos ni combates. El siguiente paso es sustituir el placeholder por tiles aprobados y conectar el Scriptorium con escenas narrativas reales.
+
+
+## Tileset ambiental open source
+
+El primer tileset externo integrado es **Kenney Roguelike/RPG Pack**:
+
+- 1.700+ recursos, celdas de 16×16.
+- Licencia CC0 1.0; uso comercial y modificaciones permitidos.
+- Original descargado y conservado en `assets/tilesets/kenney_roguelike_rpg_pack/source/`.
+- ZIP original y registro CC0 en `assets/third_party/kenney/`.
+- El mapa interior de muestra se convierte desde TMX a `data/maps/monastery_kenney_indoor.json`.
+- El renderer de exploración dibuja el atlas con filtrado nearest-neighbour; el movimiento usa las capas Floor y Objects como colisión provisional.
+
+El tileset se usa para entornos y mobiliario. Los protagonistas, invocables y criaturas narrativas de MARPER conservan su arte propio. El mapa de muestra es un punto de partida técnico, no el diseño definitivo del monasterio.
