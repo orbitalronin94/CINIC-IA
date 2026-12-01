@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check Python tooling syntax
-        run: python -m py_compile game/scripts/validate_data.py game/scripts/import_approved_assets.py
+        run: python -m py_compile game/scripts/validate_data.py game/scripts/import_approved_assets.py game/scripts/convert_kenney_tmx.py
       - name: Validate game data and asset paths
         run: python game/scripts/validate_data.py
       - name: Exercise approved-art importer
@@ -96,6 +96,8 @@ jobs:
                           'files':files}, indent=2) + '\\n')
           print('Imported files:\\n' + '\\n'.join(files))
           PY
+      - name: Convert imported indoor sample into compact JSON map
+        run: python game/scripts/convert_kenney_tmx.py
       - name: Write provenance and license
         shell: bash
         run: |
