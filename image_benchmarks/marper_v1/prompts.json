@@ -1,0 +1,72 @@
+[
+  {
+    "id": "01_sonador",
+    "category": "character",
+    "name": "El Soñador",
+    "seed": 20261201,
+    "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG character concept art, clean readable silhouette, gothic Victorian decay fused with restrained neon technology, cel-shaded anime illustration, hand-inked contours, serious adult tone. Full-body portrait of the Dreamer, a 22-year-old ordinary human who has realized he may be inside a dream. He is not a god, not a warrior and not a mage. Messy dark brown-black medium hair, tired brown eyes with a faint teal reflection, deep under-eye circles, small scar through the left eyebrow, frightened but determined expression. Black high-neck shirt, black cargo trousers, long dirty parchment-colored gothic coat to the knees with three torn hem breaks, copper circuit veins from left shoulder across chest, fingerless black gloves, heavy black boots with copper buckles. A hybrid copper feather-quill and digital stylus with a glowing teal tip is held in his right hand like a defensive tool. Five small copper tokens hang from his belt. Neutral tense stance, entire body visible, centered, isolated on a perfectly flat pure magenta chroma-key background #FF00FF, no floor, no shadow, no scenery, no text. Limited palette: ink black, parchment, copper, teal, corrupted purple, pure gold, blood red."
+  },
+  {
+    "id": "02_monje",
+    "category": "character",
+    "name": "El Monje Glosador",
+    "seed": 20261202,
+    "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG character concept art, clean readable silhouette, gothic monastic design fused with restrained neon technology, cel-shaded anime illustration, hand-inked contours. Full-body depiction of the Monk Glossator, an exhausted 68-year-old man who never fights and never stands: he is always seated cross-legged, hunched over his work. Short grey tonsure hair, three longer grey locks, short unkempt grey beard, deeply wrinkled face, tired brown eyes reflecting teal light, fingers stained with ink. He wears a floor-length black monastic habit with wide sleeves, parchment patches on right knee and left elbow, a copper scapular embroidered with gothic arches, hood fallen behind his shoulders, simple rope belt. A long rosary of exactly twelve small copper token discs hangs from his neck. His right hand writes with a stylus on a floating translucent parchment hologram above his lap; the parchment carries abstract illegible teal marks, not readable words. Bare feet, sandals beside him. Mandatory seated cross-legged pose, entire figure visible, centered on flat pure magenta chroma-key background #FF00FF, no floor, no shadow, no scenery, no text. Limited palette: black, parchment, copper, teal, purple and gold."
+  },
+  {
+    "id": "03_prometeo_corrupto",
+    "category": "character",
+    "name": "Prometeo corrupto",
+    "seed": 20261203,
+    "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG character concept art, imposing mythological figure, gothic cyberpunk decay, detailed cel shading and hand-inked contours. Corrupted Prometheus, an enormous muscular chained titan, recognizable as an ancient Greek fire-bringer. Waist wrapped only in dirty torn parchment cloth, no armor. Thick black chains with corrupted purple neon links bind his raised wrists, torso and ankles and continue beyond the frame. An open red wound on his right flank reveals a tiny strip of parchment being consumed by teal code. Broken copper circuits flicker across his torso and arms. Wild tangled hair and beard threaded with copper wires, dilated glowing purple eyes, screaming face. A small shadow-eagle silhouette made of purple glitch fragments hovers behind him, secondary and incomplete. Full-body frontal three-quarter pose, entire figure visible, centered on a perfectly flat pure magenta chroma-key background #FF00FF, no floor, no shadow, no scenery, no text. Strict limited palette: ink black, parchment, copper, teal, corrupted purple, gold, blood red."
+  },
+  {
+    "id": "04_prometeo_puro",
+    "category": "character",
+    "name": "Prometeo liberado",
+    "seed": 20261204,
+    "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG character concept art, imposing mythological figure, gothic cyberpunk design transformed into calm sacred clarity, detailed cel shading and hand-inked contours. Purified Prometheus, the same enormous muscular Greek titan, now free and calm. No chains anywhere. Repaired clean parchment waist cloth with a fine gold edge, thin golden scars where the chains once were, intact copper circuits glowing pure gold, calm golden eyes, serene expression, neatly combed hair and beard with a few gold strands. A small warm clean golden flame floats above his open right palm; the closed flank wound is marked by a round gold seal. Upright peaceful stance, full body visible, centered on a perfectly flat pure magenta chroma-key background #FF00FF, no floor, no shadow, no scenery, no text. Maintain clear visual continuity with the corrupted version while making the absence of chains unmistakable. Strict limited palette: ink black, parchment, copper, teal, gold and restrained blood red."
+  },
+  {
+    "id": "05_orfeo_corrupto",
+    "category": "character",
+    "name": "Orfeo corrupto",
+    "seed": 20261205,
+    "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG character concept art, tragic Greek myth, gothic melancholy, cel-shaded anime illustration with hand-inked contours. Corrupted Orpheus, a slender mythic musician wearing a torn parchment cloak over a black tunic and broken sandals. His torso faces forward while his head is sharply turned backward over his left shoulder, caught mid-twist, looking behind him. His left hand holds a broken dark wood and copper lyre with three snapped strings and dying flickering teal light. Behind him appears only a partial translucent silhouette of Eurydice made of dissolving teal glitch fragments, one hand reaching out; she is not a complete second character. Horrified eyes, open mouth mid-song, guilt and fear. Full-body composition, entire figure visible, centered on a flat pure magenta chroma-key background #FF00FF, no floor, no shadow, no scenery, no text. Strict limited palette: ink black, parchment, copper, teal, corrupted purple, gold, blood red."
+  },
+  {
+    "id": "06_orfeo_puro",
+    "category": "character",
+    "name": "Orfeo purificado",
+    "seed": 20261206,
+    "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG character concept art, tragic Greek myth transformed into restrained serenity, cel-shaded anime illustration with hand-inked contours. Purified Orpheus, the same slender musician identity, but torso and head both face straight forward, looking ahead and never looking back. He holds a complete repaired golden lyre with all strings intact, subtle teal and gold glow. No ghost, no second figure, clean empty space behind him. Repaired parchment cloak with fine gold circuits, calm golden eyes and a peaceful but bittersweet expression. His pose communicates that he has stopped turning toward the past. Full-body composition, entire figure visible, centered on a flat pure magenta chroma-key background #FF00FF, no floor, no shadow, no scenery, no text. Preserve recognizable continuity with the corrupted version while changing the pose and the lyre. Strict limited palette: ink black, parchment, copper, teal, pure gold and restrained purple."
+  },
+  {
+    "id": "07_lyra_pair",
+    "category": "object",
+    "name": "Las dos liras",
+    "seed": 20261207,
+    "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG inventory prop concept art, crisp hand-inked outlines, controlled cel shading, high legibility at small size. A clean horizontal pair of two separate Greek lyres, same recognizable silhouette and size, side by side with equal spacing and no overlap. Left: Orpheus's corrupted lyre, dark wood and tarnished copper, three visibly snapped strings, tiny dying teal light and a few restrained purple cracks. Right: the purified lyre, fully repaired warm gold and clean copper, every string intact, subtle golden glow. No musician, no hands, no extra objects. Both objects fully visible and centered on a perfectly flat uniform pure magenta chroma-key background #FF00FF, no floor, no shadow, no scenery, no text or labels. Strict limited palette: ink black, parchment, copper, teal, corrupted purple and gold."
+  },
+  {
+    "id": "08_escritorio_glosa",
+    "category": "object",
+    "name": "Pergamino holográfico del Monje",
+    "seed": 20261208,
+    "prompt": "CÓDICE DE MARPER, original dark seinen cyberpunk mythic RPG inventory prop concept art, elegant sacred technology, crisp hand-inked outlines and controlled cel shading. A single floating translucent parchment hologram used by the Monk Glossator. Ancient curled parchment edges, warm bone-colored paper body, delicate lines of abstract illegible teal code and tiny marginal marks, one small copper seal, faint teal glow contained within the paper. The object should feel simultaneously like a medieval manuscript and a futuristic terminal, but not like a modern tablet or laptop. No hands, no people, no furniture, no extra objects. Centered isolated prop, entire silhouette visible on a perfectly flat uniform pure magenta chroma-key background #FF00FF, no floor, no shadow, no scenery, no readable words, no labels. Strict limited palette: black, parchment, copper, teal, purple and gold."
+  },
+  {
+    "id": "09_scriptorium",
+    "category": "background",
+    "name": "Scriptorium de la Abadía de Silicio",
+    "seed": 20261209,
+    "prompt": "CÓDICE DE MARPER, square environment background plate for a 2D dark mythic RPG, gothic seinen cyberpunk art direction, detailed hand-inked anime environment, no characters, no creatures, no UI, no text. The Scriptorium hub inside the Silicon Abbey: long ancient writing desks with small holographic screens, candles mixed with restrained teal neon, hanging cables, towering shelves packed with old codices and parchment rolls, stone arches, stained-glass windows with copper circuitry, a floor traced by delicate copper lines. The architecture should feel half monastery and half server cathedral, sacred but oppressive, lived-in rather than clean science fiction. Keep the central lower floor broad, uncluttered and readable for a small party of RPG sprites. Strong depth, clear perspective, controlled shadows, limited palette of ink black, parchment, copper, teal, muted purple and candle gold."
+  },
+  {
+    "id": "10_espejo_final",
+    "category": "background",
+    "name": "La cámara del espejo final",
+    "seed": 20261210,
+    "prompt": "CÓDICE DE MARPER, square environment background plate for a 2D dark mythic RPG, gothic seinen cyberpunk art direction, detailed hand-inked anime environment, no characters, no creatures, no UI, no text. A vast silent final chamber, almost empty. One enormous oval mirror stands at the far end, framed in old copper with delicate worn engravings. Its dark reflective surface contains only a faint fragmented reflection of an indistinct small human silhouette, too subtle to identify. Do not depict Marper, do not depict a god, do not show eyes, hands, faces or any complete supernatural entity. The room has bare stone floor, towering black arches disappearing into darkness, a few dim candles, almost no furniture, no obvious exit. The composition should feel quiet, intimate and deeply unsettling rather than like a boss arena. Leave a large open foreground and central lower floor for a small RPG character. Muted palette: ink black, parchment, aged copper, tiny teal reflections and restrained gold."
+  }
+]
