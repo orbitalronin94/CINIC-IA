@@ -1,0 +1,737 @@
+{
+  "dataset_id": "MARPERWORLD-IMAGE-INVENTORY-V1",
+  "status": "automated_inventory_complete_visual_review_incomplete",
+  "total_images": 1558,
+  "formats": {
+    "JPEG": 96,
+    "PNG": 1462
+  },
+  "dimensions": {
+    "1024x1024": 1457,
+    "768x768": 36,
+    "768x660": 20,
+    "576x1540": 20,
+    "768x880": 20,
+    "918x515": 3,
+    "968x526": 2
+  },
+  "groups": [
+    {
+      "source_group": "derived_contact_sheet",
+      "category": "contact_sheet",
+      "label": "derived_not_training",
+      "count": 60
+    },
+    {
+      "source_group": "external_game_asset",
+      "category": "tileset_or_reference",
+      "label": "external_reference",
+      "count": 5
+    },
+    {
+      "source_group": "legacy_root_art",
+      "category": "legacy_art",
+      "label": "curated_in_legacy_manifest",
+      "count": 35
+    },
+    {
+      "source_group": "legacy_seed_tournament",
+      "category": "character",
+      "label": "negative_candidate_prompt_legacy",
+      "count": 420
+    },
+    {
+      "source_group": "legacy_seed_tournament",
+      "category": "environment",
+      "label": "unreviewed",
+      "count": 220
+    },
+    {
+      "source_group": "legacy_seed_tournament",
+      "category": "object",
+      "label": "unreviewed",
+      "count": 300
+    },
+    {
+      "source_group": "other_repository_image",
+      "category": "unknown",
+      "label": "external_reference",
+      "count": 1
+    },
+    {
+      "source_group": "sana_sprint_1_6b",
+      "category": "generated_asset",
+      "label": "unreviewed",
+      "count": 517
+    }
+  ],
+  "exact_duplicate_groups": [
+    {
+      "sha256": "9877eea3fc7e1de01fe03754b0440e1f678e11c5a67dccd964cdfec7c05aeae6",
+      "paths": [
+        "Soñador.jpeg",
+        "art/Soñador.jpeg"
+      ]
+    },
+    {
+      "sha256": "c12969b32e6910461ca0308733b6c2e22120115daa9d98a49cee69f8e0a6c0bd",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/01_dreamer.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/01_dreamer.png"
+      ]
+    },
+    {
+      "sha256": "590b3aab27253c7bfc9431f54a33ef6be7787ae06daad81c04297f9610f8b93b",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/01_dreamer_stylus.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/01_dreamer_stylus.png"
+      ]
+    },
+    {
+      "sha256": "e22d003b3b19f56b35624e473d657d19732fc45771b93e22258d96c9ce8ffcd5",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/01_hub_scriptorium.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/01_hub_scriptorium.png"
+      ]
+    },
+    {
+      "sha256": "565f9ffc4f91995047ca02c887158a83fafa7edfc001a150195df9c5be462c7d",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/02_hub_cloister.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/02_hub_cloister.png"
+      ]
+    },
+    {
+      "sha256": "6d038f06a109cbfeef5275d964d054677434ba1738c41680ced576392253ad40",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/02_monk_glossator.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/02_monk_glossator.png"
+      ]
+    },
+    {
+      "sha256": "e9b80f64c663464f549827671de63ade46e5520d2c46e0ba6e8615033ccc6c09",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/02_monk_hologram_scroll.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/02_monk_hologram_scroll.png"
+      ]
+    },
+    {
+      "sha256": "dda863d2d6ef395b1b1dc1b7d738585beaa51eb6ecfa40180d6bad1bb441e064",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/03_hub_scroll_cell.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/03_hub_scroll_cell.png"
+      ]
+    },
+    {
+      "sha256": "eabf171eecc8f28e89f9a060af6b377b8fa53a3aff9191165ed79368b52bf2dc",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/03_monk_token_rosary.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/03_monk_token_rosary.png"
+      ]
+    },
+    {
+      "sha256": "e8e3594d815ec5811dc18615986ae70fb6bea76770a3389000bd536dd6a1b805",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/03_prometheus_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/03_prometheus_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "4e878dd356139e16e8e91e753595320b164d6fef4a3ab881384af411b631636c",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/04_hub_console.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/04_hub_console.png"
+      ]
+    },
+    {
+      "sha256": "93c56f1d1cddac75b7a50f7a13ace39dd39831e279240983fbcd1d7e02afcad5",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/04_prometheus_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/04_prometheus_pure.png"
+      ]
+    },
+    {
+      "sha256": "1607543c0c69ed90c78ece7bf4be54412e2e57f0528abec3b1d7b8bd23cf507a",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/04_token_triptych.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/04_token_triptych.png"
+      ]
+    },
+    {
+      "sha256": "370bc2672157e684c0d37e427e92ddb13d9155b76b75e9008aeaba1a692bca66",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/05_hub_silicon_abbey.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/05_hub_silicon_abbey.png"
+      ]
+    },
+    {
+      "sha256": "02a3c1356ca32057b40dbbe0972001fd2cc1a78afbb78dc9f558bca41daaa81f",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/05_orpheus_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/05_orpheus_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "b4f2894a3a8e9f0a6c0d18b483fc164e724f1f542a6338a45790db35102ef4d2",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/05_pomegranate_pair.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/05_pomegranate_pair.png"
+      ]
+    },
+    {
+      "sha256": "f92ce2630e2179bec4b703309924ab8093903e1bde102c41eb8af5549abcdfa4",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/06_arena_greek.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/06_arena_greek.png"
+      ]
+    },
+    {
+      "sha256": "14e1f377003c4c4ac3cb06b349c3ef6eb301fb3a9b2d536f5bfac8694c514150",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/06_mjolnir_pair.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/06_mjolnir_pair.png"
+      ]
+    },
+    {
+      "sha256": "c624991be66c21346196136dd728d588c8de91bc46d7aec4764a476df3878552",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/06_orpheus_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/06_orpheus_pure.png"
+      ]
+    },
+    {
+      "sha256": "dd758b87666dc59d402145e0d87041808454514138a12b3eecd1a76c2948abcc",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/07_arena_norse.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/07_arena_norse.png"
+      ]
+    },
+    {
+      "sha256": "d5ec010e0af27431dd45ea506ef5bade99710d7659d22743dab2ed8e2ce4fe10",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/07_lyre_pair.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/07_lyre_pair.png"
+      ]
+    },
+    {
+      "sha256": "fbbb1dc83867957f15578b0cac778431e2b4e3c4d92a5578128fc8e4378211be",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/07_thor_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/07_thor_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "255070cb38c6ee9ea191b39ef80290e12735022578a1fcd7efb7c1ca46165fbe",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/08_arena_egyptian.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/08_arena_egyptian.png"
+      ]
+    },
+    {
+      "sha256": "73ab912f3c2a4553373577a3a15710fcce3fd8a4faee645fccdd5ff9fb160fd6",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/08_maat_balance.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/08_maat_balance.png"
+      ]
+    },
+    {
+      "sha256": "04ae10e98e92cc209349e32e430a54bfe4b9bbf0d2057389a42c0d1e055129ea",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/08_thor_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/08_thor_pure.png"
+      ]
+    },
+    {
+      "sha256": "ee275da10a47c40a6183785f25cedb55e5eaf1924f70c1acc801a2cab94585dc",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/09_amaterasu_solar_disc.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/09_amaterasu_solar_disc.png"
+      ]
+    },
+    {
+      "sha256": "3001448510034ec21939dfa71ad23faef40a68bca9046034ccd5eafada11679f",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/09_arena_japanese.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/09_arena_japanese.png"
+      ]
+    },
+    {
+      "sha256": "7ac1ec3b6e525ebe41ab5a6f3bf1b1245bd0df42fbd653da59379908aec13e66",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/09_fenrir_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/09_fenrir_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "bf1d77a5140874b8f2377f51156844785c748e649aa29108a8125f746d354297",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/10_fenrir_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/10_fenrir_pure.png"
+      ]
+    },
+    {
+      "sha256": "bb58bcae1c87232c48078a518632191381e4c680099d22bdc3866fd93b1be84f",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/10_maat_feather.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/10_maat_feather.png"
+      ]
+    },
+    {
+      "sha256": "2331fe8ba2128ba25416962ce007d60bac14167a1e763f305117846ef5bd4fe6",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/10_special_final_mirror.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/10_special_final_mirror.png"
+      ]
+    },
+    {
+      "sha256": "ce7c7e60a922db8fd0dfd2c8c8cd05bbd3ebc68e937c9f052b1abd178ccaa4b4",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/11_hades_persephone_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/11_hades_persephone_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "90f885995460c4f72a12f0d774f72a6288dd3c69d757470b679cf14bee3fd2b4",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/11_isis_ankh.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/11_isis_ankh.png"
+      ]
+    },
+    {
+      "sha256": "bdd57d031be2959ee801e00d223c86d97ecb6d9b9073941798506c750a2dd5a6",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/11_special_marper_dream.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/11_special_marper_dream.png"
+      ]
+    },
+    {
+      "sha256": "2952b8211d8cfbf7f8dd4ae61ece00b60b1def44cac2aa388a424ed402e53cc6",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/12_final_mirror.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/12_final_mirror.png"
+      ]
+    },
+    {
+      "sha256": "806069db09fafb9f0bc73f8f810363244d4a0a409edf2ec99ae81db0b4904130",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/12_hades_persephone_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/12_hades_persephone_pure.png"
+      ]
+    },
+    {
+      "sha256": "2ad221f650abde33107b96edf629a822c66e409bda5b6cc5fca4ea24739927ae",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/13_osiris_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/13_osiris_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "6b0a833c7490ad5ef1ca7f3389ca0e26db70fbfaeb0787584363a891b29dd4cf",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/13_teal_ink_bottle.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/13_teal_ink_bottle.png"
+      ]
+    },
+    {
+      "sha256": "0b067540aa51866a9cf2f53aa627fc2824052aabce08ac1c5d62ac56b0916107",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/14_belladonna_flower.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/14_belladonna_flower.png"
+      ]
+    },
+    {
+      "sha256": "9fa3d10cd4ab6f2ff6f79ea983df29044b092434ab54093eb58329b28d9fb5b4",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/14_osiris_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/14_osiris_pure.png"
+      ]
+    },
+    {
+      "sha256": "65dca44a7233e2684eb335d6280e6e94b4b4df8acaeb5dc731a5488262b1ff6f",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/15_ergot_and_blank_scroll.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/15_ergot_and_blank_scroll.png"
+      ]
+    },
+    {
+      "sha256": "48a02a595ad5a903acc416baa181cfecaf71e596bba30ec1c61eab55f3ca3c90",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/15_isis_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/15_isis_pure.png"
+      ]
+    },
+    {
+      "sha256": "f78461c8f1b18154a79ba88f0392f2344b4950d1fb17398e8c6cbba4e712cb9c",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/16_maat_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/16_maat_pure.png"
+      ]
+    },
+    {
+      "sha256": "88ec0b1349a87f87639680f5b7dcf2323b0b3c1123570c50cb88754b87eaf326",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/17_tsukuyomi_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/17_tsukuyomi_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "54b73f5c64d187dc1d26f36a52e77e67d4a4e5384ca9830917b5ce75ce4696bc",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/18_tsukuyomi_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/18_tsukuyomi_pure.png"
+      ]
+    },
+    {
+      "sha256": "8445e82248e96302c46200bd701609ca576a2425b50607ede526c33c2e9a48c6",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/19_amaterasu_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/19_amaterasu_pure.png"
+      ]
+    },
+    {
+      "sha256": "1f24b04e4c2bedf239368ea7fcd6f115e49c37d0ebc556f72f4816c16bfd129d",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/20_izanagi_izanami_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/20_izanagi_izanami_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "80912e5f17c6e39b1850f158dcb2a2bc21165656bf96bd3b7aa1d2e28ddd87bd",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/21_marper_fragment.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-02/21_marper_fragment.png"
+      ]
+    },
+    {
+      "sha256": "57999ef6f08a460e326aa4f99146a47b9d9b0bce09316bb59228466aadbd02ce",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/01_dreamer.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/01_dreamer.png"
+      ]
+    },
+    {
+      "sha256": "0e642fd3e4687e27c0727ff7cccdf5db8e5edbc989a4a27fc91a710f0d52eb28",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/01_dreamer_stylus.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/01_dreamer_stylus.png"
+      ]
+    },
+    {
+      "sha256": "b99bb263651f7485374959b66c7f9303e9c778110ff95a713b29d99450a245a6",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/01_hub_scriptorium.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/01_hub_scriptorium.png"
+      ]
+    },
+    {
+      "sha256": "de029a1eb4ba726f0d3e331a173a988b29df1dbe74575e0568391c5ac2c84a4e",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/02_hub_cloister.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/02_hub_cloister.png"
+      ]
+    },
+    {
+      "sha256": "19044fb1fb29d235fd4c53a7090eb8efac8731cc930582e3137e7822c69f5170",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/02_monk_glossator.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/02_monk_glossator.png"
+      ]
+    },
+    {
+      "sha256": "ef0fdc52ec97c29477f2e4d6911f4743b7490f8202125387405d8720c52a8dff",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/02_monk_hologram_scroll.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/02_monk_hologram_scroll.png"
+      ]
+    },
+    {
+      "sha256": "19f4b77665f577f6d3fcb53a0506db42e3d700f2d79d4fb96263fddc1a976f8c",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/03_hub_scroll_cell.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/03_hub_scroll_cell.png"
+      ]
+    },
+    {
+      "sha256": "2d44747054a51381ce06c0865e0d6ec8090c44986cd8426fc41143b0ec3fb671",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/03_monk_token_rosary.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/03_monk_token_rosary.png"
+      ]
+    },
+    {
+      "sha256": "4fc5f2e0fc850a841acceef4e193f09eadfa3b58fbd592fa75610a4111441d65",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/03_prometheus_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/03_prometheus_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "7f2b6cd38364a71e657db71ab843556585669d34e8bdf53447d76a03ee5e16e1",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/04_hub_console.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/04_hub_console.png"
+      ]
+    },
+    {
+      "sha256": "683bc6de59ef7c63d7dccb8c45ef9a6ce56e96ec9f66fc61c023f13909f03e8c",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/04_prometheus_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/04_prometheus_pure.png"
+      ]
+    },
+    {
+      "sha256": "1f67a6428ca58b2dcc47a04753959f4171671ab5d5c00cbcbe38c72df1758d5b",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/04_token_triptych.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/04_token_triptych.png"
+      ]
+    },
+    {
+      "sha256": "83a51434dd380f8eee11db0c31d529d2ff989360ce6502366724f5d682055da9",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/05_hub_silicon_abbey.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/05_hub_silicon_abbey.png"
+      ]
+    },
+    {
+      "sha256": "c9acfe0571b7d911f42b25ee445c656672929f94e72f50a61e73184c204e02f8",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/05_orpheus_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/05_orpheus_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "2bc1f2528820ba342329a368ecef9af7a95676116b76867efe6fe71e82f46f6d",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/05_pomegranate_pair.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/05_pomegranate_pair.png"
+      ]
+    },
+    {
+      "sha256": "a6adf303fde0f7136df03904c8eff8d74a0e01b1feee35839091ebe695f5b5f7",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/06_arena_greek.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/06_arena_greek.png"
+      ]
+    },
+    {
+      "sha256": "8b93875305c88fce8a243ddbd1d61f72eea5802342c1c04fdc56227e62bbb172",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/06_mjolnir_pair.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/06_mjolnir_pair.png"
+      ]
+    },
+    {
+      "sha256": "0a036ad6cf6cf54566081040cff44f393a1b97e62055633e3436c0fe168ac56f",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/06_orpheus_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/06_orpheus_pure.png"
+      ]
+    },
+    {
+      "sha256": "490692e2af362f895f170bb0cf92def56b841945e3b10a2e8d9e24b346942a10",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/07_arena_norse.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/07_arena_norse.png"
+      ]
+    },
+    {
+      "sha256": "e7129eabbd161663d2acc29b478c6e9ffa9d8d8caf74ae18fcca4639d2ac24cb",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/07_lyre_pair.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/07_lyre_pair.png"
+      ]
+    },
+    {
+      "sha256": "12a58b8fe1ad04fafb8e679c05318ffa011ffd0450842a7c79f072e6fdd483d8",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/07_thor_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/07_thor_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "c9eea931315f3a246499b1175456c1c9312d3825f4a310c438d480a3234854f0",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/08_arena_egyptian.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/08_arena_egyptian.png"
+      ]
+    },
+    {
+      "sha256": "53381d006bdec16fbdca8f3fdbb70311b46dc38e57de380a1fab8f83b7f8732c",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/08_maat_balance.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/08_maat_balance.png"
+      ]
+    },
+    {
+      "sha256": "bce4df234909ddca8f04414f7681efee78d509f94c3748bdb95bb19aa3b90311",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/08_thor_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/08_thor_pure.png"
+      ]
+    },
+    {
+      "sha256": "49321e6906a38f0e154462152b2a72177af9b1881a49c757d2226c0baef56b4c",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/09_amaterasu_solar_disc.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/09_amaterasu_solar_disc.png"
+      ]
+    },
+    {
+      "sha256": "84d2fadd97ed7128116152f109727be60a1957f8b86021d5fa72f819f95a093e",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/09_arena_japanese.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/09_arena_japanese.png"
+      ]
+    },
+    {
+      "sha256": "06d45dee71b49efd7dd4235e833efc5b6bf2510ad1b497bc68a98e815939c533",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/09_fenrir_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/09_fenrir_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "0fb790b801b5a7c25897e50132041120228d3ef6fd444d158d945c7c6729b779",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/10_fenrir_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/10_fenrir_pure.png"
+      ]
+    },
+    {
+      "sha256": "175b7680103ee6cbcb01eee1a0001e4bd62c935a32ce57e1d131ae8ab708837a",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/10_maat_feather.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/10_maat_feather.png"
+      ]
+    },
+    {
+      "sha256": "34a35bda9b907abaeacc294103c26894ff7103d76bde9965e7494b1f56be898f",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/10_special_final_mirror.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/10_special_final_mirror.png"
+      ]
+    },
+    {
+      "sha256": "7935e0d6e78f136d2358ae1b9bd7719585b8eee44d62e7c6df4de3599a7fda96",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/11_hades_persephone_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/11_hades_persephone_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "35799ec4562a7b69cf0e4bc98d27491eab9b8cf372f3e52488d58434f70fef42",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/11_isis_ankh.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/11_isis_ankh.png"
+      ]
+    },
+    {
+      "sha256": "94c1d8de698c44005f8013a1afa994cbc90d2529e427c63f5e013b06fd6d4f71",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/11_special_marper_dream.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/11_special_marper_dream.png"
+      ]
+    },
+    {
+      "sha256": "64b7e2c509fc71498c4d941b761cefae7dceb99396ed3c5c92ebf14e5a7966a6",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/12_final_mirror.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/12_final_mirror.png"
+      ]
+    },
+    {
+      "sha256": "6fa4d2dd47f48f3a6c8a682dfabb9bfb8d2630c9a087b1f12393a4435c453a8e",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/12_hades_persephone_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/12_hades_persephone_pure.png"
+      ]
+    },
+    {
+      "sha256": "e6574a89e8b150d248da34bf240835b82e9d92d5f038d9711f8a3c74db1bbb24",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/13_osiris_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/13_osiris_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "f451812bb7f97fbece449ddb3af777ff0776c8d127579a4887ee3a23faf7ae6c",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/13_teal_ink_bottle.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/13_teal_ink_bottle.png"
+      ]
+    },
+    {
+      "sha256": "34849ebbd3dbb32677a9b178eb4d2d8f60bd3cf70c40da2a27fbbdd36101b82a",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/14_belladonna_flower.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/14_belladonna_flower.png"
+      ]
+    },
+    {
+      "sha256": "f9ad4d53bdb485cb20e7e0745b321750fb94368a52680f06991cbad845e9acd4",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/14_osiris_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/14_osiris_pure.png"
+      ]
+    },
+    {
+      "sha256": "2b7bb75348b88107b8497f3abb6875d1f7da50f53ff523a68064bbcb1b530d89",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/15_ergot_and_blank_scroll.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/15_ergot_and_blank_scroll.png"
+      ]
+    },
+    {
+      "sha256": "8d975b2afd6c4d9ec6f6f72e56e9cb5e422c26a07e281906d561a4b021a9476f",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/15_isis_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/15_isis_pure.png"
+      ]
+    },
+    {
+      "sha256": "92dcdbc488bb7688f0fdaee649597a138594f93e64c6979c775830c0dff66fe9",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/16_maat_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/16_maat_pure.png"
+      ]
+    },
+    {
+      "sha256": "ac8cd5dc1011b4d3de5ebc6696055696276914c7879bc12f83c2e015c1545534",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/17_tsukuyomi_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/17_tsukuyomi_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "414a608992bd7f912469ce420433981e18670d1b4480e5bb9e3dd5915139e935",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/18_tsukuyomi_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/18_tsukuyomi_pure.png"
+      ]
+    },
+    {
+      "sha256": "d13ea9c559f33d0f08f3652143e8bb2ada003c7f80195abb7d8fcd537511b6c4",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/19_amaterasu_pure.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/19_amaterasu_pure.png"
+      ]
+    },
+    {
+      "sha256": "962313b2a9fa0a2d623afcfa4081074e74a76d55e0aa7b0416ae8ee090c129db",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/20_izanagi_izanami_corrupt.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/20_izanagi_izanami_corrupt.png"
+      ]
+    },
+    {
+      "sha256": "c891984524ef25b3c1897fddf6c1333f79827cd2b88793faa2a171f1f019ff89",
+      "paths": [
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/21_marper_fragment.png",
+        "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/21_marper_fragment.png"
+      ]
+    }
+  ],
+  "technical_problems": [],
+  "policy": "Automated metadata/provenance only. No visual quality inferred from filenames, folders or prompts; unreviewed assets are excluded from positive training."
+}
