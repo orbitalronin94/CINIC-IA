@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Marper preference pair",
+  "type": "object",
+  "required": [
+    "pair_id",
+    "category",
+    "prompt_id",
+    "preferred",
+    "rejected",
+    "human_rationale",
+    "reviewer",
+    "status"
+  ],
+  "properties": {
+    "pair_id": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "character",
+        "environment",
+        "object",
+        "style"
+      ]
+    },
+    "prompt_id": {
+      "type": "string"
+    },
+    "preferred": {
+      "type": "string",
+      "description": "Repository-relative path to approved preferred image"
+    },
+    "rejected": {
+      "type": "string",
+      "description": "Repository-relative path to explicitly rejected image"
+    },
+    "human_rationale": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "approved",
+        "excluded"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "preferred_model": {
+          "type": "string"
+        },
+        "rejected_model": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "guidance_scale": {
+          "type": "number"
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "resolution": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
