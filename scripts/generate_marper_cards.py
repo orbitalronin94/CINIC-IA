@@ -54,7 +54,7 @@ def main():
                   num_inference_steps=a.steps,guidance_scale=a.guidance_scale,
                   max_sequence_length=300,generator=gen)
             image=result.images[0].convert("RGB")
-            target=out/f"{item['id']}.png"; image.save(target,format="PNG",optimize=True)
+            target=out/f"{item['id']}.jpg"; image.save(target,format="JPEG",quality=94,optimize=True,progressive=True)
             report["assets"].append({"id":item["id"],"name":item["name"],"category":item["category"],
               "seed":seed,"prompt":item["prompt"],"file":str(target),"width":image.width,
               "height":image.height,"seconds":round(time.time()-tick,2),"bytes":target.stat().st_size,
