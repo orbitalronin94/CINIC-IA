@@ -32,10 +32,12 @@ func _run_smoke_test() -> void:
 	var world_map = preload("res://scripts/world_map.gd").new()
 	root.add_child(world_map)
 	await process_frame
-	assert(world_map.player_tile == Vector2i(2, 8), "Exploration map must start at the Celda")
-	assert(world_map._is_walkable(Vector2i(3, 8)), "The starting corridor must be walkable")
-	assert(not world_map._is_walkable(Vector2i(0, 0)), "The outer wall must block movement")
-	assert(world_map._nearby_id == "cell", "The starting point must recognize the Celda")
+	assert(world_map._map_loaded, "Kenney monastery map JSON and atlas must load")
+	assert(world_map._map_width == 24 and world_map._map_height == 18, "Imported sample map dimensions must match the generated crop")
+	assert(world_map._tileset_texture != null, "Kenney atlas texture must load")
+	assert(world_map._is_walkable(world_map.player_tile), "Generated spawn must be on a walkable floor tile")
+	assert(world_map._locations.size() == 5, "The five monastery points of interest must resolve to map cells")
+	assert(not world_map._is_walkable(Vector2i(-1, 0)), "Out-of-bounds cells must block movement")
 	world_map.queue_free()
 
 	print("MARPER SMOKE TEST: OK — prologue and top-down monastery map load.")
