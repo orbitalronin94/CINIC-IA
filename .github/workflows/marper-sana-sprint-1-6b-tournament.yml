@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: marper-sana-sprint-1-6b-tournament
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   generate:
