@@ -32,7 +32,7 @@ def main():
  report={"status":"starting","batch":a.batch,"block":a.block,"expected_images":len(selected),
   "model_id":MODEL_ID,"model_revision_requested":os.environ.get("MODEL_REVISION","main"),
   "pipeline":"SanaSprintPipeline","runtime":"PyTorch CPU","dtype":"bfloat16",
-  "steps":a.steps,"width":a.width,"height":a.height,"seed_policy":"fixed per card across variants",
+  "steps":a.steps,"width":a.width,"height":a.height,"guidance_scale":selected[0]["prompt_variants"][a.block-1]["guidance_scale"],"seed_policy":"fixed per card across variants",
   "prompt_revision":"MARPER-CARD-FULL-BG-V2","torch_version":torch.__version__,
   "python_version":platform.python_version(),"cpu_threads":threads,"assets":[]}
  started=time.time()
