@@ -87,7 +87,7 @@ def main():
            f"MANDATORY SETTING: {c['environment']} {variation} "
            "Keep the subject and setting faithful to the named concept. Surfaces are pictorial "
            "and unlettered. Preserve a clear subject silhouette and rich environmental depth.")
-   variants.append({"variant":i+1,"guidance_scale":[4.0,4.5,5.0,5.5,6.0][i%5],
+   variants.append({"variant":i+1,"guidance_scale":round(3.5+0.15*i,2),
                     "camera":camera,"lighting":light,"prompt":prompt})
   built.append({"id":f"{c['n']:03d}_{slug(c['name'])}","name":c["name"],
     "category":family,"region":c["region"],"catalog_number":c["n"],
