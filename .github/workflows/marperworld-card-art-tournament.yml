@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       batch:
-        description: "Prompt batch (01–02: first 80-card catalog)"
+        description: "Prompt batch (01–04: complete 151-card catalog)"
         required: true
         default: "01"
         type: choice
-        options: ["01", "02"]
+        options: ["01", "02", "03", "04"]
 
 permissions:
   contents: write
@@ -101,6 +101,10 @@ jobs:
         run: |
           python -m py_compile scripts/review_marper_card_candidates.py
           python scripts/review_marper_card_candidates.py --input candidates --out output/card_review
+      - name: Merge candidate manifests into master registry
+        run: |
+          python -m py_compile scripts/update_marper_master_registry.py
+          python scripts/update_marper_master_registry.py --candidates candidates --audit output/card_review/candidate_audit.json --write
       - name: Publish compact review package
         env:
           BATCH: ${{ inputs.batch || '01' }}
@@ -111,7 +115,7 @@ jobs:
           cp -a output/card_review/. "$DEST/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "$DEST"
+          git add -A "$DEST" game/cards/MARPERWORLD-151-MASTER-REGISTRY-V1.json
           if git diff --cached --quiet; then
             echo "Review package unchanged"
           else
