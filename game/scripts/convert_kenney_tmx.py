@@ -10,8 +10,8 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TMX = ROOT / "assets/tilesets/kenney_roguelike_rpg_pack/source/Map/sample_indoor.tmx"
-OUT = ROOT / "data/maps/monastery_kenney_indoor.json"
+TMX = ROOT / "game/assets/tilesets/kenney_roguelike_rpg_pack/source/Map/sample_indoor.tmx"
+OUT = ROOT / "game/data/maps/monastery_kenney_indoor.json"
 GID_MASK = 0x1FFFFFFF
 
 
