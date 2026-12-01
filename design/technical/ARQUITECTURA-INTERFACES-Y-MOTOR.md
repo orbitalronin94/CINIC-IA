@@ -213,3 +213,22 @@ Los originales se mantienen en `art/`; los recursos procesados para el juego se 
 - [ ] El combate se puede completar sin errores de foco o selección.
 - [ ] La escena narrativa puede reproducirse completa sin saltos ni bloqueos.
 - [ ] La UI se adapta a distintas proporciones sin deformar el arte.
+
+
+## Actualización de dirección: RPG 2D con exploración cenital
+
+La dirección de producción pasa a combinar exploración cenital por mapas compactos con combate por turnos de presentación separada. Referencias de lenguaje visual: RPG clásicos de vista cenital (Pokémon de GBA y JRPG 2D) para recorrer el mundo; JRPG clásicos para la composición del combate. No es mundo abierto.
+
+### Separación de representación
+
+- **Exploración:** tilesets, colisiones, sprites pequeños de mapa y puntos de interacción.
+- **Combate:** escenario separado con sprites/ilustraciones de mayor tamaño y UI propia.
+- **Cinemáticas:** fondos, retratos y composiciones especiales para escenas dramáticas relevantes.
+
+No se exige que el sprite de mapa sea el mismo recurso que el sprite de combate. Se prioriza reutilización de tiles y fondos; las ilustraciones de combate no se fuerzan a funcionar como arte de exploración.
+
+### Flujo entre escenas
+
+`WorldMap` mantiene posición y mapa actual. Un punto de interacción solicita al `SceneDirector` una escena narrativa o un encuentro. El combate recibe un ID de encuentro y devuelve el resultado al mapa. Los datos de navegación, narrativa y combate se mantienen separados.
+
+El primer prototipo cenital del Monasterio usa geometría dibujada por código como placeholder. No constituye aprobación de arte ni define todavía el mapa definitivo.
