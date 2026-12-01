@@ -52,7 +52,7 @@ def main():
             flags=audit_row.get("technical_flags",[])
             candidate.update({
                 "status":"GENERATED","artifact_batch":batch,
-                "artifact":manifest_path.parent.parent.name,
+                "artifact":manifest_path.relative_to(root).parts[0],
                 "file":str(image_path.relative_to(root)),
                 "sha256":sha256(image_path),
                 "width":item.get("width"),"height":item.get("height"),
