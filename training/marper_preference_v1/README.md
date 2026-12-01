@@ -1,41 +1,49 @@
 # MARPER Preference Dataset — V1
 
-**Estado: estructura de curación creada; todavía NO está listo para entrenar.**
+**Estado: curación inicial realizada; dataset aún no listo para entrenar preferencias.**
 
 ## Objetivo
-Construir un dataset de preferencias para adaptar Sana-Sprint 1.6B a la dirección visual de Marper. Se conservan tanto los aciertos como los fallos para poder enseñar preferencias, sin contaminar el entrenamiento positivo.
+Adaptar Sana-Sprint 1.6B a la dirección visual de Marper mediante referencias positivas seleccionadas, ejemplos negativos y, posteriormente, pares de preferencia comparables.
 
-## Reglas
-- `positive`: imagen aprobada explícitamente por revisión humana.
-- `negative`: imagen rechazada explícitamente por revisión humana (por ejemplo, chibi evidente, proporciones infantiles, caricatura no deseada o ruptura del canon).
-- `review_candidate`: material que merece inspección, pero no se etiqueta automáticamente.
-- `unreviewed`: todavía sin evaluar.
-- Las imágenes negativas **no** se mezclan en el conjunto de fine-tuning positivo. Se usan en pares de preferencia (DPO u otro método compatible).
-- No se infiere calidad por el nombre, carpeta, seed o modelo de origen.
-- Mantener prompts, seed, modelo, bloque, guidance, resolución y metadatos cuando estén disponibles.
+## Primera selección visual: 35 JPEG de raíz
+He inspeccionado las 35 imágenes de `art/` y he hecho una primera selección:
 
-## Fuentes detectadas en el repositorio
-- `art/*.jpeg`: 35 JPEG en la raíz de `art`. El usuario los identificó como su colección antigua seleccionada y fondos. El inventario detecta 35 JPEG: 9 de entorno y 26 de personaje/criatura. Como el subconjunto exacto de 23 imágenes elegidas no está identificado mediante metadatos, quedan como referencias/candidatos y no se marcan todavía como aprobados para entrenamiento.
-- `art/sprites/tournament/MARPER-SEED-01..20/characters/`: candidatos negativos prioritarios. Los prompts heredados solicitan explícitamente estética `chibi-seinen` y proporción de cabeza 1:3. Se conserva la revisión visual antes de confirmar cada rechazo.
-- `art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/`: imágenes del modelo nuevo. Se mantienen como candidatas; los Soñadores de BLOCK-11, BLOCK-12 y BLOCK-14 se marcan como negativos candidatos por la revisión visual previa. Los monjes quedan para revisión, no como rechazo confirmado.
-- El inventario completo está en `manifest.json`.
+- **23 positivos seleccionados**: referencias de estilo, canon, criaturas y escenarios con siluetas legibles y una estética más próxima al gótico seinen.
+- **9 negativos seleccionados**: chibi/kawaii evidente, proporciones de mascota, infantilización visual o problemas graves de fondo/encuadre.
+- **3 en revisión**: tienen elementos aprovechables, pero no son referencias principales por inconsistencia de estilo o recorte.
 
-## Estructura de preferencias
-Un par requiere:
-- mismo prompt o intención semántica comparable;
-- `preferred` (imagen elegida);
-- `rejected` (imagen descartada);
-- motivo humano concreto;
-- categoría (personaje, escenario, objeto o estilo);
-- provenance de ambas imágenes.
+La selección exacta, con rutas y motivos, está en `legacy_jpeg_selection.jsonl`. No he movido ni duplicado las imágenes originales.
 
-Plantilla en `preference_pairs.schema.json`.
+### Criterio positivo
+- Estética oscura y adulta, sin proporciones super-deformed.
+- Anatomía y silueta coherentes con el rol del personaje.
+- Paleta, iluminación y materiales compatibles con Marper.
+- Escenarios con profundidad, arquitectura y espacio jugable legible.
+- Fidelidad al canon antes que decoración gratuita.
 
-## Próximo paso de curación
-1. Confirmar cuáles de los 35 JPEG corresponden exactamente a los 23 elegidos; separar los fondos.
-2. Revisar visualmente los candidatos negativos antiguos, empezando por personajes chibi.
-3. Revisar los outputs de Sana y aprobar solo los que superen el canon.
-4. Crear pares por prompt/categoría; evitar comparar un personaje con un escenario.
-5. Generar splits por prompt/identidad para evitar fuga entre train y validation.
+### Criterio negativo
+- Chibi, mascotización, cabezas sobredimensionadas y caras excesivamente kawaii.
+- Infantilización visual no solicitada por el canon.
+- Fondos blancos o encuadres que rompen la especificación del sprite.
+- No se rechaza una imagen por ser de un personaje infantil: se rechaza la estilización chibi, no la edad del personaje.
+
+## Fuentes adicionales
+- `art/sprites/tournament/MARPER-SEED-01..20/characters/`: 420 candidatos negativos prioritarios. Los prompts heredados pedían explícitamente `chibi-seinen` y proporción de cabeza 1:3. Siguen etiquetados como candidatos por origen del prompt; no se confunden con rechazos visuales confirmados.
+- `art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/`: imágenes del modelo nuevo. Los Soñadores de BLOCK-11, BLOCK-12 y BLOCK-14 están marcados como candidatos negativos según la revisión visual previa. Los monjes quedan en revisión.
+- El inventario global de imágenes y procedencia está en `manifest.json`.
+
+## Reglas de entrenamiento
+- Solo `positive_selected` o imágenes aprobadas después podrán entrar en fine-tuning supervisado positivo.
+- `negative_selected` no se mezclan como muestras normales de LoRA; se reservan para preferencias/evaluación.
+- `negative_candidate` no equivale a rechazo confirmado.
+- `review_candidate` y `unreviewed` quedan fuera de train.
+- Un par de preferencia debe comparar el mismo prompt/brief y categoría siempre que sea posible, con una razón concreta.
+- No inventar pares entre personajes distintos o entre un personaje y un escenario.
+
+## Archivos
+- `manifest.json`: inventario completo con labels y procedencia.
+- `legacy_jpeg_selection.jsonl`: primera selección explícita de los 35 JPEG.
+- `preference_pairs.schema.json`: contrato de cada par de preferencia.
+- `audit_dataset.py` (en scripts): comprobación de rutas, labels, duplicados y pares.
 
 **No se ha entrenado ni modificado ningún peso del modelo.**
