@@ -37,7 +37,7 @@ def main() -> int:
     prompts = json.loads(PROMPT_FILE.read_text(encoding="utf-8"))
     if len(prompts) != 47:
         raise RuntimeError(f"Expected exactly 47 fixed prompts; found {len(prompts)}")
-    out = Path(f"output/sana_sprint_1_6b/block_{args.block:02d}")
+    out = Path(f"output/sana_sprint_1_6b/block_{args.block}")
     out.mkdir(parents=True, exist_ok=True)
     threads = int(os.environ.get("TORCH_NUM_THREADS", "4"))
     torch.set_num_threads(threads)
