@@ -9,6 +9,12 @@ ROOT=Path(__file__).resolve().parents[1]
 EXTS={".png",".jpg",".jpeg",".webp",".gif",".bmp",".tif",".tiff"}
 OLD=ROOT/"training/marper_preference_v1/manifest.json"
 def classify(s):
+ if s.startswith("training/marperworld_v1/incoming_sprites/"):
+  if "/01_personajes/" in s: return "incoming_mature_sprite","character","user_positive_candidate"
+  if "/02_criaturas/" in s: return "incoming_mature_sprite","creature","user_positive_candidate"
+  if "/03_enemigos/" in s: return "incoming_mature_sprite","enemy","user_positive_candidate"
+  if "/04_miticos_especiales/" in s: return "incoming_mature_sprite","mythic_special","user_positive_candidate"
+  return "incoming_sprite_documentation","documentation","not_training"
  if s.startswith("game/assets/"): return "external_game_asset","tileset_or_reference","external_reference"
  if "/MARPER-SANA-SPRINT-1.6B/" in s: return "sana_sprint_1_6b","generated_asset","unreviewed"
  if re.search(r"/MARPER-SEED-\d{2}/",s):
