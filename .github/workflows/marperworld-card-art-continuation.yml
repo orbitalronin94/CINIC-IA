@@ -1,0 +1,125 @@
+name: MARPERWORLD Card Art Continuation — 151
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/cards/.trigger-card-batch-02"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: marperworld-card-art-continuation-151
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: "Batch ${{ matrix.batch }} — block ${{ matrix.block }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        batch: ["02", "03", "04"]
+        block: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+      MODEL_REVISION: "main"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+      - name: Build all 151 deterministic prompts
+        run: python scripts/build_marper_card_prompts.py
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+      - name: Install inference dependencies
+        run: |
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+      - name: Verify Sana pipeline and batch
+        run: |
+          python -m py_compile scripts/generate_marper_cards.py
+          python -c "import json; p=json.load(open('image_benchmarks/marper_cards/prompts_batch_${{ matrix.batch }}.json')); assert p; print('validated',len(p),'card prompts')"
+          python -c "import torch, diffusers; from diffusers import SanaSprintPipeline; print(torch.__version__, diffusers.__version__, SanaSprintPipeline)"
+      - name: Generate card art block
+        run: python scripts/generate_marper_cards.py --batch "${{ matrix.batch }}" --block "${{ matrix.block }}" --steps 2
+      - name: Upload candidate block
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPERWORLD-151-BATCH-${{ matrix.batch }}-BLOCK-${{ matrix.block }}
+          path: |
+            output/marper_cards/batch_${{ matrix.batch }}/block_*/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
+
+  review:
+    name: "Build contact sheets and technical audit for 151 cards"
+    needs: generate
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image review dependency
+        run: python -m pip install Pillow
+      - name: Download continuation candidate blocks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: MARPERWORLD-151-BATCH-*
+          path: candidates
+      - name: Build contact sheets and audit
+        run: |
+          python -m py_compile scripts/review_marper_card_candidates.py
+          python scripts/review_marper_card_candidates.py --input candidates --out output/card_review
+      - name: Publish compact review package
+        run: |
+          set -euo pipefail
+          DEST="art/cards/review/BATCH-02-04"
+          mkdir -p "$DEST"
+          cp -a output/card_review/. "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$DEST"
+          if git diff --cached --quiet; then
+            echo "Review package unchanged"
+          else
+            git commit -m "Publish Marper card candidate review batches 02-04"
+            for attempt in 1 2 3 4 5 6; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then exit 0; fi
+              git rebase --abort || true
+              sleep $((attempt * 4))
+            done
+            exit 1
+          fi
+      - name: Upload review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPERWORLD-CARD-REVIEW-BATCH-02-04
+          path: output/card_review/
+          retention-days: 90
