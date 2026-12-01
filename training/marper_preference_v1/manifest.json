@@ -9,17 +9,23 @@
     "no_auto_training": "No image enters a training split solely because of its folder, filename, seed, or model provenance."
   },
   "counts": {
-    "repository_art_images": 1505,
+    "repository_art_images": 1552,
     "user_legacy_jpegs": 35,
     "legacy_seed_character_candidates": 420,
-    "sana_sprint_1_6b_images": 470,
+    "sana_sprint_1_6b_images": 517,
     "user_legacy_environment_jpegs": 9,
     "user_legacy_character_or_creature_jpegs": 26,
     "legacy_seed_chibi_prompt_candidates": 420,
     "root_jpeg_positive_selected": 23,
     "root_jpeg_negative_selected": 9,
     "root_jpeg_review_candidates": 3,
-    "root_jpeg_unclassified": 0
+    "root_jpeg_unclassified": 0,
+    "repository_images": 1558,
+    "legacy_seed_tournament_image_files": 1000,
+    "external_game_asset_images": 5,
+    "root_level_image_files": 1,
+    "legacy_root_jpegs": 35,
+    "note": "Counts refreshed from the complete Git tree on 2026-12-01; authoritative technical inventory will be generated at training/marperworld_v1/image_inventory.jsonl. Prior 1505 count was incomplete."
   },
   "items": [
     {
