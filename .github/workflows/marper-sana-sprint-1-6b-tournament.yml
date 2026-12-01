@@ -2,15 +2,23 @@ name: MARPER Sana Sprint 1.6B Tournament
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+    paths:
+      - ".github/workflows/marper-sana-sprint-1-6b-tournament.yml"
+      - "scripts/generate_sana_sprint_1_6b.py"
+      - "image_benchmarks/sana_sprint_1_6b/prompts.json"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: marper-sana-sprint-1-6b-tournament
+  cancel-in-progress: false
 
 jobs:
   generate:
+    name: "Block \${{ matrix.block }} — 47 images"
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
@@ -27,8 +35,12 @@ jobs:
       TORCH_NUM_THREADS: "4"
       MODEL_REVISION: "main"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
@@ -46,14 +58,40 @@ jobs:
       - name: Compile generator
         run: python -m py_compile scripts/generate_sana_sprint_1_6b.py
       - name: Generate block
-        run: python scripts/generate_sana_sprint_1_6b.py --block "${{ matrix.block }}" --steps 2
-      - name: Upload block artifact
+        run: python scripts/generate_sana_sprint_1_6b.py --block "\${{ matrix.block }}" --steps 2
+      - name: Publish images directly into repository
+        if: success()
+        env:
+          GH_TOKEN: \${{ github.token }}
+          BLOCK: \${{ matrix.block }}
+        run: |
+          set -euo pipefail
+          DEST="art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-$(printf '%02d' "$BLOCK")"
+          mkdir -p "$DEST"
+          cp -a "output/sana_sprint_1_6b/block_$(printf '%02d' "$BLOCK")/." "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Add Marper Sana-Sprint 1.6B block $(printf '%02d' "$BLOCK")"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "PUBLISHED=$DEST"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 4))
+          done
+          echo "Failed to publish $DEST after retries"
+          exit 1
+      - name: Upload backup artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: MARPER-SANA-SPRINT-1.6B-BLOCK-${{ matrix.block }}
+          name: MARPER-SANA-SPRINT-1.6B-BLOCK-\${{ matrix.block }}
           path: |
-            output/sana_sprint_1_6b/block_${{ matrix.block }}/
+            output/sana_sprint_1_6b/block_$(printf '%02d' "\${{ matrix.block }}")/
             output-dependencies.txt
           if-no-files-found: warn
           retention-days: 30
