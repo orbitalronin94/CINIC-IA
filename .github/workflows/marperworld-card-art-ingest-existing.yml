@@ -1,0 +1,61 @@
+name: MARPERWORLD — Ingest existing V1 card-art runs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/cards/.trigger-ingest-v1-artifacts"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: marperworld-ingest-existing-v1
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image review dependency
+        run: python -m pip install Pillow
+      - name: Download first 47-card batch
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46660064888
+          pattern: MARPERWORLD-151-BATCH-01-BLOCK-*
+          path: candidates/batch01
+      - name: Download continuation batches 02–04
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46661387184
+          pattern: MARPERWORLD-151-BATCH-*
+          path: candidates/batches02-04
+      - name: Build complete contact sheets and technical audit
+        run: |
+          python -m py_compile scripts/review_marper_card_candidates.py scripts/update_marper_master_registry.py
+          python scripts/review_marper_card_candidates.py --input candidates --out output/card_review
+      - name: Merge real candidate metadata into the master registry
+        run: |
+          python scripts/update_marper_master_registry.py --candidates candidates --audit output/card_review/candidate_audit.json --write
+      - name: Publish registry and review package
+        run: |
+          set -euo pipefail
+          DEST="art/cards/review/V1-INGEST-46660064888-46661387184"
+          mkdir -p "$DEST"
+          cp -a output/card_review/. "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$DEST" game/cards/MARPERWORLD-151-MASTER-REGISTRY-V1.json
+          git commit -m "Ingest existing MarperWorld V1 candidate runs"
+          git push origin HEAD:main
