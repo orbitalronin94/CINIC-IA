@@ -44,6 +44,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Generate compact Kenney map data
+        run: python3 game/scripts/convert_kenney_tmx.py
       - name: Set up Godot 4.4.1
         uses: chickensoft-games/setup-godot@v2
         with:
