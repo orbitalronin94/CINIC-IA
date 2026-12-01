@@ -4,10 +4,12 @@ const PROLOGUE_PATH := "res://data/story/prologue.json"
 const StageViewScript = preload("res://scripts/ui/stage_view.gd")
 const DialogueBoxScript = preload("res://scripts/ui/dialogue_box.gd")
 const SceneDirectorScript = preload("res://scripts/scene_director.gd")
+const WorldMapScript = preload("res://scripts/world_map.gd")
 
 var _story: Dictionary = {}
 var _dialogue: Control
 var _director: Node
+var _world_map: Control
 
 
 func _ready() -> void:
@@ -148,6 +150,10 @@ func _show_prologue_end() -> void:
 	note.add_theme_color_override("font_color", Color("#c8c1cb"))
 	column.add_child(note)
 
+	var explore := _make_button("Explorar el monasterio")
+	explore.pressed.connect(_show_world_map)
+	column.add_child(explore)
+
 	var back := _make_button("Volver al título")
 	back.pressed.connect(_show_title)
 	column.add_child(back)
@@ -165,3 +171,18 @@ func _show_error(message: String) -> void:
 	var back := _make_button("Volver")
 	back.pressed.connect(_show_title)
 	column.add_child(back)
+
+
+func _show_world_map() -> void:
+	_clear_screen()
+	_world_map = WorldMapScript.new()
+	_world_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_world_map.back_to_title.connect(_show_title)
+	_world_map.location_interacted.connect(_on_location_interacted)
+	add_child(_world_map)
+
+
+func _on_location_interacted(_location_id: String, _message: String) -> void:
+	# La interacción queda en el propio mapa; este punto permite conectar después
+	# escenas narrativas y eventos de historia sin acoplarlos al movimiento.
+	pass
