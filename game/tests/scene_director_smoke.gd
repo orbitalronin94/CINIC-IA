@@ -29,7 +29,16 @@ func _run_smoke_test() -> void:
 	director.advance()
 	assert(scene_finished, "Advancing past the final line must finish the scene")
 	assert(scene_error_message.is_empty(), scene_error_message)
-	print("MARPER SMOKE TEST: OK — main scene loads and prologue emits 3 lines.")
+	var world_map = preload("res://scripts/world_map.gd").new()
+	root.add_child(world_map)
+	await process_frame
+	assert(world_map.player_tile == Vector2i(2, 8), "Exploration map must start at the Celda")
+	assert(world_map._is_walkable(Vector2i(3, 8)), "The starting corridor must be walkable")
+	assert(not world_map._is_walkable(Vector2i(0, 0)), "The outer wall must block movement")
+	assert(world_map._nearby_id == "cell", "The starting point must recognize the Celda")
+	world_map.queue_free()
+
+	print("MARPER SMOKE TEST: OK — prologue and top-down monastery map load.")
 	quit()
 
 
