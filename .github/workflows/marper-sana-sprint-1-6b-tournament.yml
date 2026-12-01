@@ -1,24 +1,16 @@
-name: MARPER — Sana-Sprint 1.6B — 20 parallel blocks
+name: MARPER Sana Sprint 1.6B Tournament
 
 on:
-  workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - ".github/workflows/marper-sana-sprint-1-6b-tournament.yml"
-      - "scripts/generate_sana_sprint_1_6b.py"
-      - "image_benchmarks/sana_sprint_1_6b/prompts.json"
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: marper-sana-sprint-1-6b-tournament
-  cancel-in-progress: false
-
 jobs:
   generate:
-    name: "Block ${{ matrix.block }} — 47 images"
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
@@ -35,10 +27,8 @@ jobs:
       TORCH_NUM_THREADS: "4"
       MODEL_REVISION: "main"
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
@@ -51,25 +41,13 @@ jobs:
         run: |
           python -m pip install -r requirements-image-cpu.txt
           python -m pip freeze > output-dependencies.txt
-      - name: Verify Sana-Sprint pipeline
-        run: |
-          python - <<'PY'
-          import torch, diffusers
-          from diffusers import SanaSprintPipeline
-          print("torch:", torch.__version__)
-          print("diffusers:", diffusers.__version__)
-          print("pipeline:", SanaSprintPipeline)
-          print("CPU capability:", torch.backends.cpu.get_cpu_capability())
-          PY
-      - name: Compile-check generator
+      - name: Verify Sana pipeline
+        run: python -c "import torch, diffusers; from diffusers import SanaSprintPipeline; print(torch.__version__, diffusers.__version__, SanaSprintPipeline)"
+      - name: Compile generator
         run: python -m py_compile scripts/generate_sana_sprint_1_6b.py
-      - name: Generate this 47-image block
-        run: |
-          python scripts/generate_sana_sprint_1_6b.py \
-            --block "${{ matrix.block }}" \
-            --guidance-scale "${{ fromJSON('[''4.30'',''4.32'',''4.34'',''4.36'',''4.38'',''4.40'',''4.42'',''4.44'',''4.46'',''4.48'',''4.50'',''4.52'',''4.54'',''4.56'',''4.58'',''4.60'',''4.62'',''4.64'',''4.66'',''4.68'']')[matrix.block - 1] }}"
-            --steps 2
-      - name: Upload block images and diagnostics
+      - name: Generate block
+        run: python scripts/generate_sana_sprint_1_6b.py --block "${{ matrix.block }}" --steps 2
+      - name: Upload block artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
