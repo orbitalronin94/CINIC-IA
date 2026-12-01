@@ -36,3 +36,17 @@ Para el fondo del prólogo, la vista busca assets/imported/backgrounds/Celda.jpe
 ## Validación de datos
 
     python game/scripts/validate_data.py
+
+
+## Exploración cenital — primer prototipo
+
+Se ha añadido un primer mapa temporal del Monasterio en vista cenital:
+
+- Movimiento con WASD o flechas.
+- Colisiones básicas con paredes y mobiliario.
+- Cinco puntos reconocibles: Celda, Scriptorium, Claustro, Consola y Abadía de Silicio.
+- Interacción con E o Enter al acercarse a un punto.
+- ESC vuelve al título.
+- El mapa usa geometría dibujada por código como placeholder; no marca ningún arte como aprobado ni modifica los JPEG originales.
+
+Flujo actual: título → prólogo → pantalla de cierre del prólogo → explorar el Monasterio. Los puntos de interés muestran texto provisional; todavía no inician capítulos ni combates. El siguiente paso es sustituir el placeholder por tiles aprobados y conectar el Scriptorium con escenas narrativas reales.
