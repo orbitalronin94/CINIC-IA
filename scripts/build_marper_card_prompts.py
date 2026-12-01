@@ -34,7 +34,7 @@ def main():
         if not line.startswith("|") or line.startswith("|---") or line.startswith("| #"):
             continue
         cols = [c.strip() for c in line.strip("|").split("|")]
-        if len(cols) != 5:
+        if len(cols) != 6:
             continue
         number = re.match(r"\d+", cols[0])
         if not number:
