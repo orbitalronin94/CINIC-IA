@@ -41,6 +41,7 @@ SUBJECT_RULES={
  "criatura":"Depict the named creature as a clearly nonhuman animal or monster with species-specific anatomy; do not replace it with a humanoid warrior.",
  "enemigo":"Depict the named antagonist with a distinctive silhouette and concept-specific materials, not a generic armoured knight.",
  "entidad mítica":"Depict a mythic presence or symbolic being that expresses the concept, not a generic humanoid boss.",
+ "mítico":"Depict a mythic presence or symbolic being that expresses the concept, not a generic humanoid boss.",
  "lugar":"The location itself is the main subject; no large foreground character. Show architecture, geography and atmosphere.",
  "reliquia":"The named relic is the clear focal object, shown at a believable scale in its meaningful environment.",
  "anomalía":"The anomaly itself dominates the scene; show its impossible physical effect on the surrounding environment.",
