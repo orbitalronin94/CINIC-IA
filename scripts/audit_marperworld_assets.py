@@ -34,7 +34,7 @@ def main():
   except Exception: pass
  assets=[]; hashes=defaultdict(list); formats=Counter(); dims=Counter(); groups=Counter(); problems=[]
  for p in sorted(root.rglob("*")):
-  if out == p or out in p.parents: continue
+  if (out == p or out in p.parents) and not (out/"incoming_sprites" in p.parents): continue
   if not p.is_file() or p.suffix.lower() not in EXTS: continue
   rel=p.relative_to(root).as_posix(); group,cat,label=classify(rel)
   row={"asset_id":hashlib.sha1(rel.encode()).hexdigest()[:12],"path":rel,"source_group":group,"category":cat,"curation_label":label,"review_status":"not_visually_audited","size_bytes":p.stat().st_size,"extension":p.suffix.lower()}
