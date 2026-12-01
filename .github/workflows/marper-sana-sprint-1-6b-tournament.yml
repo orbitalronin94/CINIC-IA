@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   generate:
-    name: "Block \${{ matrix.block }} — 47 images"
+    name: "Block ${{ matrix.block }} — 47 images"
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
@@ -58,17 +58,17 @@ jobs:
       - name: Compile generator
         run: python -m py_compile scripts/generate_sana_sprint_1_6b.py
       - name: Generate block
-        run: python scripts/generate_sana_sprint_1_6b.py --block "\${{ matrix.block }}" --steps 2
+        run: python scripts/generate_sana_sprint_1_6b.py --block "${{ matrix.block }}" --steps 2
       - name: Publish images directly into repository
         if: success()
         env:
-          GH_TOKEN: \${{ github.token }}
-          BLOCK: \${{ matrix.block }}
+          GH_TOKEN: ${{ github.token }}
+          BLOCK: ${{ matrix.block }}
         run: |
           set -euo pipefail
           DEST="art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-$(printf '%02d' "$BLOCK")"
           mkdir -p "$DEST"
-          cp -a "output/sana_sprint_1_6b/block_$(printf '%02d' "$BLOCK")/." "$DEST/"
+          cp -a "output/sana_sprint_1_6b/block_$BLOCK/." "$DEST/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$DEST"
@@ -89,9 +89,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: MARPER-SANA-SPRINT-1.6B-BLOCK-\${{ matrix.block }}
+          name: MARPER-SANA-SPRINT-1.6B-BLOCK-${{ matrix.block }}
           path: |
-            output/sana_sprint_1_6b/block_$(printf '%02d' "\${{ matrix.block }}")/
+            output/sana_sprint_1_6b/block_${{ matrix.block }}/
             output-dependencies.txt
           if-no-files-found: warn
           retention-days: 30
