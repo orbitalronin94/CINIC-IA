@@ -1,6 +1,8 @@
 name: MARPER — Sana-Sprint 0.6B — first ten images (CPU)
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       steps:
