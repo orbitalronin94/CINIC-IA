@@ -14,7 +14,7 @@ from diffusers import SanaSprintPipeline
 
 MODEL_ID = "Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers"
 MODEL_REVISION = os.environ.get("MODEL_REVISION", "main")
-PROMPT_FILE = Path("image_benchmarks/sana_sprint_1_6b/prompts.json")
+PROMPT_FILE = Path("image_benchmarks/sana_sprint_1_6b/prompts_v2.json")
 
 def rss_mb() -> float:
     try:
