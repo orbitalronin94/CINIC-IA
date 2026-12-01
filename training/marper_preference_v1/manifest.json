@@ -12,7 +12,9 @@
     "repository_art_images": 1505,
     "user_legacy_jpegs": 35,
     "legacy_seed_character_candidates": 420,
-    "sana_sprint_1_6b_images": 470
+    "sana_sprint_1_6b_images": 470,
+    "user_legacy_environment_jpegs": 9,
+    "user_legacy_character_or_creature_jpegs": 26
   },
   "items": [
     {
