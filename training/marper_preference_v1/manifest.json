@@ -1,12 +1,12 @@
 {
   "dataset_id": "MARPER-PREFERENCE-DATASET-V1",
-  "status": "curation_scaffold_not_training_ready",
+  "status": "curated_initial_selection_pending_user_audit",
   "created_utc": "2026-12-01",
   "policy": {
-    "positives": "Only explicitly approved images. User-curated JPEGs are reference candidates; Sana images require visual approval.",
-    "negatives": "Rejected images are retained and used only as rejected/preference examples, never mixed into positive supervised fine-tuning.",
+    "positives": "Only positive_selected or later explicitly approved images may enter supervised positive training. positive_candidate assets remain unapproved.",
+    "negatives": "negative_selected are confirmed rejects from visual review. negative_candidate are legacy prompt-driven candidates requiring image-level review; keep them out of positive training.",
     "preference_pair": "Each pair must share the same semantic prompt/category where possible; preferred and rejected paths plus human rationale.",
-    "no_auto_training": "No image enters a training split solely because of its folder, filename, or model provenance."
+    "no_auto_training": "No image enters a training split solely because of its folder, filename, seed, or model provenance."
   },
   "counts": {
     "repository_art_images": 1505,
@@ -14,288 +14,293 @@
     "legacy_seed_character_candidates": 420,
     "sana_sprint_1_6b_images": 470,
     "user_legacy_environment_jpegs": 9,
-    "user_legacy_character_or_creature_jpegs": 26
+    "user_legacy_character_or_creature_jpegs": 26,
+    "legacy_seed_chibi_prompt_candidates": 420,
+    "root_jpeg_positive_selected": 23,
+    "root_jpeg_negative_selected": 9,
+    "root_jpeg_review_candidates": 3,
+    "root_jpeg_unclassified": 0
   },
   "items": [
     {
       "path": "art/ EnemigoSombraPequeña.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "chibi_mascot_proportions"
     },
     {
       "path": "art/AbadíadeSilicio.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/AguilaDePrometeo.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/AmaterasuPura.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "cute_animal_ears_and_kawaii_styling"
     },
     {
       "path": "art/ArenaEgipcia.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/ArenaGriega.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/ArenaJaponesa.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/ArenaNórdica.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/Celda.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/Consola.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/Convento.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/EscribaCiego.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/FenrirCorrupto.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/FenrirPuro.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/GargolaDelCampanario.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "chibi_creature_proportions"
     },
     {
       "path": "art/HadesyPerséfoneCorruptos.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "chibi_proportions_and_childlike_stylization"
     },
     {
       "path": "art/HadesyPerséfonePuros.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "chibi_proportions_and_overly_cute_stylization"
     },
     {
       "path": "art/IsisPura.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "review_candidate",
+      "review_status": "assistant_visual_selection",
+      "reason": "Promising adult proportions; style consistency and facial design need comparison."
     },
     {
       "path": "art/IzanagieIzanamiCorruptos.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/MaatPura.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/Monje.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/NiñaDeLaVela.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "kawaii_chibi_rendering_not_age_appropriate_seinen_style"
     },
     {
       "path": "art/OrfeoCorrupto.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "childlike_proportions_and_chibi_face"
     },
     {
       "path": "art/OrfeoPuro.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "review_candidate",
+      "review_status": "assistant_visual_selection",
+      "reason": "Good silhouette but cleaner/lighter anime styling; hold for comparison."
     },
     {
       "path": "art/OsirisCorrupto.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/OsirisPuro.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/PrometeoCorrupto.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/PrometeoPuro.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/Scriptorium.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "environment",
-      "curation_label": "positive_candidate_pending_review",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/SombraQueTeHaceMirarAtrás.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/Soñador.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/ThorCorrupto.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "positive_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "Selected as one of the 23 strongest legacy references after direct visual inspection; preserve as positive style/canon reference."
     },
     {
       "path": "art/ThorPuro.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "white_matte_and_inconsistent_framing"
     },
     {
       "path": "art/TsukuyomiCorrupto.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "review_candidate",
+      "review_status": "assistant_visual_selection",
+      "reason": "Strong mood and lighting, but crop/pose differs from full-body sprite references."
     },
     {
       "path": "art/TsukuyomiPuro.jpeg",
       "source_group": "user_legacy_jpeg",
       "category": "character_or_creature",
-      "curation_label": "user_curated_reference_pending_identity_check",
-      "review_status": "pending",
-      "reason": "User identified root JPEG collection as their manually selected legacy art; repository currently contains 35 JPEGs, so exact 23-image subset must be reconciled before training."
+      "curation_label": "negative_selected",
+      "review_status": "assistant_visual_selection",
+      "reason": "childlike_face_and_incomplete_portrait_crop"
     },
     {
       "path": "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-01/01_dreamer.png",
@@ -12057,5 +12062,14 @@
       "review_status": "pending",
       "reason": null
     }
-  ]
+  ],
+  "selection_summary": {
+    "legacy_jpeg_positive_selected": 23,
+    "legacy_jpeg_negative_selected": 9,
+    "legacy_jpeg_review_candidates": 3,
+    "selection_basis": "Direct visual inspection of all 35 root JPEGs. This is an assistant curation pass, not a claim that the user's earlier 23-image shortlist was independently identified.",
+    "positives": "Mature Marper style, useful canon fidelity, readable silhouette, controlled palette, and/or strong environment design.",
+    "negatives": "Clear chibi/kawaii drift, childlike stylization inconsistent with the intended art direction, or severe matte/framing defect.",
+    "review": "Material with strengths but inconsistent style/crop; held out rather than forcing a label."
+  }
 }
