@@ -68,7 +68,7 @@ jobs:
         with:
           name: MARPERWORLD-151-BATCH-${{ inputs.batch }}-BLOCK-${{ matrix.block }}
           path: |
-            output/marper_cards/batch_${{ inputs.batch }}/block_${{ matrix.block }}/
+            output/marper_cards/batch_${{ inputs.batch }}/block_*/
             output-dependencies.txt
           if-no-files-found: warn
           retention-days: 30
