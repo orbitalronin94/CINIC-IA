@@ -30,7 +30,7 @@ func _run_smoke_test() -> void:
 	assert(scene_finished, "Advancing past the final line must finish the scene")
 	assert(scene_error_message.is_empty(), scene_error_message)
 	var world_map = preload("res://scripts/world_map.gd").new()
-	root.add_child(world_map)
+	world_map._load_map()
 	if not world_map._map_loaded:
 		push_error("Kenney monastery map JSON and atlas must load")
 		quit(1)
@@ -55,7 +55,7 @@ func _run_smoke_test() -> void:
 		push_error("Out-of-bounds cells must block movement")
 		quit(1)
 		return
-	world_map.queue_free()
+	world_map.free()
 
 	print("MARPER SMOKE TEST: OK — prologue and top-down monastery map load.")
 	quit()
