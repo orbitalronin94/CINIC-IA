@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   data:
@@ -52,3 +52,75 @@ jobs:
         run: godot --headless --path game --script res://tests/scene_director_smoke.gd
       - name: Boot main scene headlessly
         run: godot --headless --path game --quit-after 3
+
+
+  import-kenney:
+    name: Import Kenney CC0 tileset
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'Request import of Kenney CC0 RPG tileset')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download, verify and extract tileset
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kenney game/assets/third_party/kenney game/assets/tilesets/kenney_roguelike_rpg_pack/source
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/main/packs/roguelike-rpg-pack.zip --output /tmp/kenney/roguelike-rpg-pack.zip
+          echo "8e7d2378f8f794245645f6d7dc7aeeb246791410a7e512293c594b46a5a9524b  /tmp/kenney/roguelike-rpg-pack.zip" | sha256sum --check
+          cp /tmp/kenney/roguelike-rpg-pack.zip game/assets/third_party/kenney/roguelike-rpg-pack.zip
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import json
+          archive = Path('/tmp/kenney/roguelike-rpg-pack.zip')
+          destination = Path('game/assets/tilesets/kenney_roguelike_rpg_pack/source')
+          with ZipFile(archive) as z:
+              for member in z.infolist():
+                  target = (destination / member.filename).resolve()
+                  if destination.resolve() not in target.parents and target != destination.resolve():
+                      raise SystemExit(f'Unsafe archive path: {member.filename}')
+              z.extractall(destination)
+          files = sorted(str(p.relative_to(destination)) for p in destination.rglob('*') if p.is_file())
+          if not files:
+              raise SystemExit('Pack archive contained no files')
+          (Path('game/assets/tilesets/kenney_roguelike_rpg_pack/source-files.json')).write_text(
+              json.dumps({'creator':'Kenney','source':'https://kenney.nl/assets/roguelike-rpg-pack',
+                          'mirror':'https://github.com/bill2432/kenney-2d-mirror',
+                          'license':'CC0-1.0','tile_size':16,
+                          'archive_sha256':'8e7d2378f8f794245645f6d7dc7aeeb246791410a7e512293c594b46a5a9524b',
+                          'files':files}, indent=2) + '\\n')
+          print('Imported files:\\n' + '\\n'.join(files))
+          PY
+      - name: Write provenance and license
+        shell: bash
+        run: |
+          cat > game/assets/tilesets/kenney_roguelike_rpg_pack/README.md <<'EOF'
+          # Kenney Roguelike/RPG Pack
+          - Creator: Kenney (Kenney Vleugels)
+          - Official source: https://kenney.nl/assets/roguelike-rpg-pack
+          - License: Creative Commons CC0 1.0 Universal
+          - Tile size: 16x16 pixels
+          - Use: environmental tiles and map props, not MARPER character art.
+          - Mirror: https://github.com/bill2432/kenney-2d-mirror
+          - Archive SHA-256: 8e7d2378f8f794245645f6d7dc7aeeb246791410a7e512293c594b46a5a9524b
+          Original files are retained unchanged under source/.
+          EOF
+          cat > game/assets/third_party/kenney/LICENSE-CC0.txt <<'EOF'
+          Kenney Roguelike/RPG Pack is published under Creative Commons CC0 1.0 Universal.
+          License text: https://creativecommons.org/publicdomain/zero/1.0/
+          Official pack page: https://kenney.nl/assets/roguelike-rpg-pack
+          Attribution is not required; credit is included as a courtesy.
+          EOF
+      - name: Commit imported assets
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game/assets/third_party/kenney game/assets/tilesets/kenney_roguelike_rpg_pack
+          git commit -m "Import Kenney Roguelike RPG CC0 tileset"
+          git push
