@@ -1,6 +1,6 @@
 {
-  "dataset_id": "MARPERWORLD-CURATED-DATASET-V1",
-  "status": "initial_manual_contact_sheet_curation_complete_requires_final_asset_level_approval",
+  "dataset_id": "MARPERWORLD-CURATED-DATASET-V2",
+  "status": "expanded_with_24_user_selected_sprite_concepts_requires_asset_cleanup_and_final_training_approval",
   "inventory_records": 1558,
   "unique_sha256_assets": 1463,
   "exact_duplicate_extra_files": 95,
@@ -64,6 +64,6 @@
   "training_candidate_files": 113,
   "negative_reject_files": 297,
   "holdout_review_files": 48,
-  "training_policy": "Only positive_selected files are candidate positives. Sana environment concepts are candidate positives, not yet production-ready sprite/tile data. All exact duplicate copies are excluded. Negative examples are not mixed into ordinary supervised positive training. Legacy seed tournament images and external references are excluded.",
-  "limitations": "Contact-sheet/manual curation is a first-pass visual review. Near-duplicate but non-identical images are not automatically removed. Final per-file approval and licence checks remain required before training."
+  "training_policy": "Only positive_selected files are candidate positives. The 23 user-selected incoming sprites are positive concept candidates, not production-ready sprite files; Marper fragment is lore-reference-only and excluded from positive training. Sana environment concepts remain environment candidates. Exact duplicates are excluded. Negative examples are not mixed into ordinary positive training. Legacy seed tournament images and external references are excluded.",
+  "limitations": "Incoming sprites have a visual concept review, but still require chroma-key/alpha edge cleanup, normalized canvas and pivot, 96/128 px readability tests, perceptual near-duplicate review, caption verification and final per-file approval before training. No fine-tuning is authorized by this manifest."
 }
