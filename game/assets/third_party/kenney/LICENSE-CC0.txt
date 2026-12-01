@@ -1,0 +1,4 @@
+Kenney Roguelike/RPG Pack is published under Creative Commons CC0 1.0 Universal.
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+Official pack page: https://kenney.nl/assets/roguelike-rpg-pack
+Attribution is not required; credit is included as a courtesy.

@@ -1,0 +1,21 @@
+{
+  "creator": "Kenney",
+  "source": "https://kenney.nl/assets/roguelike-rpg-pack",
+  "mirror": "https://github.com/bill2432/kenney-2d-mirror",
+  "license": "CC0-1.0",
+  "tile_size": 16,
+  "archive_sha256": "8e7d2378f8f794245645f6d7dc7aeeb246791410a7e512293c594b46a5a9524b",
+  "files": [
+    "Donate.url",
+    "Facebook.url",
+    "License.txt",
+    "Map/sample_indoor.tmx",
+    "Map/sample_map.tmx",
+    "Preview.png",
+    "Sample1.png",
+    "Sample2.png",
+    "Spritesheet/roguelikeSheet_magenta.png",
+    "Spritesheet/roguelikeSheet_transparent.png",
+    "Spritesheet/spritesheetInfo.txt"
+  ]
+}\n
