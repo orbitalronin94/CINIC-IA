@@ -124,3 +124,20 @@ No usar pérdida, velocidad, contraste ni puntuación automática como sustituto
 No lanzar nuevas tandas masivas si el lote anterior revela un defecto sistemático de prompt, composición o inferencia. Corregir una vez en la plantilla común, versionar el cambio y regenerar solo las cartas afectadas. Mantener el prompt anterior y sus candidatos para poder comparar.
 
 **Criterio de éxito:** 151 cartas coherentes, diferenciadas, legibles y trazables. No 151 archivos generados a cualquier precio.
+
+## 9. Hallazgos del primer control de calidad (01-12-2026)
+
+Se inspeccionó la hoja de contacto del bloque 01 (47 imágenes) y se compararon los mismos 47 IDs entre los bloques 01 y 20.
+
+- La correlación media de píxel entre ambos bloques fue aproximadamente **0,979**; el error absoluto medio fue aproximadamente **4,82/255**. No hubo duplicados byte a byte, pero la composición resultó casi idéntica.
+- El rango de guidance 4,30–4,68 no está produciendo diversidad suficiente para justificar un torneo de 20 candidatos.
+- En la muestra aparecen fallos de seguimiento del concepto: criaturas representadas como humanoides, personajes convertidos en armaduras genéricas, marcos decorativos, pseudo-texto y cielos excesivamente rosados/magenta.
+- Por tanto, las imágenes V1 se conservan como línea base experimental, **no se consideran ganadoras ni arte aprobado**.
+
+### Acción correctiva V2
+
+Se ha preparado una matriz de 20 prompts compositivos realmente distintos por carta, manteniendo la semilla fija. Cambia la cámara, la escala del sujeto, la relación sujeto/entorno y la iluminación. Se han añadido anclas visuales explícitas para cinco conceptos piloto (Escriba Ciego, Niña de las Velas, Fenrir, Ciervo de las Cenizas y Maat).
+
+El piloto V2 está separado de la producción V1: cinco cartas × cinco variantes representativas (bloques 1, 5, 10, 15 y 20). Sana Sprint se ejecuta sin su reescritura automática de prompts para comprobar mejor la obediencia al prompt original. No se escala V2 a las 151 cartas hasta revisar visualmente el piloto.
+
+**Puerta de salida del piloto:** la variante debe representar el sujeto correcto, respetar la anatomía/familia, mostrar el entorno requerido, evitar marcos y pseudo-texto, y diferenciarse de forma clara de las otras variantes. Si falla, se corrige el prompt antes de producir el set completo.
