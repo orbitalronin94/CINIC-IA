@@ -70,12 +70,12 @@ func _load_map() -> void:
 		_layers[str(layer.get("name", "Layer"))] = layer.get("tiles", [])
 	var spawn: Array = data.get("spawn", [int(_map_width / 2), int(_map_height / 2)])
 	player_tile = Vector2i(int(spawn[0]), int(spawn[1]))
+	_map_loaded = true
 	for location_id in LOCATION_DEFINITIONS:
 		var definition: Dictionary = LOCATION_DEFINITIONS[location_id]
 		var normalized: Vector2 = definition["normalized"]
 		var target := Vector2i(roundi(normalized.x * (_map_width - 1)), roundi(normalized.y * (_map_height - 1)))
 		_locations[location_id] = _nearest_walkable(target)
-	_map_loaded = true
 
 
 func _process(delta: float) -> void:
