@@ -6,9 +6,9 @@ on:
       steps:
         description: "Sana-Sprint inference steps"
         required: true
-        default: "1"
+        default: "2"
         type: choice
-        options: ["1", "2", "4"]
+        options: ["2"]
 
 permissions:
   contents: read
@@ -68,13 +68,13 @@ jobs:
         run: python -m py_compile scripts/generate_sana_marper.py
 
       - name: Generate Marper image batch
-        run: python scripts/generate_sana_marper.py --steps "${{ inputs.steps }}"
+        run: python scripts/generate_sana_marper.py --steps "2"
 
       - name: Upload generated images and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: MARPER-SANA-SPRINT-0.6B-V1-${{ inputs.steps }}STEP
+          name: MARPER-SANA-SPRINT-0.6B-V1-2STEP
           path: |
             output/sana-sprint-marper-v1/
             output-dependencies.txt
