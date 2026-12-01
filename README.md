@@ -1,139 +1,68 @@
-# MARPER
+# MarperWorld
 
-> **El monje escribió: como esto es real, Marper también puede ser real.**  
-> **La glosa no explica. La glosa registra.**
+**MarperWorld** is a synthetic visual-style model for creating coherent game assets: characters, creatures, enemies, props, objects, tiles, sprites and environments.
 
-**MARPER** es un proyecto de videojuego de fantasía oscura que mezcla mitología, imaginería monástica gótica y corrupción digital. Su mundo existe dentro del sueño de Marper: una realidad que se sostiene mientras el Soñador protege al Monje y este registra, mito a mito, las contradicciones del sueño.
+## Model lineage
 
-Este repositorio reúne el desarrollo visual, narrativo y las herramientas de producción del juego.
+MarperWorld is a fine-tune / adaptation of **Sana-Sprint 1.6B** (`Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers`). It is not trained from scratch and does not claim an independent base architecture. The project preserves this provenance while developing its own visual identity, prompts, curated data and evaluation process.
 
----
+## Artistic objective: synthetic style with a soul
 
-## El mundo
+The target is not a generic gothic filter. MarperWorld should learn a coherent visual grammar that feels authored:
+- mature gothic seinen fused with restrained cyberpunk and decayed sacred architecture;
+- distinctive silhouettes, readable shapes and expressive but proportionate faces;
+- tactile ink, parchment, oxidised copper, stone, candlelight and selective neon;
+- a consistent palette and controlled contrast;
+- strong separation between characters, props, tiles and environments;
+- visual storytelling through material, pose, lighting and asymmetry.
 
-Marper duerme. El mundo que sueña no sabe que es un sueño.
+The Marper universe is the first style laboratory and reference world. The model's practical purpose is game-asset production, especially 2D RPGs.
 
-En un monasterio de silicio, el **Soñador** protege al **Monje**, el último glosador, mientras este escribe las revelaciones que pueden corregir los mitos. Las historias de distintas tradiciones aparecen deformadas por la corrupción de Marper: dioses, héroes y criaturas deben enfrentarse a la versión que el sueño ha escrito para ellos.
+## Production categories
 
-La glosa no es una explicación omnisciente ni una excusa para reescribirlo todo. Es un registro de contradicciones. El jugador avanza sosteniendo esa tensión: proteger al que escribe y descubrir qué hay detrás de cada mito.
+1. **Characters and creatures:** full-body designs, readable silhouettes, consistent costume and anatomy.
+2. **Enemies and bosses:** shape language, corruption states, encounter variants.
+3. **Objects and equipment:** isolated props with clean silhouettes and coherent materials.
+4. **Sprites and animation-ready assets:** consistent scale, readable views, controlled backgrounds and transparent exports.
+5. **Tiles and environments:** modular architecture, repeatable motifs, playable negative space, coherent lighting.
+6. **UI and iconography:** symbols, inventory icons and interface ornament, kept as a separate domain.
 
-## Identidad visual
+## Data policy
 
-- Fantasía oscura gótica con lenguaje visual seinen.
-- Arquitectura de catedrales, conventos, criptas, scriptoriums y templos.
-- Tecnología integrada en lo religioso: circuitos, cobre, pantallas y códices.
-- **Cian/teal** para escritura, tinta y señales de conocimiento.
-- **Violeta/magenta** para corrupción y presencia del sueño.
-- **Oro** para formas puras, restauración y revelación.
-- Personajes preparados sobre fondo magenta para facilitar su recorte; escenarios concebidos sin personajes.
+- Positive examples are human-selected and canon-compatible.
+- Negative examples are retained for preference learning and evaluation; they are never mixed into ordinary positive LoRA training.
+- Ambiguous examples stay out of training until reviewed.
+- Preference pairs compare the same prompt or a genuinely equivalent brief.
+- Preserve source, model, prompt, seed, guidance, steps, dimensions and generation block.
+- External/open-source game assets are references or game resources, not automatically Marper style-training data.
+- Never label an image visually audited based only on its folder name or prompt.
 
-La dirección artística busca que mitología, arquitectura religiosa y corrupción digital parezcan partes de un mismo universo.
+## Current base and experiments
 
-## Estructura del juego
+- Base model: Sana-Sprint 1.6B.
+- Inference prototype: Diffusers pipeline on CPU GitHub Actions.
+- Earlier Sana experiments and legacy prompt tournaments remain archived as provenance and comparison material.
+- Prompt direction V2 removes the accidental chibi / 1:3 proportion instruction and separates character, object and environment language.
 
-La estructura narrativa establecida contempla cuatro capítulos:
+## Dataset and audit
 
-1. **Griego**
-2. **Nórdico**
-3. **Egipcio**
-4. **Japonés**
+See [training/marperworld_v1](training/marperworld_v1/):
+- `image_inventory.jsonl`: all repository images with path, provenance, dimensions, format, alpha, hashes and curation label.
+- `image_inventory_summary.json`: counts, duplicate hashes and technical issues.
+- `contact_sheets/`: visual sheets partitioned by source and category.
+- [Preference dataset V1](training/marper_preference_v1/): initial curated positive/negative/review set and pair schema.
 
-El recorrido reúne doce mitos o revelaciones:
+Automated inventory is not the same as visual quality approval. The audit explicitly keeps unreviewed assets unreviewed.
 
-| Capítulo | Mitos y revelaciones |
-|---|---|
-| Griego | Prometeo, Orfeo, Hades y Perséfone |
-| Nórdico | Thor, Fenrir, Ragnarok |
-| Egipcio | Osiris, Isis, Maat |
-| Japonés | Tsukuyomi, Amaterasu, Izanagi e Izanami |
+## Repository layout
 
-Izanagi e Izanami forman parte del encuentro final japonés; **no son invocables**. Al liberarlos, se despiden y se marchan.
+- `training/`: dataset manifests, curation and training preparation.
+- `image_benchmarks/`: prompt sets and controlled generation experiments.
+- `scripts/`: generation and audit utilities.
+- `art/`: source art, generation tournaments and visual references.
+- `design/`: Marper world bible, visual direction and game production documentation.
+- `game/`: game prototype and external tileset references.
 
-## Personajes y criaturas
+## Naming and provenance
 
-### Protagonistas
-
-- **Soñador:** protege al Monje durante los enfrentamientos.
-- **Monje:** último glosador; su escritura es el centro de la progresión narrativa.
-
-### Criaturas y presencias del mundo
-
-Entre los diseños y conceptos ya incorporados al proyecto están:
-
-- Águila de Prometeo.
-- Sombra que te hace mirar atrás.
-- Enemigo Sombra Pequeña.
-- **Gárgola del Campanario:** cámara de Marper; observa y transmite la mirada del soñador.
-- **Escriba Ciego:** uno de los antiguos glosadores, atrapado repitiendo la negación de la realidad.
-- **Niña de las Velas:** una aparición del Convento que apaga luces sin comprender lo que provoca.
-
-Los tres últimos personajes tienen lore propio. Sus descripciones y reglas de encuentro deben mantenerse subordinadas a la Biblia del proyecto: no convertir una idea de personaje en un sistema global nuevo sin revisar el canon.
-
-## Combate y sistemas narrativos
-
-El diseño establecido es un combate por turnos. El equipo está formado por el Soñador, el Monje y un invocado; los encuentros enfrentan al grupo con varios enemigos o con un jefe acompañado de criaturas.
-
-Los conceptos centrales del diseño son:
-
-- **Glosa:** registrar y corregir la contradicción del mito.
-- **Corrupción:** la deformación que Marper imprime sobre las historias.
-- **Sueño y Lucidez:** dimensiones de la estabilidad y percepción del mundo.
-- **Fichas:** tokens de cobre integrados en la iconografía y el universo.
-
-Las condiciones particulares de cada criatura pertenecen a su encuentro. No se presentan aquí como sistemas universales adicionales.
-
-## Escenarios y arte
-
-La carpeta [art/](art/) contiene los sprites originales y los escenarios creados para el proyecto. Entre los fondos ya presentes están:
-
-- Scriptorium.
-- Convento.
-- Celda.
-- Consola.
-- Abadía de Silicio.
-- Arenas griega, nórdica, egipcia y japonesa.
-
-También hay diseños de personajes en versiones puras y corruptas, además de criaturas y personajes originales del universo.
-
-### Torneos de generación
-
-[art/sprites/tournament/](art/sprites/tournament/) conserva las tandas de generación organizadas por semilla:
-
-- `MARPER-SEED-01` a `MARPER-SEED-20`.
-- Cada lote está separado para poder comparar resultados.
-- Los lotes incluyen personajes, objetos, fondos, hojas de contacto y manifiestos cuando están disponibles.
-
-Los resultados del torneo son material de selección y producción; no implican que cada imagen esté aprobada como arte final.
-
-### Formatos y transparencia
-
-Los JPEG originales se conservan como fuentes. JPEG no admite canal alfa. Las copias PNG transparentes se preparan por separado en `art/sprites/characters-transparent/`; deben revisarse visualmente antes de considerarlas sprites definitivos, especialmente en bordes, cabello y detalles próximos al fondo.
-
-## Documentación del proyecto
-
-| Documento | Contenido |
-|---|---|
-| [Catálogo de arte](design/ASSET-CATALOG.md) | Inventario verificado de los JPEG originales en `art/`, con incidencias de nombres y preparación pendiente. |\n| [Regla global de contradicción](design/narrative/MARPER-REGLA-DE-CONTRADICCION-GLOBAL.md) | Dirección transversal: contradicciones visuales, de diálogo, objetos, memoria y continuidad sin árbitro definitivo. |\n| [Dossier de dirección narrativa](design/narrative/MARPER-DOSSIER-DIRECCION-NARRATIVA.md) | Pilares del lore, arco de los cuatro capítulos, personajes nuevos y preparación del guion de escenas. |
-| [Final canónico](design/narrative/MARPER-FINAL-CANONICO.md) | Cierre definitivo: el personaje cierra los ojos y deja la pregunta sin respuesta. |\n| [12 glosas principales](design/narrative/MARPER-12-GLOSAS-PRINCIPALES.md) | Textos narrativos principales, uno por revelación. |
-| [Diálogos de combate](design/narrative/MARPER-DIALOGOS-COMBATE.md) | Banco de frases del Soñador y del Monje. |
-| [Tablas procedurales](design/narrative/MARPER-TABLAS-PROCEDURALES.md) | Plantillas y tablas para variaciones narrativas controladas. |
-| [Especificación visual del torneo](art/spec/MARPER-MD-TORNEO-EXTENSO-V3.md) | Dirección artística y prompts de referencia para la generación de assets. |
-| [Índice de tandas](art/sprites/tournament/README.md) | Organización de las veinte tandas de sprites. |
-
-**Autoridad de canon:** la Biblia completa de MARPER define personajes, acontecimientos y reglas. La [Regla global de contradicción](design/narrative/MARPER-REGLA-DE-CONTRADICCION-GLOBAL.md) gobierna cómo se presentan y se mantienen abiertas las contradicciones narrativas; no autoriza a romper las reglas mecánicas ni a resolver una versión como verdadera.
-
-## Alcance
-
-MARPER está concebido como una experiencia narrativa compacta de combate por turnos, no como un mundo abierto. El alcance definido no incluye crafting, multijugador, gacha, misiones secundarias infinitas, doblaje ni escenarios 3D.
-
-La prioridad actual es completar y revisar los recursos visuales y narrativos, mantener el canon consistente y preparar una base ordenada para la implementación del juego.
-
-## Estado del proyecto
-
-**En desarrollo.** El repositorio ya contiene una base visual y narrativa considerable, pero los assets y documentos no deben confundirse con un juego terminado. Quedan tareas de selección y revisión de sprites, transparencia, integración de recursos, validación de encuentros y desarrollo de la implementación jugable.
-
-El objetivo es construir el juego a partir de una identidad propia y de un alcance controlado, sin inflar el proyecto con sistemas que no pertenecen a su diseño.
-
----
-
-*MARPER — La glosa no explica. La glosa registra.*
+The model/project name is **MarperWorld**. The first generation lineage remains Sana-Sprint 1.6B and must be stated in model cards, releases and technical documentation. Earlier folders named MARPER or Sana remain intact as historical experiment records; no source assets are renamed or discarded just to cosmetically rewrite history.
