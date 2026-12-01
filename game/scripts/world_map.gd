@@ -22,6 +22,7 @@ var _step_clock := 0.0
 var _message := "Explora el monasterio. Acércate a un lugar y pulsa E para examinarlo."
 var _nearby_id := ""
 var _font: Font
+var _interact_was_down := false
 
 
 func _ready() -> void:
@@ -37,14 +38,13 @@ func _process(delta: float) -> void:
 		_step_clock = 0.0
 		_read_movement()
 	_update_nearby()
-	if Input.is_action_just_pressed("ui_accept") or Input.is_key_pressed(KEY_E) and not Input.is_action_just_pressed("ui_accept"):
-		if not Input.is_key_pressed(KEY_E):
-			return
-		if not _nearby_id.is_empty():
-			var location: Dictionary = LOCATIONS[_nearby_id]
-			_message = str(location["message"])
-			location_interacted.emit(_nearby_id, _message)
-			queue_redraw()
+	var interact_down := Input.is_key_pressed(KEY_E) or Input.is_action_pressed("ui_accept")
+	if interact_down and not _interact_was_down and not _nearby_id.is_empty():
+		var location: Dictionary = LOCATIONS[_nearby_id]
+		_message = str(location["message"])
+		location_interacted.emit(_nearby_id, _message)
+		queue_redraw()
+	_interact_was_down = interact_down
 	if Input.is_action_just_pressed("ui_cancel"):
 		back_to_title.emit()
 
