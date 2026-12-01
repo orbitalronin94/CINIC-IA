@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "scripts/build_marperworld_dataset.py"
+      - "scripts/audit_marperworld_assets.py"
+      - "training/marperworld_v1/image_inventory.jsonl"
       - ".github/workflows/build-marperworld-dataset.yml"
   workflow_dispatch:
 permissions:
