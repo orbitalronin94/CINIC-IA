@@ -1,0 +1,82 @@
+name: MARPER — Sana-Sprint 1.6B — 20 parallel blocks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/marper-sana-sprint-1-6b-tournament.yml"
+      - "scripts/generate_sana_sprint_1_6b.py"
+      - "image_benchmarks/sana_sprint_1_6b/prompts.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marper-sana-sprint-1-6b-tournament
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: "Block ${{ matrix.block }} — 47 images"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        block: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+      MODEL_REVISION: "main"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+      - name: Install inference dependencies
+        run: |
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+      - name: Verify Sana-Sprint pipeline
+        run: |
+          python - <<'PY'
+          import torch, diffusers
+          from diffusers import SanaSprintPipeline
+          print("torch:", torch.__version__)
+          print("diffusers:", diffusers.__version__)
+          print("pipeline:", SanaSprintPipeline)
+          print("CPU capability:", torch.backends.cpu.get_cpu_capability())
+          PY
+      - name: Compile-check generator
+        run: python -m py_compile scripts/generate_sana_sprint_1_6b.py
+      - name: Generate this 47-image block
+        run: |
+          python scripts/generate_sana_sprint_1_6b.py \
+            --block "${{ matrix.block }}" \
+            --guidance-scale "${{ fromJSON('[''4.30'',''4.32'',''4.34'',''4.36'',''4.38'',''4.40'',''4.42'',''4.44'',''4.46'',''4.48'',''4.50'',''4.52'',''4.54'',''4.56'',''4.58'',''4.60'',''4.62'',''4.64'',''4.66'',''4.68'']')[matrix.block - 1] }}"
+            --steps 2
+      - name: Upload block images and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPER-SANA-SPRINT-1.6B-BLOCK-${{ matrix.block }}
+          path: |
+            output/sana_sprint_1_6b/block_${{ matrix.block }}/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
