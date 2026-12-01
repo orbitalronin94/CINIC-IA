@@ -41,6 +41,19 @@ jobs:
           run-id: 46661387184
           pattern: MARPERWORLD-151-BATCH-*
           path: candidates/batches02-04
+      - name: Require all 80 blocks and 3020 candidate images
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifests=list(Path("candidates").rglob("manifest.json"))
+          assert len(manifests)==80, f"Expected 80 block manifests, found {len(manifests)}"
+          reports=[json.loads(p.read_text()) for p in manifests]
+          assert all(x.get("status")=="success" for x in reports), "At least one block did not finish successfully"
+          total=sum(len(x.get("assets",[])) for x in reports)
+          assert total==3020, f"Expected 3020 images, found {total}"
+          print("Complete V1 archive:",len(manifests),"blocks,",total,"images")
+          PY
       - name: Build complete contact sheets and technical audit
         run: |
           python -m py_compile scripts/review_marper_card_candidates.py scripts/update_marper_master_registry.py
