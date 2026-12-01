@@ -20,11 +20,11 @@ def rss_mb():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--block", type=int, required=True, choices=range(1, 21))
-    parser.add_argument("--guidance-scale", type=float, required=True)
+    parser.add_argument("--guidance-scale", type=float, default=None)
     parser.add_argument("--steps", type=int, default=2, choices=(2,))
     parser.add_argument("--width", type=int, default=1024)
     parser.add_argument("--height", type=int, default=1024)
-    args = parser.parse_args()
+    args = parser.parse_args()\n    if args.guidance_scale is None:\n        args.guidance_scale = round(4.30 + 0.02 * (args.block - 1), 2)
 
     prompts = json.loads(PROMPT_FILE.read_text(encoding="utf-8"))
     if len(prompts) != 47:
