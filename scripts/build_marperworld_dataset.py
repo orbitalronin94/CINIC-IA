@@ -42,6 +42,32 @@ SANA_NEG={
 "17_tsukuyomi_corrupt.png","18_tsukuyomi_pure.png","19_amaterasu_pure.png",
 "20_izanagi_izanami_corrupt.png","21_marper_fragment.png","12_final_mirror.png",
 "13_teal_ink_bottle.png","14_belladonna_flower.png","15_ergot_and_blank_scroll.png"}
+INCOMING_SPRITES={
+"el_escriba_ciego.jpeg":("character","strong_positive","Playable/NPC character concept; retain original and prepare transparent sprite derivative."),
+"caballera_de_la_herejia.jpeg":("character","conditional_positive","Strong character concept; verify weapon readability and lower-edge crop."),
+"peregrino_de_las_cenizas.jpeg":("character","strong_positive","Strong character concept; verify cloak margins and shadow separation."),
+"medica_del_silencio.jpeg":("character","strong_positive","Strong character concept; verify staff silhouette and shadow separation."),
+"monje_del_glosario.jpeg":("character","strong_positive","Strong character concept; simplify fine details only in derived game-size versions."),
+"viuda_del_campanario.jpeg":("character","conditional_positive","Strong concept; review face-style consistency and silhouette at game scale."),
+"astronomo_hereje.jpeg":("character","conditional_positive","Strong NPC concept; review equipment clutter and lower margin."),
+"heredera_de_la_mascara.jpeg":("character","conditional_positive","Strong concept; normalize scale and verify mask/hand separation."),
+"gargola_del_campanario.jpeg":("creature","concept_positive_regenerate_framing","Excellent creature concept; current action crop is not a full-body production sprite."),
+"fenrir_corrupto.jpeg":("creature","strong_positive","Strong creature concept; verify paws, tail and safe margins."),
+"devorador_de_escrituras.jpeg":("creature","positive_candidate","Lore-aligned creature concept; verify silhouette and small-scale readability."),
+"ciervo_de_las_cenizas.jpeg":("creature","positive_candidate","Lore-aligned creature concept; verify silhouette and small-scale readability."),
+"mariposa_de_vidrio.jpeg":("creature","positive_candidate","Lore-aligned creature concept; verify wing edges and small-scale readability."),
+"gemelo_de_tinta.jpeg":("creature","positive_candidate","Lore-aligned creature concept; verify silhouette and small-scale readability."),
+"santo_hueco.jpeg":("enemy","positive_candidate","Lore-aligned enemy concept; verify silhouette and small-scale readability."),
+"novicia_sin_rostro.jpeg":("enemy","positive_candidate","Lore-aligned enemy concept; verify silhouette and small-scale readability."),
+"portador_de_la_campana.jpeg":("enemy","positive_candidate","Lore-aligned enemy concept; verify silhouette and small-scale readability."),
+"caballero_de_la_fe_rota.jpeg":("enemy","positive_candidate","Lore-aligned enemy concept; verify silhouette and small-scale readability."),
+"monja_de_las_agujas.jpeg":("enemy","positive_candidate","Lore-aligned enemy concept; verify silhouette and small-scale readability."),
+"soldado_de_la_abadia.jpeg":("enemy","positive_candidate","Lore-aligned enemy concept; verify silhouette and small-scale readability."),
+"prometeo_corrupto.jpeg":("mythic_special","positive_candidate","Mythic encounter concept; confirm exact canon role before final training."),
+"maat_balanzaviviente.jpeg":("mythic_special","positive_candidate","Mythic encounter concept; align with Maat's judging role."),
+"orfeo_ultimo_musico.jpeg":("mythic_special","positive_candidate","Mythic encounter concept; confirm exact canon role before final training."),
+"marper_fragmento_del_sueno.jpeg":("mythic_special","lore_reference_only","Marper must remain an ambiguous hypothesis, not a visible character/avatar; exclude from positive character training.")
+}
 REASONS={
 "root_positive":"Visually reviewed legacy artwork; selected as a useful MarperWorld style/game-asset reference.",
 "root_negative":"Visually reviewed; rejected for this style dataset due to chibi/kawaii proportions, framing or inconsistent rendering (not a judgement on the lore subject).",
@@ -84,6 +110,12 @@ def main():
    elif name in SANA_NEG: label="negative_candidate"; reason=REASONS["sana_neg"]; split="negative_only"; visual="manual_contact_sheet_review"
    elif name in SANA_REVIEW: label="review_candidate"; reason=REASONS["sana_review"]; split="holdout"; visual="manual_contact_sheet_review"
    else: label="review_candidate"; reason="Sana output not yet assigned to a confident class; hold out."; split="holdout"
+  elif grp=="incoming_mature_sprite":
+   role,quality,note=INCOMING_SPRITES.get(name,("unknown","review_required","No per-asset decision; hold out."))
+   if quality=="lore_reference_only":
+    label="lore_reference_only"; reason=note; split="excluded"; visual="manual_visual_review"
+   else:
+    label="positive_selected"; reason=note; split="train_candidate"; visual="manual_visual_review_user_positive"
   elif grp=="legacy_seed_tournament":
    label="reference_only_style_mismatch"; reason=REASONS["legacy"]; split="excluded"; visual="contact_sheet_batch_review"
   elif grp=="derived_contact_sheet":
@@ -96,6 +128,10 @@ def main():
   item={k:r.get(k) for k in ("asset_id","path","source_group","category","width","height","format","has_alpha","sha256")}
   item.update(curation_label=label,reason=reason,review_status=visual,split=split,
               exact_duplicate_of=canonical.get(r.get("sha256")) if is_dup else None)
+  if grp=="incoming_mature_sprite":
+   role,quality,note=INCOMING_SPRITES.get(name,("unknown","review_required","No per-asset decision; hold out."))
+   item.update(asset_role=role,quality_tier=quality,production_readiness="concept_art_requires_sprite_cleanup",
+               lore_reference_only=(quality=="lore_reference_only"))
   out.append(item); counts[(label,split)]+=1
   if split=="train_candidate" and not is_dup: train.append(item)
   elif split=="negative_only" and not is_dup: neg.append(item)
@@ -107,14 +143,14 @@ def main():
  write("negative_and_rejects.jsonl",neg); write("review_queue.jsonl",review)
  write("excluded_and_duplicates.jsonl",excluded)
  summary={
- "dataset_id":"MARPERWORLD-CURATED-DATASET-V1",
- "status":"initial_manual_contact_sheet_curation_complete_requires_final_asset_level_approval",
+ "dataset_id":"MARPERWORLD-CURATED-DATASET-V2",
+ "status":"expanded_with_24_user_selected_sprite_concepts_requires_asset_cleanup_and_final_training_approval",
  "inventory_records":len(rows),"unique_sha256_assets":len(canonical),
  "exact_duplicate_extra_files":sum(1 for x in out if x["split"]=="duplicate_excluded"),
  "counts_by_label_split":[{"label":k[0],"split":k[1],"count":v} for k,v in sorted(counts.items())],
  "training_candidate_files":len(train),"negative_reject_files":len(neg),"holdout_review_files":len(review),
- "training_policy":"Only positive_selected files are candidate positives. Sana environment concepts are candidate positives, not yet production-ready sprite/tile data. All exact duplicate copies are excluded. Negative examples are not mixed into ordinary supervised positive training. Legacy seed tournament images and external references are excluded.",
- "limitations":"Contact-sheet/manual curation is a first-pass visual review. Near-duplicate but non-identical images are not automatically removed. Final per-file approval and licence checks remain required before training."
+ "training_policy":"Only positive_selected files are candidate positives. The 23 user-selected incoming sprites are positive concept candidates, not production-ready sprite files; Marper fragment is lore-reference-only and excluded from positive training. Sana environment concepts remain environment candidates. Exact duplicates are excluded. Negative examples are not mixed into ordinary positive training. Legacy seed tournament images and external references are excluded.",
+ "limitations":"Incoming sprites have a visual concept review, but still require chroma-key/alpha edge cleanup, normalized canvas and pivot, 96/128 px readability tests, perceptual near-duplicate review, caption verification and final per-file approval before training. No fine-tuning is authorized by this manifest."
  }
  (OUT/"curated_dataset_summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(summary,ensure_ascii=False))
