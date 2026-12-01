@@ -1,0 +1,31 @@
+name: Build MarperWorld curated dataset V1
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_marperworld_dataset.py"
+      - ".github/workflows/build-marperworld-dataset.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build curation manifests and training splits
+        run: python scripts/build_marperworld_dataset.py
+      - name: Commit dataset
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add training/marperworld_v1/curation_manifest.jsonl training/marperworld_v1/train_candidates.jsonl training/marperworld_v1/negative_and_rejects.jsonl training/marperworld_v1/review_queue.jsonl training/marperworld_v1/excluded_and_duplicates.jsonl training/marperworld_v1/curated_dataset_summary.json
+          git commit -m "Build MarperWorld curated dataset V1"
+          git push origin HEAD:main
