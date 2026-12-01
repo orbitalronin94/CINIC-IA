@@ -1,0 +1,100 @@
+name: MARPERWORLD Card Art — V2 Quality Pilot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/cards/.trigger-marperworld-v2-pilot"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marperworld-v2-quality-pilot
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: "V2 composition variant ${{ matrix.block }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        block: [1, 5, 10, 15, 20]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+      MODEL_REVISION: "main"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+      - name: Build V2 prompt matrix
+        run: python scripts/build_marper_card_prompts_v2.py
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+      - name: Install inference dependencies
+        run: python -m pip install -r requirements-image-cpu.txt
+      - name: Validate V2 pilot prompts and code
+        run: |
+          python -m py_compile scripts/build_marper_card_prompts_v2.py scripts/generate_marper_cards_v2.py scripts/review_marper_card_candidates.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          cards=json.loads(Path("image_benchmarks/marper_cards_v2/prompts_batch_01.json").read_text())
+          assert len(cards)==47
+          assert all(len(x["prompt_variants"])==20 for x in cards)
+          assert len({x["seed"] for x in cards})==47
+          print("V2 pilot prompts valid:",len(cards),"cards x 20 variants")
+          PY
+      - name: Generate V2 pilot candidates
+        run: |
+          python scripts/generate_marper_cards_v2.py --batch 1 --block "${{ matrix.block }}" --card-ids "001,013,018,020,045" --steps 2
+      - name: Upload V2 pilot block
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPERWORLD-V2-PILOT-BLOCK-${{ matrix.block }}
+          path: output/marper_cards_v2/pilot/batch_01/block_${{ matrix.block }}/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
+
+  review:
+    name: Build V2 pilot contact sheets
+    needs: generate
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Pillow
+        run: python -m pip install Pillow
+      - name: Download V2 pilot candidates
+        uses: actions/download-artifact@v4
+        with:
+          pattern: MARPERWORLD-V2-PILOT-BLOCK-*
+          path: candidates
+      - name: Build comparison sheets and technical audit
+        run: |
+          python scripts/review_marper_card_candidates.py --input candidates --out output/v2_pilot_review
+      - name: Upload V2 pilot review
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPERWORLD-V2-PILOT-REVIEW
+          path: output/v2_pilot_review/
+          retention-days: 90
