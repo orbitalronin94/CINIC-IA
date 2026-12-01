@@ -4,7 +4,7 @@ from __future__ import annotations
 import json, re, unicodedata
 from pathlib import Path
 
-CATALOG = Path("game/cards/MARPER-80-CARD-CATALOG-V0.1.md")
+CATALOGS = [Path("game/cards/MARPER-80-CARD-CATALOG-V0.1.md"), Path("game/cards/MARPER-151-EXPANSION-081-151-V0.1.md")]
 OUT = Path("image_benchmarks/marper_cards")
 BATCH_SIZE = 47
 BASE = (
@@ -65,6 +65,25 @@ def main():
             "prompt_revision": "MARPER-CARD-FULL-BG-V1"
         })
     if len(cards) != 80:
+        raise SystemExit(f"Expected 80 catalog rows, found {len(cards)}")
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT/"prompts_master.json").write_text(json.dumps(cards,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    for start in range(0,len(cards),BATCH_SIZE):
+        batch = cards[start:start+BATCH_SIZE]
+        index = start//BATCH_SIZE + 1
+        (OUT/f"prompts_batch_{index:02d}.json").write_text(json.dumps(batch,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    manifest = {
+        "catalog_sources": [str(x) for x in CATALOGS], "catalog_cards": len(cards),
+        "batch_size": BATCH_SIZE, "batches": (len(cards)+BATCH_SIZE-1)//BATCH_SIZE,
+        "batch_files": [f"prompts_batch_{i:02d}.json" for i in range(1,(len(cards)+BATCH_SIZE-1)//BATCH_SIZE+1)],
+        "seed_policy": "fixed per card across all 20 blocks; guidance scale varies by block",
+        "image_policy": "full-background vertical card art; no sprite chroma-key backgrounds",
+        "status": "prompt_generation_only_not_image_approval"
+    }
+    (OUT/"prompt_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(manifest,ensure_ascii=False))
+if __name__ == "__main__":
+    main()    if len(cards) != 80:
         raise SystemExit(f"Expected 80 catalog rows, found {len(cards)}")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT/"prompts_master.json").write_text(json.dumps(cards,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
