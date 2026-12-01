@@ -40,16 +40,17 @@ Para el fondo del prólogo, la vista busca assets/imported/backgrounds/Celda.jpe
 
 ## Exploración cenital — primer prototipo
 
-Se ha añadido un primer mapa temporal del Monasterio en vista cenital:
+El primer mapa cenital ya renderiza el sample interior de Kenney en lugar de la geometría provisional:
 
+- Mapa compacto de 24×18 celdas, derivado del TMX de muestra.
+- Cuatro capas: Floor, Carpet, Objects y Details.
+- Atlas de 16×16 con separación de 1 px y filtrado nearest-neighbour.
 - Movimiento con WASD o flechas.
-- Colisiones básicas con paredes y mobiliario.
-- Cinco puntos reconocibles: Celda, Scriptorium, Claustro, Consola y Abadía de Silicio.
-- Interacción con E o Enter al acercarse a un punto.
-- ESC vuelve al título.
-- El mapa usa geometría dibujada por código como placeholder; no marca ningún arte como aprobado ni modifica los JPEG originales.
+- Colisión provisional: solo se camina sobre Floor y las celdas de Objects bloquean.
+- Cinco puntos de interés colocados en celdas transitables y conectadas: Celda, Scriptorium, Claustro, Consola y Abadía de Silicio.
+- Interacción con E o Enter al acercarse a un punto; ESC vuelve al título.
 
-Flujo actual: título → prólogo → pantalla de cierre del prólogo → explorar el Monasterio. Los puntos de interés muestran texto provisional; todavía no inician capítulos ni combates. El siguiente paso es sustituir el placeholder por tiles aprobados y conectar el Scriptorium con escenas narrativas reales.
+Flujo actual: título → prólogo → pantalla de cierre del prólogo → explorar el Monasterio. Los puntos de interés muestran texto provisional; todavía no inician capítulos ni combates. El sample de Kenney es una base visual y técnica: el diseño definitivo del monasterio seguirá siendo propio de MARPER.
 
 
 ## Tileset ambiental open source
