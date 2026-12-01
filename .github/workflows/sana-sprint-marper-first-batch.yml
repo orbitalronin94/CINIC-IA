@@ -1,0 +1,83 @@
+name: MARPER — Sana-Sprint 0.6B — first ten images (CPU)
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Sana-Sprint inference steps"
+        required: true
+        default: "1"
+        type: choice
+        options: ["1", "2", "4"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sana-sprint-marper-first-batch
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate ten Marper prompts on CPU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_PROGRESS_BARS: "0"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+      MODEL_REVISION: "main"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+
+      - name: Install Sana-Sprint inference dependencies
+        run: |
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+
+      - name: Verify Sana-Sprint pipeline availability
+        run: |
+          python - <<'PY'
+          import torch, diffusers
+          from diffusers import SanaSprintPipeline
+          print("torch:", torch.__version__)
+          print("diffusers:", diffusers.__version__)
+          print("SanaSprintPipeline:", SanaSprintPipeline)
+          print("CPU capability:", torch.backends.cpu.get_cpu_capability())
+          print("BF16 supported by CPU backend:", getattr(torch.backends.cpu, "has_bf16", "not exposed"))
+          PY
+
+      - name: Compile-check generator
+        run: python -m py_compile scripts/generate_sana_marper.py
+
+      - name: Generate Marper image batch
+        run: python scripts/generate_sana_marper.py --steps "${{ inputs.steps }}"
+
+      - name: Upload generated images and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPER-SANA-SPRINT-0.6B-V1-${{ inputs.steps }}STEP
+          path: |
+            output/sana-sprint-marper-v1/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0

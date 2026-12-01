@@ -1,0 +1,9 @@
+diffusers==0.38.0
+transformers>=4.57,<5
+accelerate>=1.2,<2
+safetensors>=0.4.5
+sentencepiece>=0.2
+protobuf>=4.25
+Pillow>=10,<13
+huggingface_hub>=0.30,<2
+psutil>=5.9
