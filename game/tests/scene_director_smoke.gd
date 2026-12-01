@@ -31,13 +31,30 @@ func _run_smoke_test() -> void:
 	assert(scene_error_message.is_empty(), scene_error_message)
 	var world_map = preload("res://scripts/world_map.gd").new()
 	root.add_child(world_map)
-	await process_frame
-	assert(world_map._map_loaded, "Kenney monastery map JSON and atlas must load")
-	assert(world_map._map_width == 24 and world_map._map_height == 18, "Imported sample map dimensions must match the generated crop")
-	assert(world_map._tileset_texture != null, "Kenney atlas texture must load")
-	assert(world_map._is_walkable(world_map.player_tile), "Generated spawn must be on a walkable floor tile")
-	assert(world_map._locations.size() == 5, "The five monastery points of interest must resolve to map cells")
-	assert(not world_map._is_walkable(Vector2i(-1, 0)), "Out-of-bounds cells must block movement")
+	if not world_map._map_loaded:
+		push_error("Kenney monastery map JSON and atlas must load")
+		quit(1)
+		return
+	if world_map._map_width != 24 or world_map._map_height != 18:
+		push_error("Imported sample map dimensions must match the generated crop")
+		quit(1)
+		return
+	if world_map._tileset_texture == null:
+		push_error("Kenney atlas texture must load")
+		quit(1)
+		return
+	if not world_map._is_walkable(world_map.player_tile):
+		push_error("Generated spawn must be on a walkable floor tile")
+		quit(1)
+		return
+	if world_map._locations.size() != 5:
+		push_error("The five monastery points of interest must resolve to map cells")
+		quit(1)
+		return
+	if world_map._is_walkable(Vector2i(-1, 0)):
+		push_error("Out-of-bounds cells must block movement")
+		quit(1)
+		return
 	world_map.queue_free()
 
 	print("MARPER SMOKE TEST: OK — prologue and top-down monastery map load.")
