@@ -1,6 +1,10 @@
 name: Restore completed Sana Sprint 1.6B blocks
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/restore-sana-sprint-artifacts.yml"
   workflow_dispatch:
     inputs:
       run_id:
@@ -28,7 +32,7 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
-          run-id: ${{ inputs.run_id }}
+          run-id: ${{ inputs.run_id || '46630683546' }}
           pattern: MARPER-SANA-SPRINT-1.6B-BLOCK-*
           path: recovered-artifacts
           merge-multiple: false
@@ -46,7 +50,7 @@ jobs:
           skipped = []
 
           for artifact_dir in sorted(p for p in root.iterdir() if p.is_dir()):
-              match = re.search(r"BLOCK-(\\d+)$", artifact_dir.name)
+              match = re.search(r"BLOCK-(\d+)$", artifact_dir.name)
               if not match:
                   skipped.append((artifact_dir.name, "unrecognized artifact name"))
                   continue
