@@ -1,6 +1,10 @@
 name: MARPERWORLD Card Art Tournament
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "game/cards/.trigger-card-batch-01"
   workflow_dispatch:
     inputs:
       batch:
@@ -15,12 +19,12 @@ permissions:
   actions: read
 
 concurrency:
-  group: marperworld-card-art-batch-${{ inputs.batch }}
+  group: marperworld-card-art-batch-${{ inputs.batch || '01' }}
   cancel-in-progress: false
 
 jobs:
   generate:
-    name: "Batch ${{ inputs.batch }} — block ${{ matrix.block }}"
+    name: "Batch ${{ inputs.batch || '01' }} — block ${{ matrix.block }}"
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
@@ -58,17 +62,17 @@ jobs:
       - name: Verify Sana pipeline and prompts
         run: |
           python -m py_compile scripts/generate_marper_cards.py
-          python -c "import json; p=json.load(open('image_benchmarks/marper_cards/prompts_batch_${{ inputs.batch }}.json')); assert p; print('validated',len(p),'card prompts')"
+          python -c "import json; p=json.load(open('image_benchmarks/marper_cards/prompts_batch_${{ inputs.batch || '01' }}.json')); assert p; print('validated',len(p),'card prompts')"
           python -c "import torch, diffusers; from diffusers import SanaSprintPipeline; print(torch.__version__, diffusers.__version__, SanaSprintPipeline)"
       - name: Generate card art block
-        run: python scripts/generate_marper_cards.py --batch "${{ inputs.batch }}" --block "${{ matrix.block }}" --steps 2
+        run: python scripts/generate_marper_cards.py --batch "${{ inputs.batch || '01' }}" --block "${{ matrix.block }}" --steps 2
       - name: Upload candidate block
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: MARPERWORLD-151-BATCH-${{ inputs.batch }}-BLOCK-${{ matrix.block }}
+          name: MARPERWORLD-151-BATCH-${{ inputs.batch || '01' }}-BLOCK-${{ matrix.block }}
           path: |
-            output/marper_cards/batch_${{ inputs.batch }}/block_*/
+            output/marper_cards/batch_${{ inputs.batch || '01' }}/block_*/
             output-dependencies.txt
           if-no-files-found: warn
           retention-days: 30
@@ -91,7 +95,7 @@ jobs:
       - name: Download all candidate blocks
         uses: actions/download-artifact@v4
         with:
-          pattern: MARPERWORLD-151-BATCH-${{ inputs.batch }}-BLOCK-*
+          pattern: MARPERWORLD-151-BATCH-${{ inputs.batch || '01' }}-BLOCK-*
           path: candidates
       - name: Build contact sheets and audit
         run: |
@@ -99,7 +103,7 @@ jobs:
           python scripts/review_marper_card_candidates.py --input candidates --out output/card_review
       - name: Publish compact review package
         env:
-          BATCH: ${{ inputs.batch }}
+          BATCH: ${{ inputs.batch || '01' }}
         run: |
           set -euo pipefail
           DEST="art/cards/review/BATCH-${BATCH}"
@@ -124,6 +128,6 @@ jobs:
       - name: Upload review package
         uses: actions/upload-artifact@v4
         with:
-          name: MARPERWORLD-CARD-REVIEW-BATCH-${{ inputs.batch }}
+          name: MARPERWORLD-CARD-REVIEW-BATCH-${{ inputs.batch || '01' }}
           path: output/card_review/
           retention-days: 90
