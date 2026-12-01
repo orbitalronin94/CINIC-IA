@@ -37,7 +37,9 @@ func _process(delta: float) -> void:
 		_step_clock = 0.0
 		_read_movement()
 	_update_nearby()
-	if Input.is_action_just_pressed("ui_accept") or Input.is_key_pressed(KEY_E):
+	if Input.is_action_just_pressed("ui_accept") or Input.is_key_pressed(KEY_E) and not Input.is_action_just_pressed("ui_accept"):
+		if not Input.is_key_pressed(KEY_E):
+			return
 		if not _nearby_id.is_empty():
 			var location: Dictionary = LOCATIONS[_nearby_id]
 			_message = str(location["message"])
