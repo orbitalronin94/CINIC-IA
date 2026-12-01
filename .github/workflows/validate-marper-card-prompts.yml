@@ -10,6 +10,8 @@ on:
       - "scripts/update_marper_master_registry.py"
       - "tests/test_marper_registry_ingestion.py"
       - "scripts/build_marper_card_prompts.py"
+      - "scripts/build_marper_card_prompts_v2.py"
+      - "scripts/generate_marper_cards_v2.py"
       - "scripts/generate_marper_cards.py"
       - ".github/workflows/validate-marper-card-prompts.yml"
   workflow_dispatch:
@@ -26,10 +28,12 @@ jobs:
         with:
           python-version: "3.11"
       - name: Build prompts
-        run: python scripts/build_marper_card_prompts.py
+        run: |
+          python scripts/build_marper_card_prompts.py
+          python scripts/build_marper_card_prompts_v2.py
       - name: Validate prompt batches and generator syntax
         run: |
-          python -m py_compile scripts/build_marper_card_prompts.py scripts/generate_marper_cards.py scripts/review_marper_card_candidates.py scripts/update_marper_master_registry.py
+          python -m py_compile scripts/build_marper_card_prompts.py scripts/generate_marper_cards.py scripts/review_marper_card_candidates.py scripts/update_marper_master_registry.py scripts/build_marper_card_prompts_v2.py scripts/generate_marper_cards_v2.py
           python - <<'PY'
           import json
           from pathlib import Path
@@ -55,3 +59,16 @@ jobs:
           PY
       - name: Test registry ingestion
         run: python tests/test_marper_registry_ingestion.py
+      - name: Validate V2 composition matrix
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("image_benchmarks/marper_cards_v2")
+          master=json.loads((root/"prompts_master.json").read_text())
+          assert len(master)==151
+          assert all(len(card["prompt_variants"])==20 for card in master)
+          assert len({card["seed"] for card in master})==151
+          assert all(len({v["prompt"] for v in card["prompt_variants"]})==20 for card in master)
+          print("VALID V2: 151 cards x 20 unique composition prompts")
+          PY
