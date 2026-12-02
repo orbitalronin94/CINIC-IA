@@ -1,14 +1,19 @@
 {
   "dataset_id": "MARPERWORLD-CURATED-DATASET-V2",
-  "status": "expanded_with_24_user_selected_sprite_concepts_requires_asset_cleanup_and_final_training_approval",
-  "inventory_records": 1558,
-  "unique_sha256_assets": 1463,
-  "exact_duplicate_extra_files": 95,
+  "status": "identity_aware_full_inventory_with_hard_negatives_and_draft_preference_pairs",
+  "inventory_records": 1909,
+  "unique_sha256_assets": 1790,
+  "exact_duplicate_extra_files": 119,
   "counts_by_label_split": [
+    {
+      "label": "canonical_reference_only",
+      "split": "duplicate_excluded",
+      "count": 24
+    },
     {
       "label": "derived_not_training",
       "split": "excluded",
-      "count": 60
+      "count": 61
     },
     {
       "label": "external_reference",
@@ -18,12 +23,17 @@
     {
       "label": "external_reference",
       "split": "excluded",
-      "count": 5
+      "count": 29
     },
     {
       "label": "negative_candidate",
       "split": "duplicate_excluded",
       "count": 64
+    },
+    {
+      "label": "negative_candidate",
+      "split": "holdout",
+      "count": 420
     },
     {
       "label": "negative_candidate",
@@ -33,7 +43,7 @@
     {
       "label": "negative_selected",
       "split": "negative_only",
-      "count": 9
+      "count": 160
     },
     {
       "label": "positive_selected",
@@ -48,7 +58,7 @@
     {
       "label": "reference_only_style_mismatch",
       "split": "excluded",
-      "count": 940
+      "count": 520
     },
     {
       "label": "review_candidate",
@@ -58,12 +68,15 @@
     {
       "label": "review_candidate",
       "split": "holdout",
-      "count": 48
+      "count": 199
     }
   ],
   "training_candidate_files": 113,
-  "negative_reject_files": 297,
-  "holdout_review_files": 48,
-  "training_policy": "Only positive_selected files are candidate positives. The 23 user-selected incoming sprites are positive concept candidates, not production-ready sprite files; Marper fragment is lore-reference-only and excluded from positive training. Sana environment concepts remain environment candidates. Exact duplicates are excluded. Negative examples are not mixed into ordinary positive training. Legacy seed tournament images and external references are excluded.",
-  "limitations": "Incoming sprites have a visual concept review, but still require chroma-key/alpha edge cleanup, normalized canvas and pivot, 96/128 px readability tests, perceptual near-duplicate review, caption verification and final per-file approval before training. No fine-tuning is authorized by this manifest."
+  "negative_reject_files": 448,
+  "v1_identity_reject_files": 151,
+  "holdout_review_files": 619,
+  "identity_preference_draft_pairs": 20,
+  "identity_positive_reference_files": 20,
+  "training_policy": "Positive candidates, canonical references, hard negatives, preference drafts and holdouts are separate. The 151 user-rejected V1 images are hard negatives/evaluation-only and never positive diffusion examples. 420 legacy chibi-prompt character outputs are unconfirmed negative candidates and remain in the review queue. 23 original user sprites are immutable identity references and separate identity-positive candidates. Text-only V2 outputs remain holdouts until individually reviewed. Negative examples are never mixed into ordinary positive diffusion training. Exact duplicates are excluded.",
+  "limitations": "The identity pairs are draft comparisons derived from explicit user-level rejection of the V1 shortlist; each pair still needs individual review before preference training. Incoming sprites need alpha/background cleanup, normalized canvas and pivot, 96/128 px readability tests, near-duplicate review, accurate captions and final approval. Small-data fine-tuning must be a low-step pilot with a fixed holdout and identity prompts; this manifest alone does not authorize or start weight updates."
 }
