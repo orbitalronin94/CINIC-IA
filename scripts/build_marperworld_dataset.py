@@ -120,7 +120,10 @@ def main():
    # training positives. Only explicitly approved derivatives may train.
    label="canonical_reference_only"; reason=note; split="excluded"; visual="manual_visual_review_user_reference"
   elif grp=="legacy_seed_tournament":
-   label="reference_only_style_mismatch"; reason=REASONS["legacy"]; split="excluded"; visual="contact_sheet_batch_review"
+   if r.get("category")=="character":
+    label="negative_candidate"; reason="Legacy character tournament prompts explicitly requested chibi-seinen proportions. Preserve these 420 outputs as prompt-derived hard-negative candidates for review, not confirmed rejects and never positive training examples."; split="holdout"; visual="prompt_derived_candidate_not_confirmed"
+   else:
+    label="reference_only_style_mismatch"; reason=REASONS["legacy"]; split="excluded"; visual="contact_sheet_batch_review"
   elif grp=="derived_contact_sheet":
    label="derived_not_training"; reason=REASONS["derived"]; split="excluded"
   elif grp=="external_game_asset" or grp=="other_repository_image":
@@ -195,7 +198,7 @@ def main():
  "exact_duplicate_extra_files":sum(1 for x in out if x["split"]=="duplicate_excluded"),
  "counts_by_label_split":[{"label":k[0],"split":k[1],"count":v} for k,v in sorted(counts.items())],
  "training_candidate_files":len(train),"negative_reject_files":len(neg),"v1_identity_reject_files":sum(1 for x in neg if x["source_group"]=="marper_v1_rejected_identity"),"holdout_review_files":len(review),"identity_preference_draft_pairs":len(preference_pairs),"identity_positive_reference_files":len(identity_refs),
- "training_policy":"Positive candidates, canonical references, hard negatives, preference drafts and holdouts are separate. The 151 user-rejected V1 images are hard negatives/evaluation-only and never positive diffusion examples. 23 original user sprites are immutable identity references; they may serve as preferred sides in draft identity pairs but are not automatically finished-art positives. Text-only V2 outputs remain holdouts until individually reviewed. Negative examples are never mixed into ordinary positive diffusion training. Exact duplicates are excluded.",
+ "training_policy":"Positive candidates, canonical references, hard negatives, preference drafts and holdouts are separate. The 151 user-rejected V1 images are hard negatives/evaluation-only and never positive diffusion examples. 420 legacy chibi-prompt character outputs are unconfirmed negative candidates and remain in the review queue. 23 original user sprites are immutable identity references and separate identity-positive candidates. Text-only V2 outputs remain holdouts until individually reviewed. Negative examples are never mixed into ordinary positive diffusion training. Exact duplicates are excluded.",
  "limitations":"The identity pairs are draft comparisons derived from explicit user-level rejection of the V1 shortlist; each pair still needs individual review before preference training. Incoming sprites need alpha/background cleanup, normalized canvas and pivot, 96/128 px readability tests, near-duplicate review, accurate captions and final approval. Small-data fine-tuning must be a low-step pilot with a fixed holdout and identity prompts; this manifest alone does not authorize or start weight updates."
  }
  (OUT/"curated_dataset_summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
