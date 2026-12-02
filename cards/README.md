@@ -14,3 +14,9 @@ This folder stores the actual JPEG files used by the 151-card project.
 - All 24 remain `VISUAL_REVIEW`; none is marked final or released.
 
 The vivid magenta backgrounds are a known production defect. The V2 generation workflow is designed to replace them with full-bleed environments. Do not train on or publish these review candidates as finished artwork.
+
+## Full 151-card checklist
+
+`manifest.csv` tracks every catalogue ID from 001 through 151. It distinguishes imported review candidates from cards still waiting for the first V2 full-background JPEG. The initial V2 foundation workflow generates one JPEG for each card, in four CPU batches (47 / 47 / 47 / 10), using composition block 01. The other 19 blocks remain available for iterative improvement.
+
+Do not mark a card as final merely because a JPEG exists. Final approval requires visual identity, correct Marper lore, coherent environment, mature art direction, anatomy, and no duplicate composition. Approved masters belong in `sprites/final/`; generated outputs stay under `sprites/review/` until selected.
