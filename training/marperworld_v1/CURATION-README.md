@@ -27,7 +27,7 @@ All new JPEG originals remain untouched. They are concept art, not yet productio
 - 23 root JPEG images were retained as positive references, 9 rejected, 3 held for review.
 - Sana-Sprint environment images are candidate positives because their architecture, lighting and palette best express the target direction. They are environment concepts, not automatically sprite/tile-ready.
 - Sana character outputs dominated by chibi/mascot proportions were rejected or held out. The seated Monk image remains a review candidate.
-- Legacy seed tournament outputs are reference-only due to broad style/domain mismatch.
+- Legacy seed tournament character outputs (420 files) are retained as unconfirmed negative candidates because their prompts explicitly requested chibi-seinen; they remain in the review queue, not confirmed rejects. Legacy environment/object outputs remain reference-only until reviewed.
 - External game assets are excluded pending licence verification.
 - Exact duplicate files are excluded from training candidates. Near-duplicates require a perceptual-deduplication pass.
 
