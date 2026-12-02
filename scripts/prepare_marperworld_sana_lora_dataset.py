@@ -3,6 +3,8 @@
 
 Revision 1.1: manifests record the shared-prompt DreamBooth training mode.
 
+The consuming workflow checks the pinned Diffusers/Hub/Transformers API stack before training.
+
 Only 23 manually selected legacy MarperWorld artworks and the first 10
 Sana environment concepts are included. Repeated environment tournament
 blocks, user identity-reference JPEGs, hard negatives and unreviewed candidates
