@@ -15,5 +15,6 @@
     "guidance_scale": 4.5,
     "adapter": null,
     "training": false
-  }
+  },
+  "trigger_note": "Re-run preparation after workflow_run sweep listener was added."
 }
