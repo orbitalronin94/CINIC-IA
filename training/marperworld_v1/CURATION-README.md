@@ -19,7 +19,7 @@ The 24 user-selected uploads are indexed under `incoming_sprites/` in four categ
 - `03_enemigos/`
 - `04_miticos_especiales/`
 
-Twenty-three are included as positive concept candidates. The Marper fragment is retained as lore reference only: Marper must remain an ambiguous hypothesis, not a visible character/avatar. The first ten sprites have a separate quality audit in `incoming_sprites/AUDIT-10-SPRITES.md`.
+Twenty-three are retained as canonical identity-positive references in a dedicated split; they are not yet finished-art positives. The Marper fragment is retained as lore reference only: Marper must remain an ambiguous hypothesis, not a visible character/avatar. The first ten sprites have a separate quality audit in `incoming_sprites/AUDIT-10-SPRITES.md`.
 
 All new JPEG originals remain untouched. They are concept art, not yet production-ready sprite files. They require careful magenta-background segmentation, alpha-edge inspection, consistent canvas and foot pivot, and 96/128 px readability tests. Do not apply a naive global magenta removal. Preserve the originals and create derived PNGs only after validating the extraction.
 
