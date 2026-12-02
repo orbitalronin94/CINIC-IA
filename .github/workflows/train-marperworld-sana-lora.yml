@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - "training/marperworld_v1/sana_lora_train_manifest.jsonl"
-      - ".github/workflows/train-marperworld-sana-lora.yml"
   workflow_dispatch:
 
 permissions:
@@ -37,8 +36,6 @@ jobs:
           lscpu
           free -h
           df -h
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
-          df -h
 
       - name: Install CPU PyTorch and Sana LoRA dependencies
         run: |
@@ -46,7 +43,7 @@ jobs:
           python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           git clone --depth 1 https://github.com/huggingface/diffusers.git "$RUNNER_TEMP/diffusers"
           python -m pip install -e "$RUNNER_TEMP/diffusers"
-          python -m pip install "accelerate>=1.0.0" "transformers>=4.47.0" ftfy tensorboard Jinja2 "peft>=0.14.0" sentencepiece datasets safetensors
+          python -m pip install "accelerate>=1.0.0" "transformers>=4.49.0,<5" ftfy tensorboard Jinja2 "peft>=0.14.0" sentencepiece datasets safetensors
 
       - name: Prepare isolated 33-image style dataset
         env:
