@@ -4,6 +4,10 @@ on:
   workflow_run:
     workflows: ["MARPERWORLD — prepare frozen Sana CPU runtime"]
     types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/marperworld-pretrain-sweep-151.yml"
 
 permissions:
   contents: read
@@ -15,7 +19,7 @@ concurrency:
 
 jobs:
   generate:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -35,13 +39,25 @@ jobs:
             game/cards/MARPER-80-CARD-CATALOG-V0.1.md
             game/cards/MARPER-151-EXPANSION-081-151-V0.1.md
           sparse-checkout-cone-mode: false
+      - name: Resolve successful runtime run
+        id: runtime_run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            echo "id=${{ github.event.workflow_run.id }}" >> "$GITHUB_OUTPUT"
+          else
+            RUN_ID=$(gh api "repos/${{ github.repository }}/actions/workflows/marperworld-prepare-frozen-runtime.yml/runs?status=success&per_page=20" --jq '.workflow_runs | map(select(.conclusion == "success")) | .[0].id')
+            test -n "$RUN_ID" && test "$RUN_ID" != "null"
+            echo "id=$RUN_ID" >> "$GITHUB_OUTPUT"
+          fi
       - name: Download manifest from successful runtime preparation
         uses: actions/download-artifact@v4
         with:
           name: MARPERWORLD-FROZEN-RUNTIME-MANIFEST
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ steps.runtime_run.outputs.id }}
           path: .runtime
       - name: Install runtime manifest
         run: |
