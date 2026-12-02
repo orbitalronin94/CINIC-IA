@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "training/marper_preference_v1/manifest.json"
-DEFAULT_PAIRS = ROOT / "training/marper_preference_v1/preference_pairs.jsonl"
+DEFAULT_PAIRS = ROOT / "training/marperworld_v1/identity_preference_pairs_v1.jsonl"
 
 def main() -> int:
     parser = argparse.ArgumentParser()
