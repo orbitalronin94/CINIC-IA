@@ -166,7 +166,7 @@ def main():
    if cid and preferred and rejected and (ROOT/preferred).is_file() and (ROOT/rejected).is_file():
     preference_pairs.append({
      "pair_id":f"identity_v1_{cid}",
-     "category":"character",
+     "category":source.get("category","character"),
      "prompt_id":f"marper_card_{cid}",
      "preferred":preferred,
      "rejected":rejected,
