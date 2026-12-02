@@ -1,0 +1,19 @@
+{
+  "runtime_id": "marperworld-sana-sprint-1.6b-cpu-v1",
+  "status": "NOT_PREPARED",
+  "model_id": "Efficient-Large-Model/SANA_Sprint_1.6B_1024px_teacher_diffusers",
+  "model_revision": null,
+  "python": "3.11",
+  "pytorch": "2.8.0",
+  "torchvision": "0.23.0",
+  "requirements_file": "requirements-marperworld-runtime.txt",
+  "generation": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "resolution": "512x768",
+    "steps": 20,
+    "guidance_scale": 4.5,
+    "adapter": null,
+    "training": false
+  }
+}
