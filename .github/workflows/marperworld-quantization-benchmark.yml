@@ -22,7 +22,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [bf16, int8_dynamic]
+        include:
+          - mode: bf16
+            steps: 8
+          - mode: bf16
+            steps: 2
+          - mode: int8_dynamic
+            steps: 8
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -92,12 +98,12 @@ jobs:
           HF_HUB_OFFLINE: "1"
           TOKENIZERS_PARALLELISM: "false"
           OMP_NUM_THREADS: "4"
-        run: python scripts/benchmark_marperworld_quantization.py --mode ${{ matrix.mode }}
+        run: python scripts/benchmark_marperworld_quantization.py --mode ${{ matrix.mode }} --steps ${{ matrix.steps }}
       - name: Upload benchmark image and metrics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: MARPERWORLD-SANA-QUANTIZATION-${{ matrix.mode }}
+          name: MARPERWORLD-SANA-QUANTIZATION-${{ matrix.mode }}-${{ matrix.steps }}steps
           path: image_benchmarks/marper_quantization_benchmark/
           if-no-files-found: ignore
           retention-days: 90
