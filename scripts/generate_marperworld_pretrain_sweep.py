@@ -133,7 +133,7 @@ def main() -> None:
                 num_inference_steps=STEPS,
                 guidance_scale=GUIDANCE,
                 generator=generator,
-                max_sequence_length=128,
+                max_sequence_length=300,
             )
         filename = f"{card_id}_{re.sub(r'[^a-z0-9]+', '_', card['name'].lower()).strip('_')}_v{VARIANT:02d}.jpg"
         image_path = out_dir / filename
