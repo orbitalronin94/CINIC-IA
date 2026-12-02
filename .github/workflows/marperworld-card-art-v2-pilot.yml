@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   generate:
+    if: false # Paused: text-only Sana cannot preserve canonical character identity.
     name: "V2 composition variant ${{ matrix.block }}"
     runs-on: ubuntu-24.04
     timeout-minutes: 360
