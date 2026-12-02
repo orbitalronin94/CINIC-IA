@@ -1,7 +1,11 @@
-# MarperWorld — 151 provisional V1 selections
+# MarperWorld — archived V1 rejection set
 
-One provisional JPEG candidate for each starter card, recovered from archived V1 tournament artifacts.
+**Status: REJECTED — identity fidelity failure (2026-12-02).**
 
-IMPORTANT: technical shortlist only, NOT canon-approved or final art. Every image still needs manual review for anatomy, identity, lore fit, composition and duplicates. Never copy into cards/sprites/final without approval.
+These 151 JPEGs are retained solely for historical comparison, negative/preference evaluation and audit. They are not provisional champions, not canon-approved artwork, not positive training data and not final cards.
 
-151 numbered JPEG candidates; GALLERY_151.jpg is the contact sheet. Source runs: 46660064888 (batch 01), 46661387184 (batches 02–04).
+The V1 tournament did not preserve the recognizable identities of the user's original characters. Do not select or promote these images based on contrast, brightness, visual polish or filename similarity.
+
+Source runs: 46660064888 (batch 01), 46661387184 (batches 02–04). The numbered files and `GALLERY_151.jpg` are retained unchanged.
+
+Canonical source designs and the replacement production gate are documented in [the reference registry](../../../../training/marperworld_v1/CANONICAL-REFERENCE-REGISTRY.md) and [the identity-first reset](../../../IDENTITY-FIRST-RESET.md).
