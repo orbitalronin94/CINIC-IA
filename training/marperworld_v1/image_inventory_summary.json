@@ -1,26 +1,30 @@
 {
   "dataset_id": "MARPERWORLD-IMAGE-INVENTORY-V1",
   "status": "automated_inventory_complete_visual_review_incomplete",
-  "total_images": 1582,
+  "total_images": 1909,
   "formats": {
-    "JPEG": 120,
+    "JPEG": 447,
     "PNG": 1462
   },
   "dimensions": {
     "1024x1024": 1457,
-    "768x768": 60,
+    "768x1152": 151,
+    "1050x1260": 130,
+    "768x768": 84,
+    "1050x945": 21,
     "768x660": 20,
     "576x1540": 20,
     "768x880": 20,
     "918x515": 3,
-    "968x526": 2
+    "968x526": 2,
+    "1600x3968": 1
   },
   "groups": [
     {
       "source_group": "derived_contact_sheet",
       "category": "contact_sheet",
       "label": "derived_not_training",
-      "count": 60
+      "count": 61
     },
     {
       "source_group": "external_game_asset",
@@ -56,7 +60,7 @@
       "source_group": "legacy_root_art",
       "category": "legacy_art",
       "label": "curated_in_legacy_manifest",
-      "count": 35
+      "count": 186
     },
     {
       "source_group": "legacy_seed_tournament",
@@ -77,10 +81,16 @@
       "count": 300
     },
     {
+      "source_group": "marper_v1_rejected_identity",
+      "category": "character_or_card_art",
+      "label": "user_rejected_identity_mismatch",
+      "count": 151
+    },
+    {
       "source_group": "other_repository_image",
       "category": "unknown",
       "label": "external_reference",
-      "count": 1
+      "count": 25
     },
     {
       "source_group": "sana_sprint_1_6b",
@@ -753,6 +763,174 @@
       "paths": [
         "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-04/21_marper_fragment.png",
         "art/sprites/tournament/MARPER-SANA-SPRINT-1.6B/BLOCK-05/21_marper_fragment.png"
+      ]
+    },
+    {
+      "sha256": "9f0a889e44c8a4c27c0a2a376aa30048a580c5920055feab7a8261cdb4038939",
+      "paths": [
+        "cards/sprites/review/characters/astronomo_hereje.jpeg",
+        "training/marperworld_v1/incoming_sprites/01_personajes/astronomo_hereje.jpeg"
+      ]
+    },
+    {
+      "sha256": "f80ce0de3d5a354bb3d3fc0c25dc9ed77087ef62e2fab8ed07cafff5ab2a0d27",
+      "paths": [
+        "cards/sprites/review/characters/caballera_de_la_herejia.jpeg",
+        "training/marperworld_v1/incoming_sprites/01_personajes/caballera_de_la_herejia.jpeg"
+      ]
+    },
+    {
+      "sha256": "ed154898ac6caff0e6b52d45c63fad1ca145cc115510314c5b389902a03762ca",
+      "paths": [
+        "cards/sprites/review/characters/el_escriba_ciego.jpeg",
+        "training/marperworld_v1/incoming_sprites/01_personajes/el_escriba_ciego.jpeg"
+      ]
+    },
+    {
+      "sha256": "f8613ba8e1e2e9d5a56227246eefe80574f0f3c60f310b60c9c171acc58ce4a6",
+      "paths": [
+        "cards/sprites/review/characters/heredera_de_la_mascara.jpeg",
+        "training/marperworld_v1/incoming_sprites/01_personajes/heredera_de_la_mascara.jpeg"
+      ]
+    },
+    {
+      "sha256": "c525c4860c7cc88aa9a92afafa4049fcf7581af80aa3a1111cd957bbce378d4d",
+      "paths": [
+        "cards/sprites/review/characters/medica_del_silencio.jpeg",
+        "training/marperworld_v1/incoming_sprites/01_personajes/medica_del_silencio.jpeg"
+      ]
+    },
+    {
+      "sha256": "ef242cd17c760667c0f7810ac8eedfbcc015c1676650c9b49d081878f53c0f9e",
+      "paths": [
+        "cards/sprites/review/characters/monje_del_glosario.jpeg",
+        "training/marperworld_v1/incoming_sprites/01_personajes/monje_del_glosario.jpeg"
+      ]
+    },
+    {
+      "sha256": "5ca5b0fbfd61ff0300eb079451503dbfb2ac7adfd6cf264e681564ebbb74b216",
+      "paths": [
+        "cards/sprites/review/characters/peregrino_de_las_cenizas.jpeg",
+        "training/marperworld_v1/incoming_sprites/01_personajes/peregrino_de_las_cenizas.jpeg"
+      ]
+    },
+    {
+      "sha256": "defd38716ee476ee7e360707574fee57e1534a3559fb49d792cac124a0ea1dab",
+      "paths": [
+        "cards/sprites/review/characters/viuda_del_campanario.jpeg",
+        "training/marperworld_v1/incoming_sprites/01_personajes/viuda_del_campanario.jpeg"
+      ]
+    },
+    {
+      "sha256": "fd25a80ad349bba2739663ba77b2ca851381287d8a3ea56a3eaa96b6e86ba81b",
+      "paths": [
+        "cards/sprites/review/creatures/ciervo_de_las_cenizas.jpeg",
+        "training/marperworld_v1/incoming_sprites/02_criaturas/ciervo_de_las_cenizas.jpeg"
+      ]
+    },
+    {
+      "sha256": "54175a8424471a7df7631ac4224c857e1d04ba3ef540a9416937ebfbb3ba50aa",
+      "paths": [
+        "cards/sprites/review/creatures/devorador_de_escrituras.jpeg",
+        "training/marperworld_v1/incoming_sprites/02_criaturas/devorador_de_escrituras.jpeg"
+      ]
+    },
+    {
+      "sha256": "3fb3598b5122e12760e1eaa5a29f2a91cf496cec110e12fff830aec1216d9065",
+      "paths": [
+        "cards/sprites/review/creatures/fenrir_corrupto.jpeg",
+        "training/marperworld_v1/incoming_sprites/02_criaturas/fenrir_corrupto.jpeg"
+      ]
+    },
+    {
+      "sha256": "42f11c3d619819e9f992747ddc3d168e23c31bf04bd754ac3b0f1cbb5ea5dd7d",
+      "paths": [
+        "cards/sprites/review/creatures/gargola_del_campanario.jpeg",
+        "training/marperworld_v1/incoming_sprites/02_criaturas/gargola_del_campanario.jpeg"
+      ]
+    },
+    {
+      "sha256": "f597c3eecd8440178916106468eb00c95414c71fec3d1d09f2fac6d31f3c76c1",
+      "paths": [
+        "cards/sprites/review/creatures/gemelo_de_tinta.jpeg",
+        "training/marperworld_v1/incoming_sprites/02_criaturas/gemelo_de_tinta.jpeg"
+      ]
+    },
+    {
+      "sha256": "68c1fbd57c23aebce9f472deae50f14c0b732767256e579513d53b95d7fd1fc9",
+      "paths": [
+        "cards/sprites/review/creatures/mariposa_de_vidrio.jpeg",
+        "training/marperworld_v1/incoming_sprites/02_criaturas/mariposa_de_vidrio.jpeg"
+      ]
+    },
+    {
+      "sha256": "edf05edd9c2664a389034112ac936d94221bf4ea205358a14032205ec0b0221d",
+      "paths": [
+        "cards/sprites/review/enemies/caballero_de_la_fe_rota.jpeg",
+        "training/marperworld_v1/incoming_sprites/03_enemigos/caballero_de_la_fe_rota.jpeg"
+      ]
+    },
+    {
+      "sha256": "1b7fac349f1685c143e8d887e83a3365a7f9b8a14c194813aaed66aee31d10a9",
+      "paths": [
+        "cards/sprites/review/enemies/monja_de_las_agujas.jpeg",
+        "training/marperworld_v1/incoming_sprites/03_enemigos/monja_de_las_agujas.jpeg"
+      ]
+    },
+    {
+      "sha256": "41e0c13ccdf0be6b96701edddf261b801919f880fde0963bf669e390b908aa0e",
+      "paths": [
+        "cards/sprites/review/enemies/novicia_sin_rostro.jpeg",
+        "training/marperworld_v1/incoming_sprites/03_enemigos/novicia_sin_rostro.jpeg"
+      ]
+    },
+    {
+      "sha256": "2b98a9dd9de32df8cb887a7cb1a4d2e11985f3282e3d7b108a410a1632e5b0de",
+      "paths": [
+        "cards/sprites/review/enemies/portador_de_la_campana.jpeg",
+        "training/marperworld_v1/incoming_sprites/03_enemigos/portador_de_la_campana.jpeg"
+      ]
+    },
+    {
+      "sha256": "755473f85877ec13afbac9f36df10d9d40ace4c4a7243c1dd3f26f3328675ba6",
+      "paths": [
+        "cards/sprites/review/enemies/santo_hueco.jpeg",
+        "training/marperworld_v1/incoming_sprites/03_enemigos/santo_hueco.jpeg"
+      ]
+    },
+    {
+      "sha256": "61fa320ae2e39f925f1a5f3ee24bf9116ec41433f4fb922b185875f9dfaaf927",
+      "paths": [
+        "cards/sprites/review/enemies/soldado_de_la_abadia.jpeg",
+        "training/marperworld_v1/incoming_sprites/03_enemigos/soldado_de_la_abadia.jpeg"
+      ]
+    },
+    {
+      "sha256": "41eb7194b20bbd89b8fb6d20ec93a056a69fcdd41f1cb59fb88b838237c7b03f",
+      "paths": [
+        "cards/sprites/review/mythic_special/maat_balanzaviviente.jpeg",
+        "training/marperworld_v1/incoming_sprites/04_miticos_especiales/maat_balanzaviviente.jpeg"
+      ]
+    },
+    {
+      "sha256": "27e66208299bc35bd1e0ff7201ef8ff521ce283447500050c773a3fd8924c542",
+      "paths": [
+        "cards/sprites/review/mythic_special/marper_fragmento_del_sueno.jpeg",
+        "training/marperworld_v1/incoming_sprites/04_miticos_especiales/marper_fragmento_del_sueno.jpeg"
+      ]
+    },
+    {
+      "sha256": "fcebe1f6d945083bb735106686603e4656655a2bf466dffa4b4d5c27aa2530af",
+      "paths": [
+        "cards/sprites/review/mythic_special/orfeo_ultimo_musico.jpeg",
+        "training/marperworld_v1/incoming_sprites/04_miticos_especiales/orfeo_ultimo_musico.jpeg"
+      ]
+    },
+    {
+      "sha256": "7d6712549830c11bccd04366d4202717337cb5022dc6f2c169d275d7ffcbc977",
+      "paths": [
+        "cards/sprites/review/mythic_special/prometeo_corrupto.jpeg",
+        "training/marperworld_v1/incoming_sprites/04_miticos_especiales/prometeo_corrupto.jpeg"
       ]
     }
   ],
