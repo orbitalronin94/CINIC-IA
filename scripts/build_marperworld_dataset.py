@@ -190,7 +190,7 @@ def main():
  (OUT/"identity_positive_references.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in identity_refs),encoding="utf-8")
  summary={
  "dataset_id":"MARPERWORLD-CURATED-DATASET-V2",
- "status":"expanded_with_24_user_selected_sprite_concepts_requires_asset_cleanup_and_final_training_approval",
+ "status":"identity_aware_full_inventory_with_hard_negatives_and_draft_preference_pairs",
  "inventory_records":len(rows),"unique_sha256_assets":len(canonical),
  "exact_duplicate_extra_files":sum(1 for x in out if x["split"]=="duplicate_excluded"),
  "counts_by_label_split":[{"label":k[0],"split":k[1],"count":v} for k,v in sorted(counts.items())],
