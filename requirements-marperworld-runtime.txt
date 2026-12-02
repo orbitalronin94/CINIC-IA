@@ -1,0 +1,11 @@
+# Frozen Python runtime for unmodified Sana-Sprint 1.6B inference.
+# PyTorch CPU wheels are installed separately from the official CPU index.
+diffusers==0.35.2
+transformers==4.57.6
+huggingface_hub==0.36.2
+accelerate==1.10.1
+safetensors==0.6.2
+sentencepiece==0.2.1
+ftfy==6.3.1
+beautifulsoup4==4.14.2
+Pillow==11.3.0
