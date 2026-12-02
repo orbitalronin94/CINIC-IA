@@ -1,0 +1,57 @@
+name: MARPERWORLD — build V3 full-background prompt matrix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_marper_card_prompts_v3.py"
+      - "game/cards/MARPER-80-CARD-CATALOG-V0.1.md"
+      - "game/cards/MARPER-151-EXPANSION-081-151-V0.1.md"
+      - "image_benchmarks/marper_cards_v3/README.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marperworld-v3-prompt-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build all 151 V3 prompts and 8-card pilot
+        run: python scripts/build_marper_card_prompts_v3.py
+      - name: Validate prompt matrix and identity gates
+        run: |
+          python -m py_compile scripts/build_marper_card_prompts_v3.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("image_benchmarks/marper_cards_v3")
+          master = json.loads((root / "prompts_master.json").read_text())
+          pilot = json.loads((root / "pilot_8_reference_conditioned.json").read_text())
+          manifest = json.loads((root / "prompt_manifest.json").read_text())
+          assert len(master) == 151
+          assert [x["card_id"] for x in master] == [f"{i:03d}" for i in range(1, 152)]
+          assert all(len(x["prompt_variants"]) == 20 for x in master)
+          assert len(pilot) == 8 and all(len(x["variants"]) == 5 for x in pilot)
+          assert all(x["reference_image"] and x["generation_status"].startswith("BLOCKED") for x in pilot)
+          assert manifest["pilot_candidate_count"] == 40
+          assert manifest["generation_enabled"] is False
+          assert sum(x["reference_image"] is not None for x in master) == 23
+          assert all(x["reference_image"] is None or "incoming_sprites" in x["reference_image"] for x in master)
+          print("V3 validated: 151 cards, 3020 prompts, 8 reference cards, 40 pilot prompts; generation remains blocked.")
+          PY
+      - name: Upload V3 prompt matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPERWORLD-CARD-ART-V3-PROMPTS
+          path: image_benchmarks/marper_cards_v3/
+          retention-days: 90
