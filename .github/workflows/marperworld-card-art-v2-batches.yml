@@ -84,7 +84,6 @@ jobs:
           else:
               wanted = [x["id"].split("_", 1)[0] for x in cards]
           print("CARD_IDS=" + ",".join(wanted))
-          print(f"Validated {len(wanted)} cards in batch {batch:02d}")
           PY
           python -m py_compile scripts/build_marper_card_prompts_v2.py scripts/generate_marper_cards_v2.py scripts/review_marper_card_candidates.py
       - name: Generate this V2 candidate block
