@@ -7,7 +7,7 @@ blocks, user identity-reference JPEGs, hard negatives and unreviewed candidates
 are deliberately excluded.
 """
 from __future__ import annotations
-import argparse, hashlib, json, math, re, shutil
+import argparse, hashlib, json, math, re, shutil, urllib.request, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +32,7 @@ def humanize(path: str) -> str:
     stem = stem.replace("_", " ").replace("-", " ")
     return re.sub(r"\s+", " ", stem).strip()
 
-def load_rows():
+def load_rows(fetch_missing: bool = False):
     if not SOURCE.exists():
         raise SystemExit(f"Missing {SOURCE}; run the curation builder first.")
     rows = [json.loads(x) for x in SOURCE.read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -52,7 +52,16 @@ def load_rows():
             continue
         if h:
             seen.add(h)
-        if not (ROOT / r["path"]).is_file():
+        source_file = ROOT / r["path"]
+        if not source_file.is_file() and fetch_missing:
+            source_file.parent.mkdir(parents=True, exist_ok=True)
+            encoded = urllib.parse.quote(r["path"], safe="/")
+            url = "https://raw.githubusercontent.com/orbitalronin94/CINIC-IA/main/" + encoded
+            try:
+                urllib.request.urlretrieve(url, source_file)
+            except Exception as exc:
+                raise SystemExit(f"Could not fetch {r['path']} from repository: {exc}")
+        if not source_file.is_file():
             raise SystemExit(f"Missing source image: {r['path']}")
         unique.append(r)
     roots = sum(x["source_group"] == "legacy_root_art" for x in unique)
@@ -64,8 +73,9 @@ def load_rows():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--export-dir", type=Path, default=Path("output/marperworld_sana_lora_dataset"))
+    ap.add_argument("--fetch-missing", action="store_true", help="Download only the 33 selected source images from this repository if sparse checkout omitted them.")
     args = ap.parse_args()
-    rows = load_rows()
+    rows = load_rows(fetch_missing=args.fetch_missing)
     groups = {}
     for r in rows:
         groups.setdefault(r["source_group"], []).append(r)
