@@ -9,6 +9,7 @@ on:
       - "game/cards/MARPER-80-CARD-CATALOG-V0.1.md"
       - "game/cards/MARPER-151-EXPANSION-081-151-V0.1.md"
       - "image_benchmarks/marper_cards_v3/README.md"
+      - ".github/workflows/marperworld-card-art-v3-prompts.yml"
 
 permissions:
   contents: read
@@ -47,7 +48,13 @@ jobs:
           assert manifest["generation_enabled"] is False
           assert sum(x["reference_image"] is not None for x in master) == 23
           assert all(x["reference_image"] is None or "incoming_sprites" in x["reference_image"] for x in master)
-          print("V3 validated: 151 cards, 3020 prompts, 8 reference cards, 40 pilot prompts; generation remains blocked.")
+          assert all(x["environment"].strip() for x in master)
+          assert all("three-plane composition" in x["prompt_variants"][0]["prompt"] for x in master)
+          for card in pilot:
+              ref = Path(card["reference_image"])
+              assert ref.is_file(), f"Missing canonical reference: {ref}"
+          assert len({x["card_id"] for x in pilot}) == 8
+          print("V3 validated: 151 cards, 3020 prompts, 8 existing canonical refs, 40 pilot prompts; generation remains blocked.")
           PY
       - name: Upload V3 prompt matrix
         uses: actions/upload-artifact@v4
