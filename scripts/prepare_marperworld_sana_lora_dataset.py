@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Prepare a conservative, reproducible Sana LoRA style pilot dataset.
 
+Revision 1.1: manifests record the shared-prompt DreamBooth training mode.
+
 Only 23 manually selected legacy MarperWorld artworks and the first 10
 Sana environment concepts are included. Repeated environment tournament
 blocks, user identity-reference JPEGs, hard negatives and unreviewed candidates
