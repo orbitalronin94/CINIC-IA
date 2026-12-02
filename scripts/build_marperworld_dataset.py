@@ -150,6 +150,7 @@ def main():
  review_path=ROOT/"cards/review_manifest.json"
  v1_path=ROOT/"cards/v1_selected_manifest.csv"
  preference_pairs=[]
+ review_data={}
  if review_path.exists() and v1_path.exists():
   review_data=json.loads(review_path.read_text(encoding="utf-8"))
   with v1_path.open(encoding="utf-8",newline="") as f:
