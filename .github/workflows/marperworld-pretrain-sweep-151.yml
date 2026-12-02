@@ -1,7 +1,6 @@
 name: MARPERWORLD — pre-train base-model sweep (151 cards)
 
 on:
-  workflow_dispatch:
   workflow_run:
     workflows: ["MARPERWORLD — prepare frozen Sana CPU runtime"]
     types: [completed]
@@ -16,7 +15,7 @@ concurrency:
 
 jobs:
   generate:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.conclusion == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -31,12 +30,23 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             requirements-marperworld-runtime.txt
-            runtime_manifest.json
             scripts/build_marper_card_prompts_v3.py
             scripts/generate_marperworld_pretrain_sweep.py
             game/cards/MARPER-80-CARD-CATALOG-V0.1.md
             game/cards/MARPER-151-EXPANSION-081-151-V0.1.md
           sparse-checkout-cone-mode: false
+      - name: Download manifest from successful runtime preparation
+        uses: actions/download-artifact@v4
+        with:
+          name: MARPERWORLD-FROZEN-RUNTIME-MANIFEST
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: .runtime
+      - name: Install runtime manifest
+        run: |
+          test -s .runtime/runtime_manifest.json
+          cp .runtime/runtime_manifest.json runtime_manifest.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
