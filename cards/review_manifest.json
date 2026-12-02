@@ -211,7 +211,7 @@
       "name": "Prometeo Corrupto",
       "category": "mythic_special",
       "file": "cards/sprites/review/mythic_special/prometeo_corrupto.jpeg",
-      "source": "training/marperworld_v1/incoming_sprites/04_miticos/prometeo_corrupto.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/04_miticos_especiales/prometeo_corrupto.jpeg",
       "status": "VISUAL_REVIEW",
       "visual_notes": "This is the chained Prometheus corrupted; preserve that identity. Compare against canonical existing PrometeoCorrupto.",
       "sha256": null
@@ -221,7 +221,7 @@
       "name": "Maat, Balanza Viviente",
       "category": "mythic_special",
       "file": "cards/sprites/review/mythic_special/maat_balanzaviviente.jpeg",
-      "source": "training/marperworld_v1/incoming_sprites/04_miticos/maat_balanzaviviente.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/04_miticos_especiales/maat_balanzaviviente.jpeg",
       "status": "VISUAL_REVIEW",
       "visual_notes": "Concept has a living scale/guardian, but balance motif must be more dominant.",
       "sha256": null
@@ -231,7 +231,7 @@
       "name": "Orfeo, Último Músico",
       "category": "mythic_special",
       "file": "cards/sprites/review/mythic_special/orfeo_ultimo_musico.jpeg",
-      "source": "training/marperworld_v1/incoming_sprites/04_miticos/orfeo_ultimo_musico.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/04_miticos_especiales/orfeo_ultimo_musico.jpeg",
       "status": "VISUAL_REVIEW",
       "visual_notes": "Musician identity needs explicit lyre/music cue; do not approve from current generic mythic appearance.",
       "sha256": null
@@ -241,7 +241,7 @@
     {
       "name": "Marper — Fragmento del Sueño",
       "file": "cards/sprites/review/mythic_special/marper_fragmento_del_sueno.jpeg",
-      "source": "training/marperworld_v1/incoming_sprites/04_miticos/marper_fragmento_del_sueno.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/04_miticos_especiales/marper_fragmento_del_sueno.jpeg",
       "status": "HOLD_UNMAPPED",
       "reason": "Do not force this image into card 000: the secret Marper 000 is abstract, non-obtainable and has no visible human avatar. Revisit as a separate mythic concept only if it matches a catalog entry."
     }
