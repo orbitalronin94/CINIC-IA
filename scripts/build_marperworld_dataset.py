@@ -112,10 +112,9 @@ def main():
    else: label="review_candidate"; reason="Sana output not yet assigned to a confident class; hold out."; split="holdout"
   elif grp=="incoming_mature_sprite":
    role,quality,note=INCOMING_SPRITES.get(name,("unknown","review_required","No per-asset decision; hold out."))
-   if quality=="lore_reference_only":
-    label="lore_reference_only"; reason=note; split="excluded"; visual="manual_visual_review"
-   else:
-    label="positive_selected"; reason=note; split="train_candidate"; visual="manual_visual_review_user_positive"
+   # User originals are immutable canonical visual references, not automatic
+   # training positives. Only explicitly approved derivatives may train.
+   label="canonical_reference_only"; reason=note; split="excluded"; visual="manual_visual_review_user_reference"
   elif grp=="legacy_seed_tournament":
    label="reference_only_style_mismatch"; reason=REASONS["legacy"]; split="excluded"; visual="contact_sheet_batch_review"
   elif grp=="derived_contact_sheet":
