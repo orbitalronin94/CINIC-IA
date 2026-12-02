@@ -191,6 +191,12 @@ def main():
      "visual_notes":source.get("visual_notes","")
     })
  (OUT/"identity_positive_references.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in identity_refs),encoding="utf-8")
+ expected_mapped=review_data.get("totals",{}).get("mapped_to_catalog",len(review_data.get("candidates",[])))
+ if len(identity_refs)!=expected_mapped or len(preference_pairs)!=expected_mapped:
+  ref_ids={x.get("card_id") for x in identity_refs}
+  pair_ids={x.get("metadata",{}).get("card_id") for x in preference_pairs}
+  expected_ids={x.get("card_id") for x in review_data.get("candidates",[])}
+  raise RuntimeError(f"Identity dataset incomplete: expected={expected_mapped}, refs={len(identity_refs)}, pairs={len(preference_pairs)}, missing_refs={sorted(expected_ids-ref_ids)}, missing_pairs={sorted(expected_ids-pair_ids)}")
  summary={
  "dataset_id":"MARPERWORLD-CURATED-DATASET-V2",
  "status":"identity_aware_full_inventory_with_hard_negatives_and_draft_preference_pairs",
