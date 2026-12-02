@@ -10,7 +10,7 @@ on:
       - "scripts/prepare_marperworld_runtime.py"
 
 permissions:
-  contents: write
+  contents: read
   actions: read
 
 concurrency:
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           sparse-checkout: |
             requirements-marperworld-runtime.txt
             runtime_manifest.json
@@ -52,8 +52,6 @@ jobs:
           PY
       - name: Resolve immutable Sana model revision
         id: resolve
-        env:
-          HF_HOME: ${{ github.workspace }}/.cache/huggingface
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           from huggingface_hub import model_info
@@ -71,17 +69,6 @@ jobs:
         env:
           HF_HOME: ${{ github.workspace }}/.cache/huggingface
         run: python scripts/prepare_marperworld_runtime.py
-      - name: Commit immutable runtime manifest
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add runtime_manifest.json
-          if git diff --cached --quiet; then
-            echo "Runtime manifest unchanged"
-          else
-            git commit -m "Freeze MarperWorld Sana CPU runtime revision"
-            git push
-          fi
       - name: Upload frozen runtime manifest
         uses: actions/upload-artifact@v4
         with:
