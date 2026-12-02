@@ -2,6 +2,11 @@ name: MARPERWORLD — single pre-train Sana baseline (one prompt)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/marperworld-pretrain-one-baseline.yml"
+      - "scripts/generate_marperworld_pretrain_baseline.py"
 
 permissions:
   contents: read
