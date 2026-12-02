@@ -80,7 +80,7 @@ jobs:
             --checkpoints_total_limit=1 \
             --max_sequence_length=128 \
             --seed=20261202 \
-            --report_to="none"
+            --report_to="tensorboard"
 
       - name: Verify adapter output
         run: |
