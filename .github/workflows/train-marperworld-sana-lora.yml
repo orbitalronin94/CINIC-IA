@@ -1,0 +1,100 @@
+name: MarperWorld Sana teacher LoRA CPU pilot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "training/marperworld_v1/sana_lora_train_manifest.jsonl"
+      - ".github/workflows/train-marperworld-sana-lora.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marperworld-sana-lora-pilot
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/prepare_marperworld_sana_lora_dataset.py
+            training/marperworld_v1/train_candidates.jsonl
+            training/marperworld_v1/curated_dataset_summary.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inspect CPU and disk budget
+        run: |
+          lscpu
+          free -h
+          df -h
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
+          df -h
+
+      - name: Install CPU PyTorch and Sana LoRA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          git clone --depth 1 https://github.com/huggingface/diffusers.git "$RUNNER_TEMP/diffusers"
+          python -m pip install -e "$RUNNER_TEMP/diffusers"
+          python -m pip install "accelerate>=1.0.0" "transformers>=4.47.0" ftfy tensorboard Jinja2 "peft>=0.14.0" sentencepiece datasets safetensors
+
+      - name: Prepare isolated 33-image style dataset
+        env:
+          HF_HOME: ${{ runner.temp }}/hf
+        run: |
+          python scripts/prepare_marperworld_sana_lora_dataset.py --fetch-missing --export-dir "$RUNNER_TEMP/marperworld_sana_lora_dataset"
+          cat training/marperworld_v1/sana_lora_dataset_summary.json
+          find "$RUNNER_TEMP/marperworld_sana_lora_dataset" -type f | wc -l
+
+      - name: Train 10-step BF16 LoRA on SANA-Sprint teacher
+        env:
+          HF_HOME: ${{ runner.temp }}/hf
+          TORCH_NUM_THREADS: "4"
+          TOKENIZERS_PARALLELISM: "false"
+        run: |
+          python "$RUNNER_TEMP/diffusers/examples/dreambooth/train_dreambooth_lora_sana.py" \
+            --pretrained_model_name_or_path="Efficient-Large-Model/SANA_Sprint_1.6B_1024px_teacher_diffusers" \
+            --instance_data_dir="$RUNNER_TEMP/marperworld_sana_lora_dataset/train" \
+            --output_dir="output/marperworld_sana_teacher_lora_cpu_pilot" \
+            --mixed_precision="bf16" \
+            --instance_prompt="MarperWorld dark gothic seinen fantasy game illustration, hand-painted ink contours, charcoal black, weathered bone, aged parchment, oxidised copper, dark teal, restrained candle amber, cinematic atmospheric depth, mature serious tone" \
+            --resolution=256 \
+            --center_crop \
+            --train_batch_size=1 \
+            --gradient_accumulation_steps=1 \
+            --gradient_checkpointing \
+            --rank=4 \
+            --lora_alpha=4 \
+            --learning_rate=5e-5 \
+            --lr_scheduler="constant" \
+            --lr_warmup_steps=0 \
+            --max_train_steps=10 \
+            --checkpointing_steps=10 \
+            --checkpoints_total_limit=1 \
+            --max_sequence_length=128 \
+            --seed=20261202 \
+            --report_to="none"
+
+      - name: Verify adapter output
+        run: |
+          find output/marperworld_sana_teacher_lora_cpu_pilot -maxdepth 2 -type f -printf "%p %s bytes\\n"
+          test -s output/marperworld_sana_teacher_lora_cpu_pilot/pytorch_lora_weights.safetensors
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-sana-teacher-lora-cpu-pilot
+          path: |
+            output/marperworld_sana_teacher_lora_cpu_pilot/
+            training/marperworld_v1/sana_lora_dataset_summary.json
+          if-no-files-found: error
+          retention-days: 30
