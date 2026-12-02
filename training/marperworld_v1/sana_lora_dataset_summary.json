@@ -1,0 +1,16 @@
+{
+  "dataset_id": "MARPERWORLD-SANA-LORA-STYLE-PILOT-V1",
+  "status": "prepared_not_trained",
+  "base_family": "SANA-Sprint 1.6B teacher-compatible SanaTransformer",
+  "source_count": 33,
+  "train_count": 26,
+  "validation_count": 7,
+  "legacy_root_art": 23,
+  "unique_sana_environment_block01": 10,
+  "identity_reference_images_excluded": 23,
+  "v1_hard_negatives_excluded": 151,
+  "repeated_sana_tournament_blocks_excluded": true,
+  "validation_grouped_by_source_family": true,
+  "export_dir": "/home/runner/work/_temp/marperworld_sana_lora_dataset",
+  "training_note": "Style-only pilot. Identity references need background cleanup and separate identity-conditioned training; negatives are evaluation/preference-only."
+}
