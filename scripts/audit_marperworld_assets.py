@@ -9,6 +9,13 @@ ROOT=Path(__file__).resolve().parents[1]
 EXTS={".png",".jpg",".jpeg",".webp",".gif",".bmp",".tif",".tiff"}
 OLD=ROOT/"training/marper_preference_v1/manifest.json"
 def classify(s):
+ if s.startswith("cards/sprites/review/v1_selected/"):
+  if Path(s).name=="GALLERY_151.jpg": return "derived_contact_sheet","contact_sheet","derived_not_training"
+  if Path(s).suffix.lower() in {".jpg",".jpeg"}: return "marper_v1_rejected_identity","character_or_card_art","user_rejected_identity_mismatch"
+  return "derived_contact_sheet","documentation","not_training"
+ if s.startswith("cards/sprites/review/v2/"):
+  if Path(s).suffix.lower() in {".jpg",".jpeg",".png",".webp"}: return "marper_v2_generated","generated_asset","unreviewed"
+  return "derived_contact_sheet","documentation","not_training"
  if s.startswith("training/marperworld_v1/incoming_sprites/"):
   if "/01_personajes/" in s: return "incoming_mature_sprite","character","user_positive_candidate"
   if "/02_criaturas/" in s: return "incoming_mature_sprite","creature","user_positive_candidate"
