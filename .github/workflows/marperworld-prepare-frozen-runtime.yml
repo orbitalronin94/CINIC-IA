@@ -8,6 +8,7 @@ on:
       - ".github/workflows/marperworld-prepare-frozen-runtime.yml"
       - "requirements-marperworld-runtime.txt"
       - "scripts/prepare_marperworld_runtime.py"
+      - ".github/workflows/marperworld-pretrain-sweep-151.yml"
 
 permissions:
   contents: read
