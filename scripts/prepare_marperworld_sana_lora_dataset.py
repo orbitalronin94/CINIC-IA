@@ -27,10 +27,10 @@ STYLE = (
 
 def humanize(path: str) -> str:
     stem = Path(path).stem
-    stem = re.sub(r"^\\d+_", "", stem)
+    stem = re.sub(r"^\d+_", "", stem)
     stem = re.sub(r"(?<=[a-záéíóúñ])(?=[A-ZÁÉÍÓÚÑ])", " ", stem)
     stem = stem.replace("_", " ").replace("-", " ")
-    return re.sub(r"\\s+", " ", stem).strip()
+    return re.sub(r"\s+", " ", stem).strip()
 
 def load_rows():
     if not SOURCE.exists():
@@ -98,10 +98,10 @@ def main():
         suffix = Path(path).suffix.lower()
         target = target_dir / f"{r['asset_id']}{suffix}"
         shutil.copy2(ROOT / path, target)
-        target.with_suffix(".txt").write_text(caption + "\\n", encoding="utf-8")
+        target.with_suffix(".txt").write_text(caption + "\n", encoding="utf-8")
 
     def write_jsonl(path, items):
-        path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\\n" for x in items), encoding="utf-8")
+        path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in items), encoding="utf-8")
     write_jsonl(OUT_TRAIN, train)
     write_jsonl(OUT_VAL, val)
     summary = {
@@ -118,7 +118,7 @@ def main():
         "export_dir": str(export),
         "training_note": "Style-only pilot. Identity references need background cleanup and separate identity-conditioned training; negatives are evaluation/preference-only."
     }
-    OUT_SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT_SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
 
 if __name__ == "__main__":
