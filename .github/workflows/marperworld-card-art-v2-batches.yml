@@ -1,0 +1,119 @@
+name: MARPERWORLD — V2 card improvement batches (151)
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "Catalog batch: 01=cards 001-047, 02=048-094, 03=095-141, 04=142-151"
+        required: true
+        default: "01"
+        type: choice
+        options: ["01", "02", "03", "04"]
+      block:
+        description: "Composition variant (01-20). Reuse the same block number to reproduce."
+        required: true
+        default: "01"
+        type: choice
+        options: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+      card_ids:
+        description: "Optional comma-separated IDs (e.g. 001,013,020). Empty = every card in the selected batch."
+        required: false
+        default: ""
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "game/cards/.trigger-marperworld-v2-batch"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marperworld-v2-batch-${{ inputs.batch || '01' }}-${{ inputs.block || '01' }}
+  cancel-in-progress: false
+
+jobs:
+  generate-and-review:
+    name: "V2 batch ${{ inputs.batch || '01' }} — composition ${{ inputs.block || '01' }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+      MODEL_REVISION: "main"
+      BATCH: ${{ inputs.batch || '01' }}
+      BLOCK: ${{ inputs.block || '01' }}
+      CARD_IDS_INPUT: ${{ inputs.card_ids || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+      - name: Build deterministic 151-card V2 prompt matrix
+        run: python scripts/build_marper_card_prompts_v2.py
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+      - name: Install inference dependencies
+        run: |
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+      - name: Validate catalog and resolve card IDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json, os
+          from pathlib import Path
+          batch = int(os.environ["BATCH"])
+          cards = json.loads(Path(f"image_benchmarks/marper_cards_v2/prompts_batch_{batch:02d}.json").read_text())
+          assert cards, f"Empty prompt batch {batch}"
+          ids = os.environ.get("CARD_IDS_INPUT", "").strip()
+          if ids:
+              wanted = [x.strip().zfill(3) for x in ids.split(",") if x.strip()]
+              available = {x["id"].split("_", 1)[0] for x in cards}
+              missing = sorted(set(wanted) - available)
+              assert not missing, f"IDs not in batch {batch}: {missing}"
+          else:
+              wanted = [x["id"].split("_", 1)[0] for x in cards]
+          print("CARD_IDS=" + ",".join(wanted))
+          print(f"Validated {len(wanted)} cards in batch {batch:02d}")
+          PY
+          python -m py_compile scripts/build_marper_card_prompts_v2.py scripts/generate_marper_cards_v2.py scripts/review_marper_card_candidates.py
+      - name: Generate this V2 candidate block
+        run: |
+          python scripts/generate_marper_cards_v2.py \
+            --batch "$((10#$BATCH))" \
+            --block "$((10#$BLOCK))" \
+            --card-ids "$CARD_IDS" \
+            --steps 2
+      - name: Build contact sheets and technical audit
+        if: always()
+        run: |
+          python -m pip install Pillow
+          mkdir -p candidates
+          cp -a output/marper_cards_v2/pilot/batch_*/block_* candidates/ 2>/dev/null || true
+          if find candidates -name manifest.json -print -quit | grep -q .; then
+            python scripts/review_marper_card_candidates.py --input candidates --out output/v2_batch_review
+          else
+            echo "No generated manifest; generation failed before producing candidates."
+          fi
+      - name: Upload candidate images, manifests and review sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MARPERWORLD-V2-BATCH-${{ inputs.batch || '01' }}-BLOCK-${{ inputs.block || '01' }}
+          path: |
+            output/marper_cards_v2/pilot/batch_*/block_*/
+            output/v2_batch_review/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 0
