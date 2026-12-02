@@ -34,6 +34,7 @@ concurrency:
 
 jobs:
   generate-and-review:
+    if: false # Paused: text-only Sana cannot preserve canonical character identity.
     name: "V2 batch ${{ inputs.batch || '01' }} — composition ${{ inputs.block || '01' }}"
     runs-on: ubuntu-24.04
     timeout-minutes: 360
