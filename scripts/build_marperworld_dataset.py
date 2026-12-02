@@ -6,7 +6,7 @@ images and external game references are not silently promoted to positives.
 """
 from pathlib import Path
 from collections import Counter, defaultdict
-import hashlib, json
+import hashlib, json, csv
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/"training/marperworld_v1"
@@ -110,6 +110,10 @@ def main():
    elif name in SANA_NEG: label="negative_candidate"; reason=REASONS["sana_neg"]; split="negative_only"; visual="manual_contact_sheet_review"
    elif name in SANA_REVIEW: label="review_candidate"; reason=REASONS["sana_review"]; split="holdout"; visual="manual_contact_sheet_review"
    else: label="review_candidate"; reason="Sana output not yet assigned to a confident class; hold out."; split="holdout"
+  elif grp=="marper_v1_rejected_identity":
+   label="negative_selected"; reason="User explicitly rejected the complete 151-image V1 shortlist for failing to resemble the original MarperWorld character designs. Use as hard-negative identity-fidelity/evaluation material only; not as ordinary diffusion positives."; split="negative_only"; visual="user_rejected_identity_mismatch"
+  elif grp=="marper_v2_generated":
+   label="review_candidate"; reason="Text-only V2 generation; not yet individually reviewed. Preserve provenance and hold out until reviewed."; split="holdout"; visual="pending_manual_review"
   elif grp=="incoming_mature_sprite":
    role,quality,note=INCOMING_SPRITES.get(name,("unknown","review_required","No per-asset decision; hold out."))
    # User originals are immutable canonical visual references, not automatic
@@ -141,15 +145,42 @@ def main():
  write("curation_manifest.jsonl",out); write("train_candidates.jsonl",train)
  write("negative_and_rejects.jsonl",neg); write("review_queue.jsonl",review)
  write("excluded_and_duplicates.jsonl",excluded)
+ # Build identity preference drafts only where a user source reference and a rejected
+ # V1 output share the same catalogue identity. They remain drafts, never auto-trained.
+ review_path=ROOT/"cards/review_manifest.json"
+ v1_path=ROOT/"cards/v1_selected_manifest.csv"
+ preference_pairs=[]
+ if review_path.exists() and v1_path.exists():
+  review_data=json.loads(review_path.read_text(encoding="utf-8"))
+  with v1_path.open(encoding="utf-8",newline="") as f:
+   v1_rows={row["card_id"]:row for row in csv.DictReader(f)}
+  for source in review_data.get("candidates",[]):
+   cid=source.get("card_id")
+   selected=v1_rows.get(cid,{})
+   preferred=source.get("source")
+   rejected=selected.get("v1_selected_jpeg")
+   if cid and preferred and rejected and (ROOT/preferred).is_file() and (ROOT/rejected).is_file():
+    preference_pairs.append({
+     "pair_id":f"identity_v1_{cid}",
+     "category":"character",
+     "prompt_id":f"marper_card_{cid}",
+     "preferred":preferred,
+     "rejected":rejected,
+     "human_rationale":"Draft identity-fidelity comparison. The user explicitly rejected the V1 shortlist because these generated depictions did not resemble the original character designs. The original source is the identity reference; the V1 image is the rejected output. This is a draft comparison, not a claim that the source is a finished card illustration.",
+     "reviewer":"user_feedback",
+     "status":"draft",
+     "metadata":{"preferred_model":"user_original_reference","rejected_model":"Sana Sprint 1.6B text-only V1 tournament","seed":None,"guidance_scale":None,"steps":None,"resolution":None,"comparison_type":"identity_reference_vs_rejected_generation","card_id":cid,"individual_pair_review":"pending"}
+    })
+ (OUT/"identity_preference_pairs_v1.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False)+"\\n" for x in preference_pairs),encoding="utf-8")
  summary={
  "dataset_id":"MARPERWORLD-CURATED-DATASET-V2",
  "status":"expanded_with_24_user_selected_sprite_concepts_requires_asset_cleanup_and_final_training_approval",
  "inventory_records":len(rows),"unique_sha256_assets":len(canonical),
  "exact_duplicate_extra_files":sum(1 for x in out if x["split"]=="duplicate_excluded"),
  "counts_by_label_split":[{"label":k[0],"split":k[1],"count":v} for k,v in sorted(counts.items())],
- "training_candidate_files":len(train),"negative_reject_files":len(neg),"holdout_review_files":len(review),
- "training_policy":"Only positive_selected files are candidate positives. The 23 user-selected incoming sprites are positive concept candidates, not production-ready sprite files; Marper fragment is lore-reference-only and excluded from positive training. Sana environment concepts remain environment candidates. Exact duplicates are excluded. Negative examples are not mixed into ordinary positive training. Legacy seed tournament images and external references are excluded.",
- "limitations":"Incoming sprites have a visual concept review, but still require chroma-key/alpha edge cleanup, normalized canvas and pivot, 96/128 px readability tests, perceptual near-duplicate review, caption verification and final per-file approval before training. No fine-tuning is authorized by this manifest."
+ "training_candidate_files":len(train),"negative_reject_files":len(neg),"v1_identity_reject_files":sum(1 for x in neg if x["source_group"]=="marper_v1_rejected_identity"),"holdout_review_files":len(review),"identity_preference_draft_pairs":len(preference_pairs),
+ "training_policy":"Positive candidates, canonical references, hard negatives, preference drafts and holdouts are separate. The 151 user-rejected V1 images are hard negatives/evaluation-only and never positive diffusion examples. 23 original user sprites are immutable identity references; they may serve as preferred sides in draft identity pairs but are not automatically finished-art positives. Text-only V2 outputs remain holdouts until individually reviewed. Negative examples are never mixed into ordinary positive diffusion training. Exact duplicates are excluded.",
+ "limitations":"The identity pairs are draft comparisons derived from explicit user-level rejection of the V1 shortlist; each pair still needs individual review before preference training. Incoming sprites need alpha/background cleanup, normalized canvas and pivot, 96/128 px readability tests, near-duplicate review, accurate captions and final approval. Small-data fine-tuning must be a low-step pilot with a fixed holdout and identity prompts; this manifest alone does not authorize or start weight updates."
  }
  (OUT/"curated_dataset_summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(summary,ensure_ascii=False))
