@@ -38,7 +38,7 @@ jobs:
         run: python scripts/build_marperworld_dataset.py
       - name: Validate generated manifests and preference pairs
         run: |
-          python -m py_compile scripts/audit_marperworld_assets.py scripts/build_marperworld_dataset.py scripts/audit_marper_preference_dataset.py
+          python -m py_compile scripts/audit_marperworld_assets.py scripts/build_marperworld_dataset.py scripts/audit_marper_preference_dataset.py scripts/prepare_marperworld_sana_lora_dataset.py
           python scripts/audit_marper_preference_dataset.py
           python scripts/prepare_marperworld_sana_lora_dataset.py --export-dir "$RUNNER_TEMP/marperworld_sana_lora_dataset"
       - name: Commit dataset
