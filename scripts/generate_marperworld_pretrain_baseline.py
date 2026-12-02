@@ -40,12 +40,12 @@ prompt = record["prompt"]
 # Remove the explicit image-conditioning gate for this baseline only. This run
 # tests the base model's text-to-image style response, not preservation of identity.
 prompt, removed = re.subn(
-    r"IDENTITY LOCK: use the supplied canonical source image as an actual visual conditioning reference\\. "
+    r"IDENTITY LOCK: use the supplied canonical source image as an actual visual conditioning reference\. "
     r"Preserve its recognisable face/head, silhouette, body proportions, anatomy, costume, materials, "
-    r"signature props, palette and exact pure/corrupt state\\. The reference controls character design; "
-    r"the written lore and environment control staging and background\\. Change the scene, not the identity\\. "
+    r"signature props, palette and exact pure/corrupt state\. The reference controls character design; "
+    r"the written lore and environment control staging and background\. Change the scene, not the identity\. "
     r"If the generation system cannot ingest this source image, abort this card rather than falling back "
-    r"to text-only generation\\.",
+    r"to text-only generation\.",
     "BASELINE LIMITATION: this is text-only pre-training baseline generation. No reference image is supplied; "
     "character identity preservation is not being tested and this output is not eligible for approval.",
     prompt,
@@ -98,5 +98,5 @@ metadata = {
     "image": image_path.as_posix(),
     "approval": "NOT_REVIEWED_NOT_FINAL_NOT_A_POSITIVE_TRAINING_EXAMPLE",
 }
-(OUT / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+(OUT / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"image": str(image_path), "metadata": str(OUT / "metadata.json"), "status": metadata["status"]}, ensure_ascii=False))
