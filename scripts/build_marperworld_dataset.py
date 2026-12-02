@@ -171,14 +171,29 @@ def main():
      "status":"draft",
      "metadata":{"preferred_model":"user_original_reference","rejected_model":"Sana Sprint 1.6B text-only V1 tournament","seed":None,"guidance_scale":None,"steps":None,"resolution":None,"comparison_type":"identity_reference_vs_rejected_generation","card_id":cid,"individual_pair_review":"pending"}
     })
- (OUT/"identity_preference_pairs_v1.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False)+"\\n" for x in preference_pairs),encoding="utf-8")
+ (OUT/"identity_preference_pairs_v1.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in preference_pairs),encoding="utf-8")
+ # Keep user-authored character references in their own identity-positive split.
+ # They are not finished card art and are not mixed with style/environment targets.
+ identity_refs=[]
+ if review_path.exists():
+  for source in review_data.get("candidates",[]):
+   if source.get("source") and (ROOT/source["source"]).is_file():
+    identity_refs.append({
+     "asset_id":f"identity_{source['card_id']}",
+     "card_id":source["card_id"],"name":source["name"],
+     "path":source["source"],"category":source.get("category","character"),
+     "caption":f"MarperWorld canonical character identity reference: {source['name']}. Preserve the exact recognizable source design, silhouette, face, anatomy, clothing, materials and signature props. This is a character identity reference, not a finished environmental card illustration.",
+     "source":"user_original_design","status":"identity_positive_reference_requires_background_preprocessing",
+     "visual_notes":source.get("visual_notes","")
+    })
+ (OUT/"identity_positive_references.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False)+"\n" for x in identity_refs),encoding="utf-8")
  summary={
  "dataset_id":"MARPERWORLD-CURATED-DATASET-V2",
  "status":"expanded_with_24_user_selected_sprite_concepts_requires_asset_cleanup_and_final_training_approval",
  "inventory_records":len(rows),"unique_sha256_assets":len(canonical),
  "exact_duplicate_extra_files":sum(1 for x in out if x["split"]=="duplicate_excluded"),
  "counts_by_label_split":[{"label":k[0],"split":k[1],"count":v} for k,v in sorted(counts.items())],
- "training_candidate_files":len(train),"negative_reject_files":len(neg),"v1_identity_reject_files":sum(1 for x in neg if x["source_group"]=="marper_v1_rejected_identity"),"holdout_review_files":len(review),"identity_preference_draft_pairs":len(preference_pairs),
+ "training_candidate_files":len(train),"negative_reject_files":len(neg),"v1_identity_reject_files":sum(1 for x in neg if x["source_group"]=="marper_v1_rejected_identity"),"holdout_review_files":len(review),"identity_preference_draft_pairs":len(preference_pairs),"identity_positive_reference_files":len(identity_refs),
  "training_policy":"Positive candidates, canonical references, hard negatives, preference drafts and holdouts are separate. The 151 user-rejected V1 images are hard negatives/evaluation-only and never positive diffusion examples. 23 original user sprites are immutable identity references; they may serve as preferred sides in draft identity pairs but are not automatically finished-art positives. Text-only V2 outputs remain holdouts until individually reviewed. Negative examples are never mixed into ordinary positive diffusion training. Exact duplicates are excluded.",
  "limitations":"The identity pairs are draft comparisons derived from explicit user-level rejection of the V1 shortlist; each pair still needs individual review before preference training. Incoming sprites need alpha/background cleanup, normalized canvas and pivot, 96/128 px readability tests, near-duplicate review, accurate captions and final approval. Small-data fine-tuning must be a low-step pilot with a fixed holdout and identity prompts; this manifest alone does not authorize or start weight updates."
  }
