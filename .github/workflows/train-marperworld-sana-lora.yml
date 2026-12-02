@@ -41,7 +41,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          git clone --depth 1 https://github.com/huggingface/diffusers.git "$RUNNER_TEMP/diffusers"
+          git init "$RUNNER_TEMP/diffusers"
+          git -C "$RUNNER_TEMP/diffusers" remote add origin https://github.com/huggingface/diffusers.git
+          git -C "$RUNNER_TEMP/diffusers" fetch --depth 1 origin facc812ea3c686f9a3d5d0503a4650d3ed0ff432
+          git -C "$RUNNER_TEMP/diffusers" checkout FETCH_HEAD
           python -m pip install -e "$RUNNER_TEMP/diffusers"
           python -m pip install "accelerate>=1.0.0" "transformers>=4.49.0,<5" ftfy tensorboard Jinja2 "peft>=0.14.0" sentencepiece datasets safetensors
 
