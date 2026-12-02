@@ -93,5 +93,8 @@ jobs:
           path: |
             output/marperworld_sana_teacher_lora_cpu_pilot/
             training/marperworld_v1/sana_lora_dataset_summary.json
+            training/marperworld_v1/sana_lora_train_manifest.jsonl
+            training/marperworld_v1/sana_lora_validation_manifest.jsonl
+            ${{ runner.temp }}/marperworld_sana_lora_dataset/validation/
           if-no-files-found: error
           retention-days: 30
