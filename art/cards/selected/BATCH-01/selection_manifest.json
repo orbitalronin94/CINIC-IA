@@ -1,0 +1,278 @@
+{
+  "dataset": "MARPERWORLD-151",
+  "review_batch": "BATCH-01",
+  "review_method": "manual visual review of all 47 contact sheets; each sheet compares up to 20 tournament blocks",
+  "status": "provisional_visual_shortlist",
+  "note": "The contact sheets are review composites, not source artwork. Selected source images must be extracted from the corresponding GitHub Actions artifacts before being copied into this folder. No card is marked final until source image extraction and full-resolution inspection.",
+  "selection_criteria": [
+    "subject matches card name and lore brief",
+    "readable silhouette at card size",
+    "strong composition and focal hierarchy",
+    "coherent dark gothic MarperWorld palette",
+    "no prominent malformed generated lettering",
+    "distinct visual identity within the 151-card set"
+  ],
+  "selected": [
+    {
+      "id": "001_el_escriba_ciego",
+      "name": "El Escriba Ciego",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Strong lone-character silhouette, readable profile, coherent magenta/cyan city framing."
+    },
+    {
+      "id": "003_caballera_de_la_herejia",
+      "name": "Caballera de la Herejía",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Clear two-character composition and atmospheric ruined street; useful narrative scene."
+    },
+    {
+      "id": "007_astronomo_hereje",
+      "name": "Astrónomo Hereje",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Distinct full-body silhouette, moon/arch framing and strong palette."
+    },
+    {
+      "id": "008_heredera_de_la_mascara",
+      "name": "Heredera de la Máscara",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Centered full-body figure, strong frame and readable identity."
+    },
+    {
+      "id": "014_el_monje_de_la_segunda_version",
+      "name": "El Monje de la Segunda Versión",
+      "category": "escena/personaje",
+      "winner_block": 1,
+      "reason": "Two figures walking into a burning city; strong narrative ambiguity."
+    },
+    {
+      "id": "015_la_costurera_de_nombres",
+      "name": "La Costurera de Nombres",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Strong profile portrait and halo-like disc; distinctive character card."
+    },
+    {
+      "id": "017_gargola_del_campanario",
+      "name": "Gárgola del Campanario",
+      "category": "criatura",
+      "winner_block": 1,
+      "reason": "Readable creature silhouette against monumental architecture."
+    },
+    {
+      "id": "018_fenrir_corrupto",
+      "name": "Fenrir Corrupto",
+      "category": "criatura",
+      "winner_block": 1,
+      "reason": "Strong beast silhouette and scale contrast."
+    },
+    {
+      "id": "020_ciervo_de_las_cenizas",
+      "name": "Ciervo de las Cenizas",
+      "category": "criatura",
+      "winner_block": 1,
+      "reason": "Distinct antlered creature design, close framing and striking eye."
+    },
+    {
+      "id": "021_mariposa_de_vidrio",
+      "name": "Mariposa de Vidrio",
+      "category": "criatura",
+      "winner_block": 1,
+      "reason": "Excellent wing silhouette and clear creature read."
+    },
+    {
+      "id": "026_caballo_sin_llegada",
+      "name": "Caballo sin Llegada",
+      "category": "criatura",
+      "winner_block": 1,
+      "reason": "Horse is visibly present; strong atmospheric mount silhouette."
+    },
+    {
+      "id": "028_polilla_de_las_confesiones",
+      "name": "Polilla de las Confesiones",
+      "category": "criatura/personaje",
+      "winner_block": 1,
+      "reason": "Distinct insectoid/armoured humanoid silhouette; strong red focal eye."
+    },
+    {
+      "id": "034_caballero_de_la_fe_rota",
+      "name": "Caballero de la Fe Rota",
+      "category": "personaje/escena",
+      "winner_block": 1,
+      "reason": "Strong central figure and dramatic corridor lighting."
+    },
+    {
+      "id": "037_el_juez_de_las_cenizas",
+      "name": "El Juez de las Cenizas",
+      "category": "escena/personaje",
+      "winner_block": 1,
+      "reason": "Two figures and towering city create a readable judgment/encounter scene."
+    },
+    {
+      "id": "038_la_guardia_del_umbral",
+      "name": "La Guardia del Umbral",
+      "category": "escena/personaje",
+      "winner_block": 1,
+      "reason": "Multiple silhouettes and strong depth; good encounter card."
+    },
+    {
+      "id": "039_el_sacerdote_de_la_version_unica",
+      "name": "El Sacerdote de la Versión Única",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Clear side-profile portrait, ominous halo and restrained palette."
+    },
+    {
+      "id": "040_la_reina_de_las_paginas_mojadas",
+      "name": "La Reina de las Páginas Mojadas",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Full-body dark figure with strong red backlight and readable weapon/staff."
+    },
+    {
+      "id": "041_el_heraldo_del_ragnarok",
+      "name": "El Heraldo del Ragnarök",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Powerful frontal silhouette, glowing eyes and restrained high contrast."
+    },
+    {
+      "id": "042_la_boca_del_glaciar",
+      "name": "La Boca del Glaciar",
+      "category": "escena",
+      "winner_block": 1,
+      "reason": "Strong two-scale composition and cold monumental environment."
+    },
+    {
+      "id": "043_prometeo_corrupto",
+      "name": "Prometeo Corrupto",
+      "category": "personaje/escena",
+      "winner_block": 1,
+      "reason": "Keep as the established canon character; this batch depicts a solitary figure in the city, not a new identity."
+    },
+    {
+      "id": "045_maat_balanza_viviente",
+      "name": "Maat, Balanza Viviente",
+      "category": "mitico_especial",
+      "winner_block": 1,
+      "reason": "Central monumental figure, strong solar disc and distinct mythic framing."
+    },
+    {
+      "id": "046_orfeo_ultimo_musico",
+      "name": "Orfeo, Último Músico",
+      "category": "personaje",
+      "winner_block": 1,
+      "reason": "Strong solitary character silhouette and atmospheric framing; instrument detail is not visible, so retain as provisional."
+    },
+    {
+      "id": "047_izanagi_e_izanami_la_partida",
+      "name": "Izanagi e Izanami: La Partida",
+      "category": "mitico_especial",
+      "winner_block": 1,
+      "reason": "Two figures and strong separation/composition support the paired mythic card."
+    }
+  ],
+  "reserve": [
+    {
+      "id": "002_monje_del_glosario",
+      "reason": "Two silhouettes are attractive but the individual identity is not yet legible."
+    },
+    {
+      "id": "004_peregrino_de_las_cenizas",
+      "reason": "Atmospheric environment card; protagonist too small for a character card."
+    },
+    {
+      "id": "006_viuda_del_campanario",
+      "reason": "Strong tower environment, but no visible character."
+    },
+    {
+      "id": "009_la_glosadora_de_sal",
+      "reason": "Good environment palette, but no clear character or salt/gloss motif."
+    },
+    {
+      "id": "010_el_cartografo_de_parpados",
+      "reason": "Strong city scene, but the title-specific subject is not visible."
+    },
+    {
+      "id": "011_la_testigo_sin_sombra",
+      "reason": "Two figures and a vehicle-like object; identity and shadow motif unclear."
+    },
+    {
+      "id": "012_el_campanero_que_no_existe",
+      "reason": "Strong armoured portrait, but no bell or clear campanero cue."
+    },
+    {
+      "id": "016_el_ultimo_copista",
+      "reason": "Good lone figure and architecture, but too generic beside stronger character cards."
+    },
+    {
+      "id": "022_gemelo_de_tinta",
+      "reason": "Atmospheric solitary figure; twin/ink concept not visually explicit."
+    },
+    {
+      "id": "044_prometeo_liberado",
+      "reason": "Strong mythic silhouette, but scene reads more as an environment/monument than a distinct Prometheus depiction."
+    }
+  ],
+  "excluded_provisional": [
+    {
+      "id": "005_medica_del_silencio",
+      "reason": "Environment only; no visible medic."
+    },
+    {
+      "id": "013_la_nina_de_las_velas",
+      "reason": "Prominent malformed text blocks inside the card art."
+    },
+    {
+      "id": "019_devorador_de_escrituras",
+      "reason": "Environment-only composition; no devourer visible."
+    },
+    {
+      "id": "023_perro_de_las_puertas_cerradas",
+      "reason": "No dog visible; the image is an environment."
+    },
+    {
+      "id": "024_ciempies_de_los_registros",
+      "reason": "No centipede visible; the image is an environment."
+    },
+    {
+      "id": "025_lechuza_de_la_luna_ausente",
+      "reason": "Image reads as a horned humanoid portrait, not an owl."
+    },
+    {
+      "id": "027_serpiente_de_los_dos_rios",
+      "reason": "No serpent visible; figures and floating spheres dominate."
+    },
+    {
+      "id": "029_pez_del_cielo_interior",
+      "reason": "No fish visible; lone human silhouette dominates."
+    },
+    {
+      "id": "030_cuervo_de_la_ultima_glosa",
+      "reason": "No raven visible; environment-only composition."
+    },
+    {
+      "id": "031_santo_hueco",
+      "reason": "Environment-only image; no saint/character visible."
+    },
+    {
+      "id": "032_novicia_sin_rostro",
+      "reason": "Prominent malformed generated lettering."
+    },
+    {
+      "id": "033_portador_de_la_campana",
+      "reason": "No bell carrier or bell visible."
+    },
+    {
+      "id": "035_monja_de_las_agujas",
+      "reason": "No nun or needle motif visible; environment-only."
+    },
+    {
+      "id": "036_soldado_de_la_abadia",
+      "reason": "No soldier visible; environment-only."
+    }
+  ]
+}
