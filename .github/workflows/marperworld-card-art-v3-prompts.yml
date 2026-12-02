@@ -24,6 +24,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            game/cards/MARPER-80-CARD-CATALOG-V0.1.md
+            game/cards/MARPER-151-EXPANSION-081-151-V0.1.md
+            training/marperworld_v1/incoming_sprites
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
