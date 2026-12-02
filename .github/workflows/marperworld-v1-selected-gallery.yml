@@ -1,0 +1,41 @@
+name: MARPERWORLD — Assemble provisional 151-card V1 gallery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".trigger-marperworld-v1-gallery"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: marperworld-v1-gallery
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install gallery dependency
+        run: python -m pip install Pillow
+      - name: Recover chosen JPEGs from original tournament artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/assemble_marper_v1_selected_gallery.py
+      - name: Commit all 151 JPEGs and contact sheet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cards/sprites/review/v1_selected cards/v1_selected_manifest.csv
+          git commit -m "Assemble provisional V1 gallery for all 151 MarperWorld cards"
+          git push
