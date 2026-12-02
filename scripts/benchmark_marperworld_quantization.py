@@ -35,23 +35,22 @@ def build_prompt() -> tuple[str, str]:
     cards = builder.parse_catalog(builder.CATALOGS[0]) + builder.parse_catalog(builder.CATALOGS[1])
     cards.sort(key=lambda c: c["number"])
     card = next(c for c in cards if c["number"] == 1)
-    record = builder.make_prompt(card, 1)
-    prompt = record["prompt"]
+    prompt = builder.make_prompt(card, 1)["prompt"]
     import re
     prompt, n_identity = re.subn(
-        r"IDENTITY LOCK: use the supplied canonical source image as an actual visual conditioning reference\\. "
+        r"IDENTITY LOCK: use the supplied canonical source image as an actual visual conditioning reference\. "
         r"Preserve its recognisable face/head, silhouette, body proportions, anatomy, costume, materials, "
-        r"signature props, palette and exact pure/corrupt state\\. The reference controls character design; "
-        r"the written lore and environment control staging and background\\. Change the scene, not the identity\\. "
+        r"signature props, palette and exact pure/corrupt state\. The reference controls character design; "
+        r"the written lore and environment control staging and background\. Change the scene, not the identity\. "
         r"If the generation system cannot ingest this source image, abort this card rather than falling back "
-        r"to text-only generation\\.",
+        r"to text-only generation\.",
         "BASE-MODEL BENCHMARK: no reference image is supplied; this is an exploratory text-only candidate, "
         "not canonical or approved card art.",
         prompt, count=1)
     prompt, n_design = re.subn(
-        r"DESIGN STATUS: no canonical user-approved image is registered for this card\\. This prompt is a "
+        r"DESIGN STATUS: no canonical user-approved image is registered for this card\. This prompt is a "
         r"visual development brief only; do not generate or approve final character art until a design sheet "
-        r"is approved and registered\\.",
+        r"is approved and registered\.",
         "BASE-MODEL BENCHMARK: generate an exploratory text-only concept, not final or approved art.",
         prompt, count=1)
     if n_identity + n_design != 1:
@@ -114,7 +113,6 @@ def main():
     suffix = f"{args.mode}_{args.steps}steps"
     image_path = OUT / f"card_001_{suffix}.jpg"
 
-    # Cold first-image benchmark; same prompt, seed, resolution and guidance.
     started = time.perf_counter()
     with torch.inference_mode():
         result = pipe(
@@ -145,7 +143,7 @@ def main():
         "positive_training_eligible": False,
         "training": False,
     }
-    (OUT / f"metrics_{suffix}.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\\n")
+    (OUT / f"metrics_{suffix}.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(metrics, ensure_ascii=False), flush=True)
 
 
