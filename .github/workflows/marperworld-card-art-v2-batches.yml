@@ -26,7 +26,7 @@ on:
       - "game/cards/.trigger-marperworld-v2-batch"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: marperworld-v2-batch-${{ inputs.batch || '01' }}-${{ inputs.block || '01' }}
@@ -103,6 +103,24 @@ jobs:
             python scripts/review_marper_card_candidates.py --input candidates --out output/v2_batch_review
           else
             echo "No generated manifest; generation failed before producing candidates."
+          fi
+      - name: Store generated JPEG candidates in cards/
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="output/marper_cards_v2/pilot/batch_$(printf '%02d' $((10#$BATCH)))/block_$(printf '%02d' $((10#$BLOCK)))"
+          dest="cards/sprites/review/v2/batch_$(printf '%02d' $((10#$BATCH)))/block_$(printf '%02d' $((10#$BLOCK)))"
+          test -d "$src"
+          mkdir -p "$dest"
+          cp "$src"/*.jpg "$dest"/
+          cp "$src"/manifest.json "$dest"/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          if ! git diff --cached --quiet; then
+            git commit -m "Store MarperWorld V2 batch $BATCH block $BLOCK JPEG candidates"
+            git push
           fi
       - name: Upload candidate images, manifests and review sheets
         if: always()
