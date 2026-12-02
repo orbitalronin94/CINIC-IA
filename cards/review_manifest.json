@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "project": "MarperWorld",
+  "collection": "Initial 151",
+  "source_batch": "incoming_sprites",
+  "review_date": "2026-12-02",
+  "policy": "These JPEGs are review candidates only, not ART_FINAL or RELEASED. Original source assets remain unchanged. Preserve all prior candidates.",
+  "candidates": [
+    {
+      "card_id": "001",
+      "name": "El Escriba Ciego",
+      "category": "characters",
+      "file": "cards/sprites/review/characters/el_escriba_ciego.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/01_personajes/el_escriba_ciego.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Identity matches; magenta studio background conflicts with required Greek scriptorium.",
+      "sha256": null
+    },
+    {
+      "card_id": "002",
+      "name": "Monje del Glosario",
+      "category": "characters",
+      "file": "cards/sprites/review/characters/monje_del_glosario.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/01_personajes/monje_del_glosario.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Strong readable silhouette; generated parchment-roll costume needs comparison with canonical underground cloister.",
+      "sha256": null
+    },
+    {
+      "card_id": "003",
+      "name": "Caballera de la Herejía",
+      "category": "characters",
+      "file": "cards/sprites/review/characters/caballera_de_la_herejia.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/01_personajes/caballera_de_la_herejia.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Recognisable red-page cloak and knight silhouette; background is magenta.",
+      "sha256": null
+    },
+    {
+      "card_id": "004",
+      "name": "Peregrino de las Cenizas",
+      "category": "characters",
+      "file": "cards/sprites/review/characters/peregrino_de_las_cenizas.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/01_personajes/peregrino_de_las_cenizas.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Strong dark traveller silhouette and teal lantern; background is magenta.",
+      "sha256": null
+    },
+    {
+      "card_id": "005",
+      "name": "Médica del Silencio",
+      "category": "characters",
+      "file": "cards/sprites/review/characters/medica_del_silencio.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/01_personajes/medica_del_silencio.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Medical case and staff read clearly; environment absent.",
+      "sha256": null
+    },
+    {
+      "card_id": "006",
+      "name": "Viuda del Campanario",
+      "category": "characters",
+      "file": "cards/sprites/review/characters/viuda_del_campanario.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/01_personajes/viuda_del_campanario.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Bell details and mourning silhouette are readable; magenta background and weapon require lore review.",
+      "sha256": null
+    },
+    {
+      "card_id": "007",
+      "name": "Astrónomo Hereje",
+      "category": "characters",
+      "file": "cards/sprites/review/characters/astronomo_hereje.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/01_personajes/astronomo_hereje.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Astronomical instrument and robe read well; background lacks observatory/celestial story.",
+      "sha256": null
+    },
+    {
+      "card_id": "008",
+      "name": "Heredera de la Máscara",
+      "category": "characters",
+      "file": "cards/sprites/review/characters/heredera_de_la_mascara.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/01_personajes/heredera_de_la_mascara.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Mask is explicit and silhouette legible; face styling is comparatively cute, review against mature style.",
+      "sha256": null
+    },
+    {
+      "card_id": "017",
+      "name": "Gárgola del Campanario",
+      "category": "creatures",
+      "file": "cards/sprites/review/creatures/gargola_del_campanario.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/02_criaturas/gargola_del_campanario.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Strong nonhuman gargoyle silhouette; should be checked against canon that it sleeps as stone in Marper's chamber.",
+      "sha256": null
+    },
+    {
+      "card_id": "018",
+      "name": "Fenrir Corrupto",
+      "category": "creatures",
+      "file": "cards/sprites/review/creatures/fenrir_corrupto.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/02_criaturas/fenrir_corrupto.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Clearly wolf-like and corrupted; retain as candidate alongside existing Fenrir artwork.",
+      "sha256": null
+    },
+    {
+      "card_id": "019",
+      "name": "Devorador de Escrituras",
+      "category": "creatures",
+      "file": "cards/sprites/review/creatures/devorador_de_escrituras.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/02_criaturas/devorador_de_escrituras.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Distinctive paper-consuming monster; strong candidate, but background is magenta.",
+      "sha256": null
+    },
+    {
+      "card_id": "020",
+      "name": "Ciervo de las Cenizas",
+      "category": "creatures",
+      "file": "cards/sprites/review/creatures/ciervo_de_las_cenizas.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/02_criaturas/ciervo_de_las_cenizas.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Clearly quadruped deer anatomy; skull face and skeletal ribs are a strong interpretation.",
+      "sha256": null
+    },
+    {
+      "card_id": "021",
+      "name": "Mariposa de Vidrio",
+      "category": "creatures",
+      "file": "cards/sprites/review/creatures/mariposa_de_vidrio.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/02_criaturas/mariposa_de_vidrio.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Wing mosaic is distinctive; body is insect-like and legible.",
+      "sha256": null
+    },
+    {
+      "card_id": "022",
+      "name": "Gemelo de Tinta",
+      "category": "creatures",
+      "file": "cards/sprites/review/creatures/gemelo_de_tinta.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/02_criaturas/gemelo_de_tinta.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Ink silhouette reads well; compare against protagonist resemblance and copy imperfections.",
+      "sha256": null
+    },
+    {
+      "card_id": "031",
+      "name": "Santo Hueco",
+      "category": "enemies",
+      "file": "cards/sprites/review/enemies/santo_hueco.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/03_enemigos/santo_hueco.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Hollow skeletal saint and gold reliquary armour are distinctive.",
+      "sha256": null
+    },
+    {
+      "card_id": "032",
+      "name": "Novicia sin Rostro",
+      "category": "enemies",
+      "file": "cards/sprites/review/enemies/novicia_sin_rostro.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/03_enemigos/novicia_sin_rostro.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Faceless veil and bell are strong; ensure silhouette is not confused with Monja de las Agujas.",
+      "sha256": null
+    },
+    {
+      "card_id": "033",
+      "name": "Portador de la Campana",
+      "category": "enemies",
+      "file": "cards/sprites/review/enemies/portador_de_la_campana.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/03_enemigos/portador_de_la_campana.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Bell-head concept is immediately legible and distinctive.",
+      "sha256": null
+    },
+    {
+      "card_id": "034",
+      "name": "Caballero de la Fe Rota",
+      "category": "enemies",
+      "file": "cards/sprites/review/enemies/caballero_de_la_fe_rota.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/03_enemigos/caballero_de_la_fe_rota.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Strong broken-knight silhouette; branching antler-like forms need lore check.",
+      "sha256": null
+    },
+    {
+      "card_id": "035",
+      "name": "Monja de las Agujas",
+      "category": "enemies",
+      "file": "cards/sprites/review/enemies/monja_de_las_agujas.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/03_enemigos/monja_de_las_agujas.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Needle halo makes concept readable; check differentiation from faceless novice.",
+      "sha256": null
+    },
+    {
+      "card_id": "036",
+      "name": "Soldado de la Abadía",
+      "category": "enemies",
+      "file": "cards/sprites/review/enemies/soldado_de_la_abadia.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/03_enemigos/soldado_de_la_abadia.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Armour and manuscript tabard fit the abandoned-abbey concept.",
+      "sha256": null
+    },
+    {
+      "card_id": "043",
+      "name": "Prometeo Corrupto",
+      "category": "mythic_special",
+      "file": "cards/sprites/review/mythic_special/prometeo_corrupto.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/04_miticos/prometeo_corrupto.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "This is the chained Prometheus corrupted; preserve that identity. Compare against canonical existing PrometeoCorrupto.",
+      "sha256": null
+    },
+    {
+      "card_id": "045",
+      "name": "Maat, Balanza Viviente",
+      "category": "mythic_special",
+      "file": "cards/sprites/review/mythic_special/maat_balanzaviviente.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/04_miticos/maat_balanzaviviente.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Concept has a living scale/guardian, but balance motif must be more dominant.",
+      "sha256": null
+    },
+    {
+      "card_id": "046",
+      "name": "Orfeo, Último Músico",
+      "category": "mythic_special",
+      "file": "cards/sprites/review/mythic_special/orfeo_ultimo_musico.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/04_miticos/orfeo_ultimo_musico.jpeg",
+      "status": "VISUAL_REVIEW",
+      "visual_notes": "Musician identity needs explicit lyre/music cue; do not approve from current generic mythic appearance.",
+      "sha256": null
+    }
+  ],
+  "unassigned_concepts": [
+    {
+      "name": "Marper — Fragmento del Sueño",
+      "file": "cards/sprites/review/mythic_special/marper_fragmento_del_sueno.jpeg",
+      "source": "training/marperworld_v1/incoming_sprites/04_miticos/marper_fragmento_del_sueno.jpeg",
+      "status": "HOLD_UNMAPPED",
+      "reason": "Do not force this image into card 000: the secret Marper 000 is abstract, non-obtainable and has no visible human avatar. Revisit as a separate mythic concept only if it matches a catalog entry."
+    }
+  ],
+  "totals": {
+    "jpeg_files": 24,
+    "mapped_to_catalog": 23,
+    "held_unmapped": 1,
+    "art_final": 0,
+    "released": 0
+  }
+}
