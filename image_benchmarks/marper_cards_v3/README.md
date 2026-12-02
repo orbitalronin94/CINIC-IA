@@ -36,3 +36,8 @@ La revisión humana compara cada salida con su original: identidad inmediata, si
 ## Estilo y referencias
 
 La dirección de arte está basada en las reglas explícitas de producción del catálogo MarperWorld y se debe calibrar visualmente contra las 23 referencias canónicas registradas en `training/marperworld_v1/CANONICAL-REFERENCE-REGISTRY.md`. El prompt por sí solo no enseña al modelo el estilo exacto de una imagen; el LoRA y el condicionamiento de referencia deben validarse por separado.
+
+
+## Automatización
+
+El workflow `MARPERWORLD — build V3 full-background prompt matrix` valida los 151 prompts y publica el artefacto de revisión sin generar imágenes.
