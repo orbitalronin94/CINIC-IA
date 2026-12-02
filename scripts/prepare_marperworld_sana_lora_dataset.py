@@ -108,7 +108,6 @@ def main():
         suffix = Path(path).suffix.lower()
         target = target_dir / f"{r['asset_id']}{suffix}"
         shutil.copy2(ROOT / path, target)
-        target.with_suffix(".txt").write_text(caption + "\n", encoding="utf-8")
 
     def write_jsonl(path, items):
         path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in items), encoding="utf-8")
