@@ -43,3 +43,31 @@ This is an expanded curation dataset, not a training-ready release. Before fine-
 8. Build matched preference pairs only from variants of the same prompt and category.
 
 No weights are modified and no fine-tuning is started by this curation workflow. Loss alone is not an acceptance metric; evaluate fixed prompts, human preference, style consistency and actual game-asset usability.
+
+
+## Identity learning expansion — 2026-12-02
+
+The complete V1 gallery rejection is now represented as a separate hard-negative class:
+- `cards/sprites/review/v1_selected/001..151`: 151 user-rejected identity-mismatch images. They are useful as **hard negatives / evaluation**, never ordinary positive diffusion targets.
+- `identity_preference_pairs_v1.jsonl`: draft pairs for each of the 23 cards that have a canonical original sprite. The original source is the preferred identity reference and the V1 output is the rejected comparison. These are drafts pending pair-by-pair review, not approved preference-training labels.
+- V2 text-only generations are indexed separately as `marper_v2_generated` and remain holdouts until individually reviewed.
+- All existing repository image assets remain inventoried with SHA-256, source group, dimensions and exact-duplicate tracking. The inventory rebuild now runs before curation.
+
+### Learning channels (keep them separate)
+
+1. **Small supervised style/identity pilot:** only canonical/approved positives with accurate captions. Do not mix hard negatives into the denoising target set.
+2. **Identity preference signal:** matched preferred/rejected comparisons, starting with the 23 original-reference/V1 draft pairs. Use only after pair review; do not pretend unmatched images share an identical prompt.
+3. **Hard-negative evaluation:** the 151 rejected V1 images, plus the already-reviewed chibi/mascot rejects, form a fixed reject suite. This can score whether future generations repeat the same failure modes.
+4. **Unreviewed pool:** V2 candidates, ambiguous assets and incomplete designs stay in review/holdout until a human decision exists.
+
+A small dataset can be useful because the domain is narrow, but 23 identity references are not enough to teach all 151 cards independently. They can establish a style/identity anchor for a pilot; coverage of the remaining catalogue requires approved designs or carefully labelled examples. Keep a fixed holdout and compare generations at the same prompts/seeds. Do not use training loss alone as the success criterion.
+
+### Rebuild
+
+```bash
+python scripts/audit_marperworld_assets.py
+python scripts/build_marperworld_dataset.py
+python scripts/audit_marper_preference_dataset.py
+```
+
+The GitHub workflow performs the first two steps and commits the refreshed inventory, curation splits, summary and identity preference drafts.
