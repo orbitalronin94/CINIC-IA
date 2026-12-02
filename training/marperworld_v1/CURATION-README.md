@@ -71,3 +71,20 @@ python scripts/audit_marper_preference_dataset.py
 ```
 
 The GitHub workflow performs the first two steps and commits the refreshed inventory, curation splits, summary and identity preference drafts.
+
+
+## Sana LoRA style pilot preparation — 2026-12-02
+
+The reproducible pilot-preparation script selects a deliberately narrow set:
+- 23 manually selected legacy MarperWorld artworks.
+- 10 distinct Sana environment concepts from BLOCK-01 only (not the repeated variants from later tournament blocks).
+- A deterministic 80/20 validation split grouped by source family.
+- Per-image captions and exported train/validation image folders for a future GPU training job.
+
+It explicitly excludes the 23 magenta-background canonical identity references until their backgrounds are safely segmented and reviewed, all 151 rejected V1 images, the 420 unconfirmed chibi-prompt candidates, and all unreviewed V2 outputs. The pilot is style-only; it is not yet a character-identity training set.
+
+Run: `python scripts/prepare_marperworld_sana_lora_dataset.py --export-dir output/marperworld_sana_lora_dataset`
+
+**Important model/training distinction:** the production inference checkpoint is SANA-Sprint 1.6B (SanaSprintPipeline with SCMScheduler). The Hugging Face Diffusers DreamBooth-LoRA example targets the regular SanaPipeline/FlowMatch training path, not the Sprint consistency-distillation objective. The matching SANA-Sprint teacher checkpoint uses SanaPipeline and shares the SanaTransformer2DModel architecture, so a teacher-LoRA is a plausible research pilot, but it must be validated on Sprint inference before adoption. Never label a teacher adapter as a trained Sprint checkpoint without that compatibility test.
+
+The current GitHub-hosted free CPU runner (4 vCPU/16 GB RAM, no GPU) is not a credible training environment for this 1.6B model family. It can curate, prepare and validate the dataset; the actual LoRA update must run on a compatible GPU runner. No weights are changed by the dataset workflow.
