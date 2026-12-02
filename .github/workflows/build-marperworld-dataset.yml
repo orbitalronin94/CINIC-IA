@@ -14,6 +14,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+
+concurrency:
+  group: marperworld-dataset-build
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -25,17 +29,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install inventory image dependency
+        run: python -m pip install Pillow
       - name: Refresh complete repository image inventory
         run: python scripts/audit_marperworld_assets.py
       - name: Build curation manifests, hard negatives and preference drafts
         run: python scripts/build_marperworld_dataset.py
+      - name: Validate generated manifests and preference pairs
+        run: |
+          python -m py_compile scripts/audit_marperworld_assets.py scripts/build_marperworld_dataset.py scripts/audit_marper_preference_dataset.py
+          python scripts/audit_marper_preference_dataset.py
       - name: Commit dataset
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add training/marperworld_v1/curation_manifest.jsonl training/marperworld_v1/train_candidates.jsonl training/marperworld_v1/negative_and_rejects.jsonl training/marperworld_v1/review_queue.jsonl training/marperworld_v1/excluded_and_duplicates.jsonl training/marperworld_v1/curated_dataset_summary.json training/marperworld_v1/identity_preference_pairs_v1.jsonl training/marperworld_v1/identity_positive_references.jsonl
-          if git diff --cached --quiet; then\n            echo "Dataset outputs are already current"\n            exit 0\n          fi\n          git commit -m "Build MarperWorld curated dataset V2"
+          git add training/marperworld_v1/image_inventory.jsonl training/marperworld_v1/image_inventory_summary.json training/marperworld_v1/contact_sheets training/marperworld_v1/curation_manifest.jsonl training/marperworld_v1/train_candidates.jsonl training/marperworld_v1/negative_and_rejects.jsonl training/marperworld_v1/review_queue.jsonl training/marperworld_v1/excluded_and_duplicates.jsonl training/marperworld_v1/curated_dataset_summary.json training/marperworld_v1/identity_preference_pairs_v1.jsonl training/marperworld_v1/identity_positive_references.jsonl
+          if git diff --cached --quiet; then
+            echo "Dataset outputs are already current"
+            exit 0
+          fi
+          git commit -m "Build MarperWorld identity-aware dataset"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main
