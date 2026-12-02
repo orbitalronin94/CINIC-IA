@@ -100,7 +100,8 @@ def main():
         record = {
             "asset_id": r["asset_id"], "image": path, "caption": caption,
             "split": split, "source_group": r["source_group"],
-            "sha256": r.get("sha256"), "subject": subject
+            "sha256": r.get("sha256"), "subject": subject,
+            "caption_mode": "shared_instance_prompt_style_lora"
         }
         (val if split == "validation" else train).append(record)
         target_dir = export / ("validation" if split == "validation" else "train")
