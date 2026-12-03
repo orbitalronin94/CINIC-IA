@@ -58,7 +58,7 @@ jobs:
           from diffusers import SanaSprintPipeline
           prompts = json.load(open("image_benchmarks/marper_sana_06b_neon_pilot/prompts.json"))
           assert len(prompts) == 6
-          assert all("full-bleed" not in p["prompt"].lower() for p in prompts)
+          assert all("chroma-key" not in p["prompt"].lower() and "magenta background" not in p["prompt"].lower() for p in prompts)
           print("torch:", torch.__version__)
           print("diffusers:", diffusers.__version__)
           print("SanaSprintPipeline:", SanaSprintPipeline)
