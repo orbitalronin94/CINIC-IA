@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>MARPER · Laboratorio de mundo</title>
+<style>
+:root{--bg:#09090d;--panel:#131219;--panel2:#1d1920;--bone:#e8d9bd;--muted:#a89c87;--copper:#b97849;--gold:#d8b36c;--teal:#70d7c3;--red:#a64b55;--line:#5b4938}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#302331 0,#09090d 55%);color:var(--bone);font:15px/1.45 Georgia,serif}
+button{font:inherit;color:var(--bone);background:linear-gradient(#29232b,#15131a);border:1px solid var(--line);border-radius:3px;padding:10px 13px;cursor:pointer}button:hover,button.active{border-color:var(--teal);color:#eafffa;box-shadow:0 0 15px #70d7c322}button:disabled{opacity:.35;cursor:not-allowed}
+.shell{max-width:1450px;margin:auto;padding:16px;display:grid;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:3px 3px 12px}.brand{font-size:clamp(20px,3vw,32px);letter-spacing:.22em;color:var(--gold)}.sub{font:10px system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}.stamp{font:10px system-ui;letter-spacing:.14em;color:var(--gold);border:1px solid var(--line);padding:8px 11px;text-align:right}
+nav{display:flex;gap:7px;overflow:auto;padding-bottom:3px}nav button{white-space:nowrap;font:10px system-ui;letter-spacing:.1em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.8fr);gap:12px}.stage{min-height:580px;position:relative;overflow:hidden;border:1px solid var(--line);background:#17141a;box-shadow:0 16px 55px #000b}
+.scene-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.75) contrast(1.05);z-index:0}.shade{position:absolute;inset:0;background:linear-gradient(180deg,#09090d99,transparent 28%,#09090d22 55%,#09090df2),linear-gradient(90deg,#09090d99,transparent 35%,transparent 75%,#09090d88);z-index:1}
+.scene-content{position:relative;z-index:2;min-height:580px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.scene-top{display:flex;justify-content:space-between;gap:10px;font:10px system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}.scene-middle{display:flex;justify-content:center;align-items:end;gap:clamp(8px,4vw,48px);min-height:260px}.portrait{width:clamp(100px,17vw,190px);height:260px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 10px #000);cursor:pointer}.portrait.enemy{height:300px;width:clamp(120px,20vw,220px)}.scene-bottom{max-width:650px;background:#0a0a0dd9;border-left:2px solid var(--gold);padding:14px 17px;backdrop-filter:blur(4px)}.scene-bottom h2{margin:0 0 5px;color:var(--gold);font-weight:normal;font-size:clamp(22px,3vw,34px)}.scene-bottom p{margin:0;color:#d7cbb4}
+.side{display:grid;align-content:start;gap:10px}.panel{background:linear-gradient(140deg,#1b1820f5,#0e0e14f5);border:1px solid var(--line);padding:13px}.panel h3{margin:0 0 10px;color:var(--gold);font-size:16px;font-weight:normal;letter-spacing:.06em}.small{font:10px/1.5 system-ui;color:var(--muted);letter-spacing:.06em}.meters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.meter{background:#090a0f;border:1px solid #39333a;padding:8px}.meter label{display:flex;justify-content:space-between;font:9px system-ui;letter-spacing:.12em;color:#c3b59b}.bar{height:5px;background:#29252c;margin-top:7px}.bar i{display:block;height:100%;background:var(--gold);width:20%}.bar.sleep i{background:#8c5a9e}.bar.lucid i{background:var(--teal)}.bar.gloss i{background:var(--copper)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.actions button{text-align:left;min-height:58px}.actions b{display:block;font-size:13px;font-weight:normal}.actions small{display:block;font:10px system-ui;color:var(--muted);margin-top:4px}
+.log{height:180px;overflow:auto;background:#090a0f;border:1px solid #302b32;padding:9px;font:11px/1.5 system-ui;color:#c9bda7}.log p{margin:0 0 7px}.log .story{color:#e2c47f}.log .good{color:#7fe0c8}.log .bad{color:#e18a91}
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.door{min-height:66px;text-align:left}.door span{display:block;color:var(--gold);font-size:13px}.door small{font:10px system-ui;color:var(--muted)}
+.codex-entry{border-top:1px solid #40352e;padding:9px 0}.codex-entry strong{display:block;color:var(--gold);font-weight:normal;margin-bottom:4px}.codex-entry p{margin:0;font-size:13px;color:#cfc2aa}.pill{display:inline-block;border:1px solid #6b573c;color:var(--gold);padding:3px 7px;font:9px system-ui;letter-spacing:.12em;text-transform:uppercase}
+.asset-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px}.asset-strip img{width:100%;height:105px;object-fit:cover;border:1px solid #493c32;background:#111}
+footer{display:flex;justify-content:space-between;gap:12px;color:#807665;font:9px system-ui;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stage,.scene-content{min-height:500px}.side{grid-template-columns:1fr 1fr}.side .wide{grid-column:1/-1}}
+@media(max-width:540px){.shell{padding:8px}.stamp{font-size:8px}.stage,.scene-content{min-height:460px}.scene-content{padding:12px}.scene-middle{min-height:210px}.portrait{height:205px;width:29vw}.portrait.enemy{height:230px;width:35vw}.side{grid-template-columns:1fr}.side .wide{grid-column:auto}.meters{gap:5px}.panel{padding:10px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="brand">MARPER</div><div class="sub">Laboratorio de mundo · experimento paralelo</div></div><div class="stamp">PROTOTIPO 00<br>NO CANÓNICO EN MECÁNICAS</div></header>
+<nav aria-label="Capítulos">
+<button class="active" data-chapter="hub">Abadía</button><button data-chapter="greece">Grecia · Libertad</button><button data-chapter="nordic">Nórdica · Impotencia</button><button data-chapter="egypt">Egipto · Responsabilidad</button><button data-chapter="japan">Japón · Identidad</button>
+</nav>
+<div class="layout">
+<main class="stage">
+<img class="scene-bg" id="sceneBg" src="../art/Scriptorium.jpeg" alt="">
+<div class="shade"></div>
+<div class="scene-content">
+<div class="scene-top"><span id="sceneTag">HUB · EL SCRIPTORIUM</span><span id="sceneCounter">REGISTRO 00 / 04</span></div>
+<div class="scene-middle" id="cast">
+<img class="portrait" src="../art/Soñador.jpeg" alt="Soñador"><img class="portrait" src="../art/Monje.jpeg" alt="Monje">
+</div>
+<div class="scene-bottom"><span class="pill" id="scenePill">PRÓLOGO</span><h2 id="sceneTitle">La abadía no figura en ningún mapa</h2><p id="sceneText">El Soñador despierta en una celda de pergaminos. El Monje ya está escribiendo. Ninguno recuerda haber llegado.</p></div>
+</div>
+</main>
+<aside class="side">
+<section class="panel"><h3>Estado del sueño</h3><div class="meters">
+<div class="meter"><label>SUEÑO <b id="sleepN">20</b></label><div class="bar sleep"><i id="sleepB" style="width:20%"></i></div></div>
+<div class="meter"><label>LUCIDEZ <b id="lucidN">60</b></label><div class="bar lucid"><i id="lucidB" style="width:60%"></i></div></div>
+<div class="meter"><label>GLOSA <b id="glossN">0</b></label><div class="bar gloss"><i id="glossB" style="width:0%"></i></div></div>
+<div class="meter"><label>FICHAS <b id="tokenN">5</b></label><div class="bar"><i id="tokenB" style="width:50%"></i></div></div>
+</div></section>
+<section class="panel" id="hubPanel"><h3>Umbrales del códice</h3><div class="doors">
+<button class="door" data-chapter="greece"><span>I · Grecia</span><small>La libertad puede ser una condena</small></button>
+<button class="door" data-chapter="nordic"><span>II · Nórdica</span><small>La fuerza no garantiza poder</small></button>
+<button class="door" data-chapter="egypt"><span>III · Egipto</span><small>El cuidado también exige juicio</small></button>
+<button class="door" data-chapter="japan"><span>IV · Japón</span><small>Una identidad no es una respuesta</small></button>
+</div></section>
+<section class="panel" id="playPanel" hidden><h3 id="mechanicTitle">Encuentro · Orfeo</h3><p class="small" id="mechanicText">La Sombra insiste en que mires atrás. Elige qué proteges y qué dejas sin glosar.</p><div class="actions" id="actions"></div></section>
+<section class="panel"><h3>Crónica del margen</h3><div class="log" id="log"><p class="story">El Monje abre el códice. Hay una línea escrita antes de que ninguno de los dos llegara.</p><p>Explora los cuatro capítulos. Las versiones incompatibles no se resolverán aquí.</p></div></section>
+<section class="panel wide"><h3>Dos versiones · Ningún árbitro</h3><div id="contradiction" class="codex-entry"><strong>Registro de la llegada</strong><p>Versión A: el Soñador recuerda haber abierto la puerta.</p><p>Versión B: el Monje asegura que la puerta ya estaba abierta cuando despertó.</p></div><p class="small">La contradicción es deliberada. El registro no decide qué recuerdo es verdadero.</p></section>
+<section class="panel wide"><h3>Banco de recursos abiertos</h3><div class="asset-strip"><img src="../game/assets/tilesets/kenney_roguelike_rpg_pack/source/Sample1.png" alt="Muestra de entorno Kenney"><img src="../game/assets/tilesets/kenney_roguelike_rpg_pack/source/Spritesheet/roguelikeSheet_transparent.png" alt="Spritesheet Kenney"></div><p class="small">Kenney Roguelike/RPG Pack · CC0 1.0. Se usa como blockout de escenario, mobiliario y lenguaje de interacción; no como estilo final de Marper. Los personajes y mitos siguen usando arte propio del proyecto.</p></section>
+</aside>
+</div>
+<footer><span>LA GLOSA NO EXPLICA · LA GLOSA REGISTRA</span><span>HTML AUTÓNOMO · SIN BACKEND · SIN CAMBIOS EN GODOT</span></footer>
+</div>
+<script>
+const chapters={
+hub:{tag:"HUB · EL SCRIPTORIUM",title:"La abadía no figura en ningún mapa",pill:"PRÓLOGO",text:"El Soñador despierta en una celda de pergaminos. El Monje ya está escribiendo. Ninguno recuerda haber llegado.",bg:"../art/Scriptorium.jpeg",cast:["../art/Soñador.jpeg","../art/Monje.jpeg"],counter:"REGISTRO 00 / 04"},
+greece:{tag:"CAPÍTULO I · GRECIA",title:"La libertad de Prometeo",pill:"LIBERTAD",text:"El fuego no recuerda haber sido robado. Recuerda unas manos abiertas. Romper las cadenas no basta si el fuego sigue perteneciendo a alguien.",bg:"../art/ArenaGriega.jpeg",cast:["../art/Soñador.jpeg","../art/PrometeoCorrupto.jpeg","../art/AguilaDePrometeo.jpeg"],counter:"REGISTRO 01 / 04",enemy:"Prometeo corrupto",contr:"<strong>El fuego · dos registros</strong><p>Versión A: Prometeo robó el fuego y lo entregó a la humanidad.</p><p>Versión B: el fuego recuerda unas manos abiertas y niega haber sido robado.</p>",actions:[["doubt","Dudar","+ Glosa · reduce presión"],["cut","Romper cadenas","Daño alto · aumenta Sueño"],["protect","Cubrir al Monje","Evita una interrupción"]]},
+nordic:{tag:"CAPÍTULO II · NÓRDICA",title:"El lobo que aprendió su nombre",pill:"IMPOTENCIA",text:"El códice lo llama monstruo y después se sorprende de que muerda. Proteger no exige perpetuar la jaula.",bg:"../art/ArenaNórdica.jpeg",cast:["../art/Soñador.jpeg","../art/FenrirCorrupto.jpeg","../art/ThorCorrupto.jpeg"],counter:"REGISTRO 02 / 04",enemy:"Fenrir y Thor",contr:"<strong>La cadena · dos registros</strong><p>Versión A: Fenrir fue encadenado porque el destino anunció su violencia.</p><p>Versión B: la cadena le enseñó que el mundo solo esperaba de él una mordida.</p>",actions:[["read","Leer la cadena","+ Lucidez · + Glosa"],["strike","Golpear el martillo","Daño inmediato · pierde Lucidez"],["shelter","Dar cobijo","Reduce Sueño · protege al grupo"]]},
+egypt:{tag:"CAPÍTULO III · EGIPTO",title:"Catorce fragmentos no hacen un cuerpo",pill:"RESPONSABILIDAD",text:"No confundas rapidez con reparación. El Monje debe glosar pieza a pieza. Si lo interrumpen, la mitad de la escritura se pierde.",bg:"../art/ArenaEgipcia.jpeg",cast:["../art/Soñador.jpeg","../art/OsirisCorrupto.jpeg","../art/IsisPura.jpeg","../art/MaatPura.jpeg"],counter:"REGISTRO 03 / 04",enemy:"Osiris fragmentado",contr:"<strong>La reconstrucción · dos registros</strong><p>Versión A: Isis reúne los fragmentos y restaura a Osiris.</p><p>Versión B: cada fragmento necesita ser leído; amontonarlos solo repite la rotura.</p>",actions:[["piece","Glosar fragmento","Avanza la reconstrucción"],["guard","Proteger al Monje","Evita perder Glosa"],["rush","Forzar la unión","Avance rápido · corrupción"]]},
+japan:{tag:"CAPÍTULO IV · JAPÓN",title:"El espejo no devuelve una respuesta",pill:"IDENTIDAD",text:"El espejo puede devolver una imagen, pero no demostrar quién la está mirando. La última página no ofrece una versión pura.",bg:"../art/ArenaJaponesa.jpeg",cast:["../art/Soñador.jpeg","../art/TsukuyomiCorrupto.jpeg","../art/AmaterasuPura.jpeg","../art/IzanagieIzanamiCorruptos.jpeg"],counter:"REGISTRO 04 / 04",enemy:"Tsukuyomi · Izanagi e Izanami",contr:"<strong>El reflejo · dos registros</strong><p>Versión A: el espejo conserva una identidad que siempre estuvo ahí.</p><p>Versión B: el espejo fabrica una identidad distinta cada vez que alguien lo mira.</p>",actions:[["reflect","Mirar el espejo","+ Lucidez · aparece otra versión"],["turn","Apartar la mirada","Reduce Sueño · deja la pregunta abierta"],["record","Registrar la fisura","+ Glosa · no resuelve el reflejo"]]}
+};
+let current="hub",sleep=20,lucid=60,gloss=0,tokens=5,turn=0,cover=false;
+const $=id=>document.getElementById(id);
+function log(s,c=""){const p=document.createElement("p");p.textContent=s;if(c)p.className=c;$("log").append(p);$("log").scrollTop=$("log").scrollHeight}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function update(){[["sleep",sleep],["lucid",lucid],["gloss",gloss],["token",tokens*10]].forEach(([k,v])=>{$(k+"N").textContent=k==="token"?tokens:v;$ (k+"B").style.width=v+"%"})}
+function render(key){current=key;const c=chapters[key];$("sceneTag").textContent=c.tag;$("sceneTitle").textContent=c.title;$("scenePill").textContent=c.pill;$("sceneText").textContent=c.text;$("sceneBg").src=c.bg;$("sceneCounter").textContent=c.counter;$("cast").innerHTML=c.cast.map((src,i)=>'<img class="portrait '+(i===1?"enemy":"")+'" src="'+src+'" alt="Arte de escena" onerror="this.style.display=\'none\'">').join("");$("hubPanel").hidden=key!=="hub";$("playPanel").hidden=key==="hub";$("contradiction").innerHTML=c.contr||chapters.greece.contr;$("mechanicTitle").textContent=key==="hub"?"Encuentro · Elige un umbral":"Prueba mecánica · "+c.enemy;$("mechanicText").textContent=key==="hub"?"": "Prueba de tensión narrativa y mecánica. Los números son provisionales y no constituyen canon."; $("actions").innerHTML=(c.actions||[]).map(([id,name,desc])=>'<button data-action="'+id+'"><b>'+name+'</b><small>'+desc+'</small></button>').join("");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.chapter===key));log(key==="hub"?"Regresas al Scriptorium.":c.title+".","story")}
+function act(id){turn++;if(id==="doubt"||id==="read"||id==="piece"||id==="record"){gloss=clamp(gloss+15);lucid=clamp(lucid+4);log("La glosa avanza. +15 Glosa, +4 Lucidez.","good")}
+if(id==="cut"||id==="strike"||id==="rush"){sleep=clamp(sleep+12);lucid=clamp(lucid-8);log("La fuerza produce un avance inmediato, pero el Sueño aumenta y la Lucidez cae.","bad")}
+if(id==="protect"||id==="shelter"||id==="guard"){cover=true;sleep=clamp(sleep-8);log("El Soñador protege al glosador. La acción sacrifica iniciativa para sostener la escritura.","good")}
+if(id==="reflect"){lucid=clamp(lucid+10);gloss=clamp(gloss+5);log("El espejo devuelve una imagen. No se registra como prueba.","story")}
+if(id==="turn"){sleep=clamp(sleep-10);log("Apartas la mirada. No hay penalización por no resolver la pregunta.","good")}
+if(id==="strike"){tokens=Math.max(0,tokens-1)}
+if(id==="rush"){gloss=clamp(gloss+25)}
+update();if(sleep>=100)log("El Soñador se duerme. El registro no explica qué ocurre después.","bad");if(lucid<=0)log("La Lucidez se agota. Las acciones siguen siendo legibles; la interpretación, no.","bad")}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-chapter]");if(c){render(c.dataset.chapter);return}const a=e.target.closest("[data-action]");if(a)act(a.dataset.action)});
+update();
+</script>
+</body></html>
