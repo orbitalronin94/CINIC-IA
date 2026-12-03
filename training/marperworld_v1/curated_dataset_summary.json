@@ -77,6 +77,12 @@
   "holdout_review_files": 619,
   "identity_preference_draft_pairs": 23,
   "identity_positive_reference_files": 23,
+  "sana_style_dataset_counts": {
+    "character_style_mismatch": 216,
+    "fit_environment_reference": 90,
+    "individual_review_holdout": 45,
+    "object_auxiliary_reference": 72
+  },
   "training_policy": "Positive candidates, canonical references, hard negatives, preference drafts and holdouts are separate. The 151 user-rejected V1 images are hard negatives/evaluation-only and never positive diffusion examples. 420 legacy chibi-prompt character outputs are unconfirmed negative candidates and remain in the review queue. 23 original user sprites are immutable identity references and separate identity-positive candidates. Text-only V2 outputs remain holdouts until individually reviewed. Negative examples are never mixed into ordinary positive diffusion training. Exact duplicates are excluded.",
   "limitations": "The identity pairs are draft comparisons derived from explicit user-level rejection of the V1 shortlist; each pair still needs individual review before preference training. Incoming sprites need alpha/background cleanup, normalized canvas and pivot, 96/128 px readability tests, near-duplicate review, accurate captions and final approval. Small-data fine-tuning must be a low-step pilot with a fixed holdout and identity prompts; this manifest alone does not authorize or start weight updates."
 }
