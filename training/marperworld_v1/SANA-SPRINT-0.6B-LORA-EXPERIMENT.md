@@ -33,6 +33,8 @@ The pinned Diffusers v0.35.2 Sana trainer's ordinary \`--instance_data_dir\` bra
 
 This is still a small style pilot, not a broad content or character-identity model. The 7-image validation split is never passed to the trainer.
 
+**Palette caveat:** the frozen 33-image pool was curated before the current, more aggressive neon direction was finalized. Its 10 Sana environment references come from the older restrained teal/amber baseline. Per-image captions now describe the intended V2 palette, but captions cannot create visual evidence that is absent from the source pixels. Treat this pool as a pipeline/starter set only. Before a meaningful convergence run, audit every image against the neon V2 brief and replace or supplement weak palette examples with human-approved outputs from the student neon pilot. Do not promote a LoRA trained only on this starter pool as the final neon model.
+
 ## First run: CPU smoke test
 
 Workflow: \`.github/workflows/train-marper-sana-06b-lora.yml\`
