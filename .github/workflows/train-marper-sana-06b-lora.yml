@@ -1,0 +1,134 @@
+name: MarperWorld Sana-Sprint 0.6B teacher LoRA CPU smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_train_steps:
+        description: "Smoke-test steps (keep small on GitHub CPU runners)"
+        required: true
+        type: choice
+        options:
+          - "10"
+          - "20"
+        default: "10"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marperworld-sana-06b-lora-cpu-smoke
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HOME: ${{ runner.temp }}/hf
+      TORCH_NUM_THREADS: "4"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/prepare_marperworld_sana_lora_dataset.py
+            training/marperworld_v1/train_candidates.jsonl
+            training/marperworld_v1/curated_dataset_summary.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inspect CPU and disk budget
+        run: |
+          lscpu
+          free -h
+          df -h
+
+      - name: Install pinned CPU training stack
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          git init "$RUNNER_TEMP/diffusers"
+          git -C "$RUNNER_TEMP/diffusers" remote add origin https://github.com/huggingface/diffusers.git
+          git -C "$RUNNER_TEMP/diffusers" fetch --depth 1 origin refs/tags/v0.35.2
+          git -C "$RUNNER_TEMP/diffusers" checkout FETCH_HEAD
+          python -m pip install "huggingface_hub==0.36.2"
+          python -m pip install -e "$RUNNER_TEMP/diffusers"
+          python -m pip install "accelerate==1.10.1" "transformers==4.57.6" ftfy tensorboard Jinja2 "peft==0.18.0" sentencepiece datasets safetensors
+          python -m pip install --force-reinstall --no-deps "huggingface_hub==0.36.2"
+          python -m pip check
+          python - <<'PY'
+          import diffusers, huggingface_hub, transformers
+          from diffusers import SanaTransformer2DModel
+          print("diffusers", diffusers.__version__)
+          print("huggingface_hub", huggingface_hub.__version__)
+          print("transformers", transformers.__version__)
+          print("SanaTransformer2DModel import: OK")
+          PY
+
+      - name: Export frozen 33-image Marper style pilot
+        run: |
+          python scripts/prepare_marperworld_sana_lora_dataset.py --fetch-missing --export-dir "$RUNNER_TEMP/marper_sana_06b_dataset"
+          cat training/marperworld_v1/sana_lora_dataset_summary.json
+          test "$(find "$RUNNER_TEMP/marper_sana_06b_dataset/train" -type f | wc -l)" -eq 26
+          test "$(find "$RUNNER_TEMP/marper_sana_06b_dataset/validation" -type f | wc -l)" -eq 7
+
+      - name: Train Sana-Sprint 0.6B teacher LoRA smoke test
+        run: |
+          python "$RUNNER_TEMP/diffusers/examples/dreambooth/train_dreambooth_lora_sana.py" \
+            --pretrained_model_name_or_path="Efficient-Large-Model/Sana_Sprint_0.6B_1024px_teacher_diffusers" \
+            --instance_data_dir="$RUNNER_TEMP/marper_sana_06b_dataset/train" \
+            --output_dir="output/marper_sana_06b_teacher_lora_cpu_smoke" \
+            --mixed_precision="bf16" \
+            --instance_prompt="MarperWorld dark gothic seinen fantasy game illustration, mature natural anatomy, intricate Victorian-gothic and monastic architecture, tactile ink contours, painterly material detail, charcoal black, weathered bone, aged parchment, oxidised copper, dark teal, restrained candle amber, cinematic motivated lighting, atmospheric depth, serious tone; no chibi, no kawaii, no mascot proportions" \
+            --resolution=256 \
+            --center_crop \
+            --train_batch_size=1 \
+            --gradient_accumulation_steps=1 \
+            --gradient_checkpointing \
+            --rank=8 \
+            --lora_alpha=8 \
+            --learning_rate=5e-5 \
+            --lr_scheduler="constant" \
+            --lr_warmup_steps=0 \
+            --max_train_steps="${{ inputs.max_train_steps }}" \
+            --checkpointing_steps="${{ inputs.max_train_steps }}" \
+            --checkpoints_total_limit=1 \
+            --max_sequence_length=128 \
+            --seed=20261203 \
+            --report_to="tensorboard"
+
+      - name: Verify adapter and record provenance
+        run: |
+          test -s output/marper_sana_06b_teacher_lora_cpu_smoke/pytorch_lora_weights.safetensors
+          python - <<'PY'
+          import json, pathlib
+          out = pathlib.Path("output/marper_sana_06b_teacher_lora_cpu_smoke")
+          files = [{"path": str(p), "bytes": p.stat().st_size} for p in sorted(out.rglob("*")) if p.is_file()]
+          record = {
+              "experiment": "MARPER-SANA-SPRINT-0.6B-TEACHER-LORA-CPU-SMOKE",
+              "base_model": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_teacher_diffusers",
+              "resolution": 256,
+              "precision": "bf16",
+              "rank": 8,
+              "learning_rate": 5e-5,
+              "seed": 20261203,
+              "files": files
+          }
+          (out / "experiment_manifest.json").write_text(json.dumps(record, indent=2) + "\\n")
+          print(json.dumps(record, indent=2))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marper-sana-sprint-0.6b-teacher-lora-cpu-smoke
+          path: |
+            output/marper_sana_06b_teacher_lora_cpu_smoke/
+            training/marperworld_v1/sana_lora_dataset_summary.json
+            training/marperworld_v1/sana_lora_train_manifest.jsonl
+            training/marperworld_v1/sana_lora_validation_manifest.jsonl
+            ${{ runner.temp }}/marper_sana_06b_dataset/validation/
+          if-no-files-found: error
+          retention-days: 30
