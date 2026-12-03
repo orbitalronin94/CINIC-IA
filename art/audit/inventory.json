@@ -1,0 +1,20 @@
+{
+  "audit_date":"2026-12-03",
+  "repo":"orbitalronin94/CINIC-IA",
+  "base_ref":"main",
+  "status":"inventory_and_triage_complete_visual_review_pending",
+  "original_references":23,
+  "card_contact_sheets":151,
+  "card_candidates":2727,
+  "card_exact_duplicates":275,
+  "seed_sets":20,
+  "seed_assets":1000,
+  "seed_assets_per_set":{"characters":21,"objects":15,"backgrounds":11},
+  "sana_sprint_blocks":11,
+  "sana_sprint_images":517,
+  "previously_visual_audited_blocks":["BLOCK-11","BLOCK-12","BLOCK-14"],
+  "unreviewed_sana_blocks":["BLOCK-01","BLOCK-02","BLOCK-04","BLOCK-05","BLOCK-06","BLOCK-15","BLOCK-17","BLOCK-18"],
+  "selection_policy":"manual_visual_review_required",
+  "provisional_seed_character_decision":"do_not_use_as_positive_reference_for_adult_style_until_review; prompts explicitly specify chibi-seinen 1:3",
+  "note":"Do not infer visual quality from filenames, prompt metadata, luminance, or duplicate flags."
+}
