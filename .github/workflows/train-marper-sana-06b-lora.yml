@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
-      HF_HOME: \${{ runner.temp }}/hf
+      HF_HOME: ${{ runner.temp }}/hf
       TORCH_NUM_THREADS: "4"
       TOKENIZERS_PARALLELISM: "false"
     steps:
@@ -110,8 +110,8 @@ jobs:
             --learning_rate=5e-5 \
             --lr_scheduler="constant" \
             --lr_warmup_steps=0 \
-            --max_train_steps="\${{ inputs.max_train_steps }}" \
-            --checkpointing_steps="\${{ inputs.max_train_steps }}" \
+            --max_train_steps="${{ inputs.max_train_steps }}" \
+            --checkpointing_steps="${{ inputs.max_train_steps }}" \
             --checkpoints_total_limit=1 \
             --max_sequence_length=256 \
             --seed=20261203 \
@@ -148,6 +148,6 @@ jobs:
             training/marperworld_v1/sana_lora_dataset_summary.json
             training/marperworld_v1/sana_lora_train_manifest.jsonl
             training/marperworld_v1/sana_lora_validation_manifest.jsonl
-            \${{ runner.temp }}/marper_sana_06b_dataset/validation/
+            ${{ runner.temp }}/marper_sana_06b_dataset/validation/
           if-no-files-found: error
           retention-days: 30
