@@ -46,6 +46,22 @@ Workflow: \`.github/workflows/train-marper-sana-06b-lora.yml\`
 
 **This is a plumbing test, not a meaningful style-training run.** A useful convergence run needs a GPU. Do not treat a successful 10–20-step artifact as a Marper model. The smoke workflow must first be available from the repository's default branch or otherwise dispatched from a supported Actions context.
 
+## Student inference pilot — full-scene neon V1
+
+The same 0.6B family has a separate distilled student checkpoint:
+
+- Model: `Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers`
+- Pipeline: `SanaSprintPipeline`
+- Workflow: `.github/workflows/marper-sana-06b-neon-pilot.yml`
+- Prompt suite: `image_benchmarks/marper_sana_06b_neon_pilot/prompts.json`
+- Output: six full-scene candidates at 768×1152, selectable 1/2/4 steps.
+
+A previous 2-step CPU run generated ten images at 1024×1024 in 226.7 seconds total (about 18 seconds per image). Those prompts requested isolated magenta backgrounds, so the result is only a throughput check, not a valid Marper art-quality benchmark.
+
+The new pilot removes the chroma-key/cutout brief and tests full environments, dramatic action, readable foreground/midground/background and the neon palette. It uses the pretrained student without an adapter. Every image is explicitly unreviewed and excluded from training until human curation.
+
+The Sprint pipeline does not expose a negative-prompt input; exclusions such as “no studio cutout” and “no empty background” are therefore expressed as positive composition requirements in the prompts rather than passed as a separate negative prompt.
+
 ## Evaluation gate before promotion
 
 1. Preserve the untouched base teacher as the baseline.
