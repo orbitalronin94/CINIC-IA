@@ -16,4 +16,4 @@ The first pass is based on the existing contact-sheet review and filename-to-pro
 
 ## Current inventory baseline
 
-The inventory has 517 Sana files across 11 batches of 47. The first two batches contain 47 byte-identical repeats, leaving 470 unique images. Expected partition sizes after exact-duplicate exclusion are 100 environment references, 240 character-style mismatches, 80 object references and 50 review holdouts. The build summary is authoritative if future inventory changes.
+The inventory has 517 Sana files across 11 batches of 47. Two batch pairs are byte-identical (BLOCK-01/BLOCK-02 and BLOCK-04/BLOCK-05), removing 94 repeated files and leaving 423 unique images. The current partitions contain 90 environment references, 216 character-style mismatches, 72 object references and 45 review holdouts. The build summary is authoritative if future inventory changes.
