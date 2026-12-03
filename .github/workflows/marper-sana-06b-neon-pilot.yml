@@ -72,7 +72,7 @@ jobs:
       - name: Generate six full-scene neon candidates
         run: |
           python scripts/generate_marper_sana_06b_neon_pilot.py \
-            --steps "\${{ inputs.steps }}" \
+            --steps "${{ inputs.steps }}" \
             --width 768 \
             --height 1152
 
@@ -96,7 +96,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: MARPER-SANA-SPRINT-0.6B-NEON-\${{ inputs.steps }}STEP
+          name: MARPER-SANA-SPRINT-0.6B-NEON-${{ inputs.steps }}STEP
           path: |
             output/sana-sprint-marper-neon-pilot/
             output-dependencies.txt
