@@ -25,6 +25,18 @@ PROMPT_FILE = Path("image_benchmarks/marper_sana_06b_neon_pilot/prompts.json")
 OUT = Path(os.environ.get("OUTPUT_DIR", "output/sana-sprint-marper-neon-pilot"))
 MAX_SEQUENCE_LENGTH = 300
 GUIDANCE_SCALE = 4.5
+STYLE_PREFIX = (
+    "MarperWorld neon-gothic cyberpunk dark fantasy key art, brutal mature seinen atmosphere, "
+    "painterly semi-realism, naturalistic anatomy, expressive faces, precise hand-inked contours, "
+    "extreme tactile material detail, cinematic three-plane composition. Deep petroleum blue and "
+    "midnight indigo shadows; electric turquoise and cyan stained-glass illumination; ultraviolet "
+    "violet and hot magenta dimensional glow; crimson neon corruption; emerald and acidic lime "
+    "accents; incandescent orange sparks; spectral ivory and white-gold highlights. Neon has "
+    "visible architectural or supernatural sources and reflects on wet stone, metal, feathers "
+    "and water. Full-bleed vertical 2:3 composition with complete environment extending to all "
+    "four edges, foreground, midground and background depth. Not a card, poster, character sheet, "
+    "studio cutout, chroma-key or empty void."
+)
 
 def rss_mb() -> float:
     try:
@@ -119,7 +131,8 @@ def main() -> int:
         for index, item in enumerate(prompts, start=1):
             tick = time.time()
             seed = int(item["seed"])
-            prompt = item["prompt"]
+            scene_prompt = item["prompt"]
+            prompt = f"{STYLE_PREFIX} {scene_prompt}"
             token_count = len(pipe.tokenizer(prompt, add_special_tokens=True, truncation=False)["input_ids"])
             if token_count > MAX_SEQUENCE_LENGTH:
                 raise ValueError(
@@ -156,6 +169,7 @@ def main() -> int:
                 "category": item["category"],
                 "seed": seed,
                 "prompt": prompt,
+                "scene_prompt": scene_prompt,
                 "prompt_token_count": token_count,
                 "file": str(target),
                 "width": image.width,
