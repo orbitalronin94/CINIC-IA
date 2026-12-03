@@ -7,6 +7,7 @@ on:
       - "scripts/prepare_marperworld_sana_lora_dataset.py"
       - "scripts/audit_marperworld_assets.py"
       - "training/marperworld_v1/image_inventory.jsonl"
+      - "training/marperworld_v1/STYLE-DATASETS-README.md"
       - "cards/review_manifest.json"
       - "cards/v1_selected_manifest.csv"
       - "cards/sprites/review/v1_selected/**"
