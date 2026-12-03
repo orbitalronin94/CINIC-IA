@@ -1,15 +1,13 @@
-name: MarperWorld Sana-Sprint 0.6B teacher LoRA CPU smoke
+name: MarperWorld Sana-Sprint 0.6B neon-style teacher LoRA CPU smoke
 
 on:
   workflow_dispatch:
     inputs:
       max_train_steps:
-        description: "Smoke-test steps (keep small on GitHub CPU runners)"
+        description: "Smoke-test steps only; this is not a convergence run"
         required: true
         type: choice
-        options:
-          - "10"
-          - "20"
+        options: ["10", "20"]
         default: "10"
 
 permissions:
@@ -24,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
-      HF_HOME: ${{ runner.temp }}/hf
+      HF_HOME: \${{ runner.temp }}/hf
       TORCH_NUM_THREADS: "4"
       TOKENIZERS_PARALLELISM: "false"
     steps:
@@ -33,6 +31,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             scripts/prepare_marperworld_sana_lora_dataset.py
+            scripts/patch_sana_lora_caption_loader.py
             training/marperworld_v1/train_candidates.jsonl
             training/marperworld_v1/curated_dataset_summary.json
 
@@ -68,12 +67,30 @@ jobs:
           print("SanaTransformer2DModel import: OK")
           PY
 
-      - name: Export frozen 33-image Marper style pilot
+      - name: Patch pinned trainer for checked per-image captions
+        run: |
+          python scripts/patch_sana_lora_caption_loader.py "$RUNNER_TEMP/diffusers/examples/dreambooth/train_dreambooth_lora_sana.py"
+          grep -q "MARPER_LOCAL_CAPTIONS_PATCH_V1" "$RUNNER_TEMP/diffusers/examples/dreambooth/train_dreambooth_lora_sana.py"
+          python "$RUNNER_TEMP/diffusers/examples/dreambooth/train_dreambooth_lora_sana.py" --help > "$RUNNER_TEMP/sana-trainer-help.txt"
+          grep -q -- "--instance_data_dir" "$RUNNER_TEMP/sana-trainer-help.txt"
+
+      - name: Export frozen 33-image neon Marper style pilot
         run: |
           python scripts/prepare_marperworld_sana_lora_dataset.py --fetch-missing --export-dir "$RUNNER_TEMP/marper_sana_06b_dataset"
           cat training/marperworld_v1/sana_lora_dataset_summary.json
-          test "$(find "$RUNNER_TEMP/marper_sana_06b_dataset/train" -type f | wc -l)" -eq 26
-          test "$(find "$RUNNER_TEMP/marper_sana_06b_dataset/validation" -type f | wc -l)" -eq 7
+          test "$(find "$RUNNER_TEMP/marper_sana_06b_dataset/train" -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' \) | wc -l)" -eq 26
+          test "$(find "$RUNNER_TEMP/marper_sana_06b_dataset/validation" -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' \) | wc -l)" -eq 7
+          DATASET_ROOT="$RUNNER_TEMP/marper_sana_06b_dataset" python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["DATASET_ROOT"])
+          train = [json.loads(x) for x in (root / "train/metadata.jsonl").read_text().splitlines() if x.strip()]
+          val = [json.loads(x) for x in (root / "validation/metadata.jsonl").read_text().splitlines() if x.strip()]
+          assert len(train) == 26 and len(val) == 7
+          assert all("electric turquoise" in x["prompt"] and "ultraviolet" in x["prompt"] for x in train + val)
+          assert len({x["file_name"] for x in train}) == 26
+          print("Per-image neon captions verified:", len(train), "train /", len(val), "validation")
+          PY
 
       - name: Train Sana-Sprint 0.6B teacher LoRA smoke test
         run: |
@@ -82,7 +99,7 @@ jobs:
             --instance_data_dir="$RUNNER_TEMP/marper_sana_06b_dataset/train" \
             --output_dir="output/marper_sana_06b_teacher_lora_cpu_smoke" \
             --mixed_precision="bf16" \
-            --instance_prompt="MarperWorld dark gothic seinen fantasy game illustration, mature natural anatomy, intricate Victorian-gothic and monastic architecture, tactile ink contours, painterly material detail, charcoal black, weathered bone, aged parchment, oxidised copper, dark teal, restrained candle amber, cinematic motivated lighting, atmospheric depth, serious tone; no chibi, no kawaii, no mascot proportions" \
+            --instance_prompt="MarperWorld neon-gothic cyberpunk dark fantasy illustration, mature natural anatomy, deep petroleum and midnight indigo shadows, electric turquoise and cyan, ultraviolet and hot magenta, crimson neon corruption, emerald and acidic lime, incandescent orange, spectral ivory and white-gold, monumental Gothic architecture, painterly material detail, cinematic motivated lighting, atmospheric depth; no chibi, no kawaii, no mascot proportions" \
             --resolution=256 \
             --center_crop \
             --train_batch_size=1 \
@@ -93,10 +110,10 @@ jobs:
             --learning_rate=5e-5 \
             --lr_scheduler="constant" \
             --lr_warmup_steps=0 \
-            --max_train_steps="${{ inputs.max_train_steps }}" \
-            --checkpointing_steps="${{ inputs.max_train_steps }}" \
+            --max_train_steps="\${{ inputs.max_train_steps }}" \
+            --checkpointing_steps="\${{ inputs.max_train_steps }}" \
             --checkpoints_total_limit=1 \
-            --max_sequence_length=128 \
+            --max_sequence_length=256 \
             --seed=20261203 \
             --report_to="tensorboard"
 
@@ -108,27 +125,29 @@ jobs:
           out = pathlib.Path("output/marper_sana_06b_teacher_lora_cpu_smoke")
           files = [{"path": str(p), "bytes": p.stat().st_size} for p in sorted(out.rglob("*")) if p.is_file()]
           record = {
-              "experiment": "MARPER-SANA-SPRINT-0.6B-TEACHER-LORA-CPU-SMOKE",
+              "experiment": "MARPER-SANA-SPRINT-0.6B-NEON-TEACHER-LORA-CPU-SMOKE",
               "base_model": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_teacher_diffusers",
+              "dataset": "MARPERWORLD-SANA-LORA-STYLE-PILOT-V2-NEON",
               "resolution": 256,
               "precision": "bf16",
               "rank": 8,
               "learning_rate": 5e-5,
               "seed": 20261203,
+              "caption_mode": "per_image_metadata_jsonl",
               "files": files
           }
-          (out / "experiment_manifest.json").write_text(json.dumps(record, indent=2) + "\\n")
+          (out / "experiment_manifest.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record, indent=2))
           PY
 
       - uses: actions/upload-artifact@v4
         with:
-          name: marper-sana-sprint-0.6b-teacher-lora-cpu-smoke
+          name: marper-sana-sprint-0.6b-neon-teacher-lora-cpu-smoke
           path: |
             output/marper_sana_06b_teacher_lora_cpu_smoke/
             training/marperworld_v1/sana_lora_dataset_summary.json
             training/marperworld_v1/sana_lora_train_manifest.jsonl
             training/marperworld_v1/sana_lora_validation_manifest.jsonl
-            ${{ runner.temp }}/marper_sana_06b_dataset/validation/
+            \${{ runner.temp }}/marper_sana_06b_dataset/validation/
           if-no-files-found: error
           retention-days: 30
