@@ -1,0 +1,105 @@
+name: MARPER — Sana-Sprint 0.6B neon full-scene pilot (CPU)
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Distilled Sana-Sprint inference steps"
+        required: true
+        default: "2"
+        type: choice
+        options: ["1", "2", "4"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marper-sana-06b-neon-pilot
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate six full-scene neon candidates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_PROGRESS_BARS: "0"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+      MODEL_REVISION: "main"
+      OUTPUT_DIR: "output/sana-sprint-marper-neon-pilot"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+
+      - name: Install Sana-Sprint inference dependencies
+        run: |
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+
+      - name: Verify Sana-Sprint pipeline and prompt suite
+        run: |
+          python - <<'PY'
+          import json, torch, diffusers
+          from diffusers import SanaSprintPipeline
+          prompts = json.load(open("image_benchmarks/marper_sana_06b_neon_pilot/prompts.json"))
+          assert len(prompts) == 6
+          assert all("full-bleed" not in p["prompt"].lower() for p in prompts)
+          print("torch:", torch.__version__)
+          print("diffusers:", diffusers.__version__)
+          print("SanaSprintPipeline:", SanaSprintPipeline)
+          print("CPU capability:", torch.backends.cpu.get_cpu_capability())
+          print("Prompts:", len(prompts))
+          PY
+
+      - name: Compile-check generator
+        run: python -m py_compile scripts/generate_marper_sana_06b_neon_pilot.py
+
+      - name: Generate six full-scene neon candidates
+        run: |
+          python scripts/generate_marper_sana_06b_neon_pilot.py \
+            --steps "\${{ inputs.steps }}" \
+            --width 768 \
+            --height 1152
+
+      - name: Verify candidate set and record model revision
+        run: |
+          test -s "$OUTPUT_DIR/manifest.json"
+          test -s "$OUTPUT_DIR/contact_sheet.jpg"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("output/sana-sprint-marper-neon-pilot")
+          m = json.loads((root / "manifest.json").read_text())
+          assert m["status"] == "success", m.get("error")
+          assert m["training"] is False
+          assert m["adapter"] is None
+          assert len(m["assets"]) == 6
+          assert m["model_revision"]
+          print("Verified", len(m["assets"]), "unreviewed candidates from", m["model_revision"])
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MARPER-SANA-SPRINT-0.6B-NEON-\${{ inputs.steps }}STEP
+          path: |
+            output/sana-sprint-marper-neon-pilot/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
