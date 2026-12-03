@@ -103,6 +103,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MARPERWORLD-PRETRAIN-SWEEP-BATCH-${{ matrix.batch }}
-          path: image_benchmarks/marper_pretrain_sweep/batch_${{ matrix.batch }}/
+          path: image_benchmarks/marper_pretrain_sweep/batch_0${{ matrix.batch }}/
           if-no-files-found: ignore
           retention-days: 90
