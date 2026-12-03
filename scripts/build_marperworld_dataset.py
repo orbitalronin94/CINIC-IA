@@ -31,6 +31,9 @@ SANA_ENV={
 "10_special_final_mirror.png"}
 SANA_REVIEW={"02_monk_glossator.png","07_lyre_pair.png","08_maat_balance.png",
 "09_amaterasu_solar_disc.png","11_special_marper_dream.png"}
+SANA_OBJECTS={"04_token_triptych.png","05_pomegranate_pair.png","06_mjolnir_pair.png",
+"10_maat_feather.png","12_final_mirror.png","13_teal_ink_bottle.png",
+"14_belladonna_flower.png","15_ergot_and_blank_scroll.png"}
 SANA_NEG={
 "01_dreamer.png","01_dreamer_stylus.png","02_monk_hologram_scroll.png",
 "03_monk_token_rosary.png","03_prometheus_corrupt.png","04_prometheus_pure.png",
@@ -95,7 +98,7 @@ def main():
  canonical={}
  for h,group in byhash.items():
   canonical[h]=sorted(group,key=lambda x:(priority(x),x["path"]))[0]["path"]
- out=[]; counts=Counter(); train=[]; neg=[]; review=[]; excluded=[]
+ out=[]; counts=Counter(); train=[]; neg=[]; review=[]; excluded=[]; sana_style_buckets=defaultdict(list)
  for r in rows:
   p=r["path"]; name=Path(p).name; grp=r["source_group"]
   label="excluded_reference_only"; reason=REASONS["external"]; split="excluded"
@@ -134,6 +137,14 @@ def main():
   item={k:r.get(k) for k in ("asset_id","path","source_group","category","width","height","format","has_alpha","sha256")}
   item.update(curation_label=label,reason=reason,review_status=visual,split=split,
               exact_duplicate_of=canonical.get(r.get("sha256")) if is_dup else None)
+  if grp=="sana_sprint_1_6b":
+   if name in SANA_ENV: style_bucket="fit_environment_reference"
+   elif name in SANA_OBJECTS: style_bucket="object_auxiliary_reference"
+   elif name in SANA_REVIEW: style_bucket="individual_review_holdout"
+   elif name in SANA_NEG: style_bucket="character_style_mismatch"
+   else: style_bucket="unclassified_holdout"
+   item["style_dataset"]=style_bucket
+   if not is_dup: sana_style_buckets[style_bucket].append(item)
   if grp=="incoming_mature_sprite":
    role,quality,note=INCOMING_SPRITES.get(name,("unknown","review_required","No per-asset decision; hold out."))
    item.update(asset_role=role,quality_tier=quality,production_readiness="concept_art_requires_sprite_cleanup",
@@ -148,6 +159,10 @@ def main():
  write("curation_manifest.jsonl",out); write("train_candidates.jsonl",train)
  write("negative_and_rejects.jsonl",neg); write("review_queue.jsonl",review)
  write("excluded_and_duplicates.jsonl",excluded)
+ # Sana style partitions are separate, path-based datasets. No image bytes are copied,
+ # and exact duplicates are excluded. Environment positives are NOT character positives.
+ for bucket,items in sorted(sana_style_buckets.items()):
+  write("sana_style_"+bucket+".jsonl",items)
  # Build identity preference drafts only where a user source reference and a rejected
  # V1 output share the same catalogue identity. They remain drafts, never auto-trained.
  review_path=ROOT/"cards/review_manifest.json"
@@ -204,6 +219,7 @@ def main():
  "exact_duplicate_extra_files":sum(1 for x in out if x["split"]=="duplicate_excluded"),
  "counts_by_label_split":[{"label":k[0],"split":k[1],"count":v} for k,v in sorted(counts.items())],
  "training_candidate_files":len(train),"negative_reject_files":len(neg),"v1_identity_reject_files":sum(1 for x in neg if x["source_group"]=="marper_v1_rejected_identity"),"holdout_review_files":len(review),"identity_preference_draft_pairs":len(preference_pairs),"identity_positive_reference_files":len(identity_refs),
+ "sana_style_dataset_counts":{k:len(v) for k,v in sorted(sana_style_buckets.items())},
  "training_policy":"Positive candidates, canonical references, hard negatives, preference drafts and holdouts are separate. The 151 user-rejected V1 images are hard negatives/evaluation-only and never positive diffusion examples. 420 legacy chibi-prompt character outputs are unconfirmed negative candidates and remain in the review queue. 23 original user sprites are immutable identity references and separate identity-positive candidates. Text-only V2 outputs remain holdouts until individually reviewed. Negative examples are never mixed into ordinary positive diffusion training. Exact duplicates are excluded.",
  "limitations":"The identity pairs are draft comparisons derived from explicit user-level rejection of the V1 shortlist; each pair still needs individual review before preference training. Incoming sprites need alpha/background cleanup, normalized canvas and pivot, 96/128 px readability tests, near-duplicate review, accurate captions and final approval. Small-data fine-tuning must be a low-step pilot with a fixed holdout and identity prompts; this manifest alone does not authorize or start weight updates."
  }
