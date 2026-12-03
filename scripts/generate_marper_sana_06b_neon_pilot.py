@@ -26,16 +26,15 @@ OUT = Path(os.environ.get("OUTPUT_DIR", "output/sana-sprint-marper-neon-pilot"))
 MAX_SEQUENCE_LENGTH = 300
 GUIDANCE_SCALE = 4.5
 STYLE_PREFIX = (
-    "MarperWorld neon-gothic cyberpunk dark fantasy key art, brutal mature seinen atmosphere, "
-    "painterly semi-realism, naturalistic anatomy, expressive faces, precise hand-inked contours, "
-    "extreme tactile material detail, cinematic three-plane composition. Deep petroleum blue and "
-    "midnight indigo shadows; electric turquoise and cyan stained-glass illumination; ultraviolet "
-    "violet and hot magenta dimensional glow; crimson neon corruption; emerald and acidic lime "
-    "accents; incandescent orange sparks; spectral ivory and white-gold highlights. Neon has "
-    "visible architectural or supernatural sources and reflects on wet stone, metal, feathers "
-    "and water. Full-bleed vertical 2:3 composition with complete environment extending to all "
-    "four edges, foreground, midground and background depth. Not a card, poster, character sheet, "
-    "studio cutout, chroma-key or empty void."
+    "MarperWorld neon-gothic cyberpunk dark fantasy key art, brutal mature seinen, "
+    "painterly semi-realism, natural anatomy, expressive faces, hand-inked contours, "
+    "tactile materials and cinematic three-plane composition. Palette: petroleum blue "
+    "and midnight indigo shadows; electric turquoise and cyan stained glass; ultraviolet, "
+    "hot magenta and crimson corruption; emerald and acidic lime; incandescent orange; "
+    "spectral ivory and white-gold. Motivated neon sources reflect on wet stone, metal, "
+    "feathers and water. Full-bleed vertical 2:3 scene with environment across all edges "
+    "and readable foreground, middle-ground and background. No card frame, studio cutout, "
+    "chroma-key or empty void."
 )
 
 def rss_mb() -> float:
