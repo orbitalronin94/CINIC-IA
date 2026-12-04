@@ -1,4 +1,4 @@
-name: MarperWorld Sana 0.6B LoRA visual verification
+name: MarperWorld Sana 0.6B LoRA V2 — paired visual verification
 
 on:
   push:
