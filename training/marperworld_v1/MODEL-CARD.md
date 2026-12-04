@@ -8,11 +8,11 @@
 - The project is not trained from scratch. Preserve and disclose the Sana-Sprint lineage.
 
 ## Training status — 2026-12-04
-- Curated positive set: **143 unique images**; deterministic stratified split: **114 train / 29 validation**.
+- Curated positive set: **145 unique images**; deterministic stratified split: **115 train / 30 validation**.
 - Negative/rejected images in positive training: **0**.
 - Canonical identity-reference-only images in this LoRA run: **0**.
 - Exact duplicates in the positive set: **0**.
-- Sana-Sprint 0.6B BF16 LoRA pilot: **180 optimizer steps completed** on GitHub Actions CPU.
+- Sana-Sprint 0.6B BF16 LoRA pilot: **180 optimizer steps completed**; V2: **900 steps completed**; V3 caption-aware training is currently running on GitHub Actions CPU.
 - LoRA adapter: `pytorch_lora_weights.safetensors` (6,237,512 bytes); checkpoints at steps 90 and 180 were also saved.
 - Training run: [47303463388](https://github.com/orbitalronin94/CINIC-IA/actions/runs/47303463388).
 - Downloadable artifact: [marperworld-sana-06b-lora-47303463388](https://github.com/orbitalronin94/CINIC-IA/actions/runs/47303463388).
@@ -68,7 +68,7 @@ Evaluate separately for:
 Loss alone is not a sufficient quality metric. Use fixed prompts, seeds and evaluation sets; report human preference and asset usability.
 
 ## Known limitations
-- The 0.6B LoRA is a short pilot at 256px training resolution and 180 steps; it may underfit or overfit and must not be presented as production-ready.
+- The 0.6B LoRA experiments use 256px training resolution and remain experimental; V2's paired visual check showed only a weak apparent change. V3 is testing per-image captions and is not production-ready until paired evaluation passes.
 - The LoRA has not yet passed paired visual evaluation.
 - The four-scene 1.6B test is a separate generation experiment, not evidence that the 0.6B LoRA works on 1.6B.
 - Existing tournament outputs were generated at two inference steps and should not be mistaken for final quality.
