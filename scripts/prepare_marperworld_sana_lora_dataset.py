@@ -20,7 +20,7 @@ STYLE = (
     "MarperWorld dark gothic cyberpunk seinen fantasy game artwork, extremely "
     "ornate dark mythological worldbuilding, hand-painted ink contours, tactile "
     "painterly surfaces, charcoal black, weathered bone, aged parchment, oxidised "
-    "copper, deep neon teal and restrained toxic magenta with candle amber, "
+    "copper, toxic magenta, electric cyan and ultraviolet neon as dominant integrated light sources in architecture, anatomy, armour, machinery, stained glass, inscriptions, water, smoke and reflections; strong volumetric neon lighting visible at thumbnail scale; candle amber reserved for human memory and fire, "
     "dramatic cinematic motivated lighting, dense atmospheric depth, brutal "
     "baroque detail, mature serious tone, coherent visual identity, no chibi, "
     "no kawaii, no mascot proportions."
