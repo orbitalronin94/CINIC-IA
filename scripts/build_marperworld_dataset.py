@@ -42,7 +42,8 @@ ROOT_NEG={
 ROOT_REVIEW={"IsisPura.jpeg","OrfeoPuro.jpeg","TsukuyomiCorrupto.jpeg",
 "1796372583614.jpg","1796372587956.jpg"}
 SANA_ENV={
-"scene_01_four_testimonies.png","scene_03_corrupted_saints.png",\n"01_hub_scriptorium.png","02_hub_cloister.png","03_hub_scroll_cell.png",
+"scene_01_four_testimonies.png","scene_03_corrupted_saints.png",
+"01_hub_scriptorium.png","02_hub_cloister.png","03_hub_scroll_cell.png",
 "04_hub_console.png","05_hub_silicon_abbey.png","06_arena_greek.png",
 "07_arena_norse.png","08_arena_egyptian.png","09_arena_japanese.png",
 "10_special_final_mirror.png"}
