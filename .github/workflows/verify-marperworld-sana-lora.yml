@@ -1,6 +1,12 @@
 name: MarperWorld Sana 0.6B LoRA visual verification
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/verify-marperworld-sana-lora.yml"
+      - "scripts/verify_marperworld_sana_lora.py"
+      - "image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v1.json"
   workflow_dispatch:
     inputs:
       artifact_run_id:
@@ -32,8 +38,8 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: marperworld-sana-06b-lora-${{ inputs.artifact_run_id }}
-          run-id: ${{ inputs.artifact_run_id }}
+          name: marperworld-sana-06b-lora-${{ inputs.artifact_run_id || '47303463388' }}
+          run-id: ${{ inputs.artifact_run_id || '47303463388' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: artifact
 
@@ -66,7 +72,7 @@ jobs:
             --artifact-dir artifact/adapter \
             --prompt-file image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v1.json \
             --output-dir output/marperworld_sana_06b_visual_verification \
-            --steps "${{ inputs.steps }}" \
+            --steps "${{ inputs.steps || '8' }}" \
             --width 384 --height 576 --threads 4
 
       - name: Upload visual comparison and report
