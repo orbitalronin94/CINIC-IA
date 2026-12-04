@@ -1,6 +1,13 @@
 name: MARPER — Sana-Sprint 0.6B neon full-scene pilot (CPU)
 
 on:
+  push:
+    branches:
+      - experiment/marper-sana-06b-lora
+    paths:
+      - ".github/workflows/marper-sana-06b-neon-pilot.yml"
+      - "scripts/generate_marper_sana_06b_neon_pilot.py"
+      - "image_benchmarks/marper_sana_06b_neon_pilot/prompts.json"
   workflow_dispatch:
     inputs:
       steps:
