@@ -1,9 +1,6 @@
 name: MarperWorld Sana teacher LoRA CPU pilot
 
 on:
-  workflow_run:
-    workflows: ["Build MarperWorld curated dataset V1"]
-    types: [completed]
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,7 +17,7 @@ concurrency:
 
 jobs:
   train:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
