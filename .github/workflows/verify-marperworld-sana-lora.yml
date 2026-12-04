@@ -12,7 +12,7 @@ on:
       artifact_run_id:
         description: "Successful LoRA training run ID"
         required: true
-        default: "47303463388"
+        default: "47340574987"
         type: string
       steps:
         description: "Denoising steps per image"
@@ -38,8 +38,8 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: marperworld-sana-06b-lora-${{ inputs.artifact_run_id || '47303463388' }}
-          run-id: ${{ inputs.artifact_run_id || '47303463388' }}
+          name: marperworld-sana-06b-lora-v2-${{ inputs.artifact_run_id || '47340574987' }}
+          run-id: ${{ inputs.artifact_run_id || '47340574987' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: artifact
 
@@ -67,12 +67,13 @@ jobs:
           TORCH_NUM_THREADS: "4"
           TOKENIZERS_PARALLELISM: "false"
         run: |
-          test -s artifact/adapter/output/marperworld_sana_06b_full_lora_cpu/pytorch_lora_weights.safetensors
+          test -s artifact/adapter/output/marperworld_sana_06b_lora_v2_cpu/pytorch_lora_weights.safetensors
           python scripts/verify_marperworld_sana_lora.py \
             --artifact-dir artifact/adapter \
             --prompt-file image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v1.json \
             --output-dir output/marperworld_sana_06b_visual_verification \
             --steps "${{ inputs.steps || '8' }}" \
+            --scenes scene_01_four_testimonies,scene_03_corrupted_saints \
             --width 384 --height 576 --threads 4
 
       - name: Upload visual comparison and report
