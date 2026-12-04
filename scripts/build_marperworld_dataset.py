@@ -18,7 +18,9 @@ ROOT_POS={
 "ArenaJaponesa.jpeg","ArenaNórdica.jpeg","Celda.jpeg","Consola.jpeg","Convento.jpeg",
 "EscribaCiego.jpeg","FenrirCorrupto.jpeg","FenrirPuro.jpeg","IzanagieIzanamiCorruptos.jpeg",
 "MaatPura.jpeg","Monje.jpeg","OsirisCorrupto.jpeg","OsirisPuro.jpeg","PrometeoCorrupto.jpeg",
-"PrometeoPuro.jpeg","Scriptorium.jpeg","SombraQueTeHaceMirarAtrás.jpeg","Soñador.jpeg","ThorCorrupto.jpeg"}
+"PrometeoPuro.jpeg","Scriptorium.jpeg","SombraQueTeHaceMirarAtrás.jpeg","Soñador.jpeg","ThorCorrupto.jpeg",
+"CampanaDelJuicio.jpeg","ArchivoDeLosPendientes.jpeg","DiezmoDeLasAlmas.jpeg",
+"ElJugueteDeMadera.jpeg","CapillaDeSantaMeloria.jpeg","ConcilioDeLosEnmascarados.jpeg"}
 ROOT_NEG={
 " EnemigoSombraPequeña.jpeg","AmaterasuPura.jpeg","GargolaDelCampanario.jpeg",
 "HadesyPerséfoneCorruptos.jpeg","HadesyPerséfonePuros.jpeg","NiñaDeLaVela.jpeg",
