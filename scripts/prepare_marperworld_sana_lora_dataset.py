@@ -113,7 +113,7 @@ def main():
         shutil.copy2(ROOT / path, target)
 
     def write_jsonl(path, items):
-        path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\\n" for x in items), encoding="utf-8")
+        path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in items), encoding="utf-8")
     write_jsonl(OUT_TRAIN, train)
     write_jsonl(OUT_VAL, val)
     summary = {
@@ -129,7 +129,7 @@ def main():
         "export_dir": str(export),
         "training_note": "All 113 manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
     }
-    OUT_SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT_SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
     if len(train) + len(val) != 113 or not train or not val:
         raise SystemExit("Dataset export count validation failed.")
