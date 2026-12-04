@@ -5,6 +5,11 @@ on:
     workflows: ["Build MarperWorld curated dataset V1"]
     types: [completed]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/train-marperworld-sana-lora.yml"
+      - "scripts/prepare_marperworld_sana_lora_dataset.py"
 
 permissions:
   contents: read
@@ -61,7 +66,7 @@ jobs:
           print("SanaTransformer2DModel import: OK")
           PY
 
-      - name: Prepare isolated 33-image style dataset
+      - name: Prepare all 113 curated positive images
         env:
           HF_HOME: ${{ runner.temp }}/hf
         run: |
@@ -69,16 +74,16 @@ jobs:
           cat training/marperworld_v1/sana_lora_dataset_summary.json
           find "$RUNNER_TEMP/marperworld_sana_lora_dataset" -type f | wc -l
 
-      - name: Train 10-step BF16 LoRA on SANA-Sprint teacher
+      - name: Train full-dataset BF16 LoRA on SANA-Sprint 0.6B teacher
         env:
           HF_HOME: ${{ runner.temp }}/hf
           TORCH_NUM_THREADS: "4"
           TOKENIZERS_PARALLELISM: "false"
         run: |
           python "$RUNNER_TEMP/diffusers/examples/dreambooth/train_dreambooth_lora_sana.py" \
-            --pretrained_model_name_or_path="Efficient-Large-Model/SANA_Sprint_1.6B_1024px_teacher_diffusers" \
+            --pretrained_model_name_or_path="Efficient-Large-Model/Sana_Sprint_0.6B_1024px_teacher_diffusers" \
             --instance_data_dir="$RUNNER_TEMP/marperworld_sana_lora_dataset/train" \
-            --output_dir="output/marperworld_sana_teacher_lora_cpu_pilot" \
+            --output_dir="output/marperworld_sana_06b_full_lora_cpu" \
             --mixed_precision="bf16" \
             --instance_prompt="MarperWorld dark gothic seinen fantasy game illustration, hand-painted ink contours, charcoal black, weathered bone, aged parchment, oxidised copper, dark teal, restrained candle amber, cinematic atmospheric depth, mature serious tone" \
             --resolution=256 \
@@ -86,16 +91,16 @@ jobs:
             --train_batch_size=1 \
             --gradient_accumulation_steps=1 \
             --gradient_checkpointing \
-            --rank=4 \
-            --lora_alpha=4 \
-            --learning_rate=5e-5 \
+            --rank=8 \
+            --lora_alpha=8 \
+            --learning_rate=1e-5 \
             --lr_scheduler="constant" \
             --lr_warmup_steps=0 \
-            --max_train_steps=10 \
-            --checkpointing_steps=10 \
-            --checkpoints_total_limit=1 \
+            --max_train_steps=180 \
+            --checkpointing_steps=90 \
+            --checkpoints_total_limit=2 \
             --max_sequence_length=128 \
-            --seed=20261202 \
+            --seed=20261204 \
             --report_to="tensorboard"
 
       - name: Verify adapter output
@@ -105,7 +110,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: marperworld-sana-teacher-lora-cpu-pilot
+          name: marperworld-sana-06b-full-curated-lora-cpu
           path: |
             output/marperworld_sana_teacher_lora_cpu_pilot/
             training/marperworld_v1/sana_lora_dataset_summary.json
