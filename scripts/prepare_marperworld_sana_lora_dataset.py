@@ -29,6 +29,8 @@ STYLE = (
 def humanize(path: str) -> str:
     import re
     curated_names = {
+        "scene_01_four_testimonies": "The Abbey of Four Testimonies",
+        "scene_03_corrupted_saints": "The Procession of the Corrupted Saints",
         "1796372403017": "The Bell of the Unfinished Cathedral",
         "1796372419378": "The Child Beneath the Broken Moon",
         "1796372465213": "The Throne of the Tithe",
@@ -48,7 +50,7 @@ def humanize(path: str) -> str:
 
 def kind_for(name: str) -> str:
     s = name.lower()
-    if any(k in s for k in ("arena", "hub", "abbey", "abad", "convent", "convento", "scriptorium", "cloister", "celda", "cell", "consola", "temple", "templo")):
+    if any(k in s for k in ("arena", "hub", "abbey", "abad", "convent", "convento", "scriptorium", "cloister", "celda", "cell", "consola", "temple", "templo", "procession", "procesion")):
         return "environment concept; architecture, scale, spatial storytelling and lighting are the focal points"
     if any(k in s for k in ("bell", "campana", "scroll", "pergamino", "token", "feather", "pluma", "pomegranate", "granada", "lyre", "lira", "ankh", "mirror", "espejo", "ink", "tinta", "relic", "reliquia")):
         return "artifact and prop concept; preserve material design, silhouette, ornament and readable construction"
