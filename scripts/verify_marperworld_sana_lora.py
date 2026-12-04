@@ -127,12 +127,10 @@ def main() -> None:
             tile = ImageOps.contain(image.convert("RGB"), (384, 576))
             canvas = Image.new("RGB", (400, 620), "white")
             canvas.paste(tile, ((400 - tile.width) // 2, 28))
-            ImageDraw.Draw(canvas).text((12, 8), f"{item['title']} — {label}", fill="black")
+            ImageDraw.Draw(canvas).text((12, 8), f"{item['title']} - {label}", fill="black")
             contact_tiles.append(canvas)
 
         del base_image, lora_image
-        if hasattr(pipe, "maybe_free_model_hooks"):
-            pipe.maybe_free_model_hooks()
 
     sheet = Image.new("RGB", (800, 620 * len(scene_ids)), "white")
     for i, tile in enumerate(contact_tiles):
