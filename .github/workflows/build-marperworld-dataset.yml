@@ -13,6 +13,7 @@ on:
       - "cards/sprites/review/v1_selected/**"
       - "cards/sprites/review/v2/**"
       - ".github/workflows/build-marperworld-dataset.yml"
+      - "training/marperworld_v1/.trigger-rebuild-dataset"
   workflow_dispatch:
 permissions:
   contents: write
