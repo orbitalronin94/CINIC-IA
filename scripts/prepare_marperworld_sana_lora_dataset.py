@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
-"""Prepare a conservative, reproducible Sana LoRA style pilot dataset.
+"""Prepare the complete curated positive MarperWorld set for Sana-Sprint 0.6B LoRA.
 
-Revision 1.1: manifests record the shared-prompt DreamBooth training mode.
-
-The consuming workflow checks the pinned Diffusers/Hub/Transformers API stack before training.
-
-Only 23 manually selected legacy MarperWorld artworks and the first 10
-Sana environment concepts are included. Repeated environment tournament
-blocks, user identity-reference JPEGs, hard negatives and unreviewed candidates
-are deliberately excluded.
+All unique positive_selected records are used. Negative, rejected, external,
+unreviewed and identity-reference-only images are intentionally excluded.
+The validation split is deterministic and stratified by source family.
 """
 from __future__ import annotations
-import argparse, hashlib, json, math, re, shutil, urllib.request, urllib.parse
+import argparse, hashlib, json, math, shutil, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,35 +17,43 @@ OUT_VAL = BASE / "sana_lora_validation_manifest.jsonl"
 OUT_SUMMARY = BASE / "sana_lora_dataset_summary.json"
 
 STYLE = (
-    "MarperWorld dark gothic seinen fantasy game illustration, hand-painted "
-    "ink contours and tactile painterly surfaces, charcoal black, weathered "
-    "bone, aged parchment, oxidised copper, dark teal and restrained candle "
-    "amber, cinematic motivated lighting, atmospheric depth, mature serious "
-    "tone, no chibi, no kawaii, no mascot proportions."
+    "MarperWorld dark gothic cyberpunk seinen fantasy game artwork, extremely "
+    "ornate dark mythological worldbuilding, hand-painted ink contours, tactile "
+    "painterly surfaces, charcoal black, weathered bone, aged parchment, oxidised "
+    "copper, deep neon teal and restrained toxic magenta with candle amber, "
+    "dramatic cinematic motivated lighting, dense atmospheric depth, brutal "
+    "baroque detail, mature serious tone, coherent visual identity, no chibi, "
+    "no kawaii, no mascot proportions."
 )
 
 def humanize(path: str) -> str:
+    import re
     stem = Path(path).stem
-    stem = re.sub(r"^\d+_", "", stem)
+    stem = re.sub(r"^\\d+_", "", stem)
     stem = re.sub(r"(?<=[a-záéíóúñ])(?=[A-ZÁÉÍÓÚÑ])", " ", stem)
     stem = stem.replace("_", " ").replace("-", " ")
-    return re.sub(r"\s+", " ", stem).strip()
+    return re.sub(r"\\s+", " ", stem).strip()
 
-def load_rows(fetch_missing: bool = False):
-    if not SOURCE.exists():
-        raise SystemExit(f"Missing {SOURCE}; run the curation builder first.")
+def kind_for(name: str) -> str:
+    s = name.lower()
+    if any(k in s for k in ("arena", "hub", "abbey", "abad", "convent", "convento", "scriptorium", "cloister", "celda", "cell", "consola", "temple", "templo")):
+        return "environment concept; architecture, scale, spatial storytelling and lighting are the focal points"
+    if any(k in s for k in ("bell", "campana", "scroll", "pergamino", "token", "feather", "pluma", "pomegranate", "granada", "lyre", "lira", "ankh", "mirror", "espejo", "ink", "tinta", "relic", "reliquia")):
+        return "artifact and prop concept; preserve material design, silhouette, ornament and readable construction"
+    if any(k in s for k in ("fenrir", "thor", "osiris", "maat", "prometheus", "prometeo", "hades", "isis", "orfeo", "amaterasu", "tsukuyomi", "izanagi", "pers")):
+        return "mythic character or creature concept; preserve iconic silhouette, anatomy, costume, materials and mythic identity"
+    return "character, creature or lore concept artwork; preserve distinctive silhouette, anatomy, costume, materials and signature props"
+
+def load_rows(fetch_missing: bool):
+    if not SOURCE.is_file():
+        raise SystemExit(f"Missing curated positive manifest: {SOURCE}")
     rows = [json.loads(x) for x in SOURCE.read_text(encoding="utf-8").splitlines() if x.strip()]
-    chosen = []
-    for r in rows:
-        p = r["path"]
-        if r.get("source_group") == "legacy_root_art":
-            chosen.append(r)
-        elif r.get("source_group") == "sana_sprint_1_6b" and "/BLOCK-01/" in p:
-            chosen.append(r)
-    # Exact duplicate protection, stable canonical order.
+    rows = [r for r in rows if r.get("curation_label") == "positive_selected" and r.get("split") == "train_candidate"]
+    if not rows:
+        raise SystemExit("No positive_selected train_candidate rows found.")
     seen = set()
     unique = []
-    for r in sorted(chosen, key=lambda x: x["path"]):
+    for r in sorted(rows, key=lambda x: x["path"]):
         h = r.get("sha256")
         if h and h in seen:
             continue
@@ -64,25 +67,24 @@ def load_rows(fetch_missing: bool = False):
             try:
                 urllib.request.urlretrieve(url, source_file)
             except Exception as exc:
-                raise SystemExit(f"Could not fetch {r['path']} from repository: {exc}")
+                raise SystemExit(f"Could not fetch {r['path']}: {exc}")
         if not source_file.is_file():
             raise SystemExit(f"Missing source image: {r['path']}")
         unique.append(r)
-    roots = sum(x["source_group"] == "legacy_root_art" for x in unique)
-    envs = sum(x["source_group"] == "sana_sprint_1_6b" for x in unique)
-    if roots != 23 or envs != 10 or len(unique) != 33:
-        raise SystemExit(f"Unexpected pilot pool: total={len(unique)}, legacy_art={roots}, sana_block01={envs}; expected 33/23/10")
+    if len(unique) != 113:
+        raise SystemExit(f"Expected all 113 curated positive unique images; found {len(unique)}")
     return unique
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--export-dir", type=Path, default=Path("output/marperworld_sana_lora_dataset"))
-    ap.add_argument("--fetch-missing", action="store_true", help="Download only the 33 selected source images from this repository if sparse checkout omitted them.")
+    ap.add_argument("--export-dir", type=Path, default=Path("output/marperworld_sana_06b_full_dataset"))
+    ap.add_argument("--fetch-missing", action="store_true")
     args = ap.parse_args()
-    rows = load_rows(fetch_missing=args.fetch_missing)
+    rows = load_rows(args.fetch_missing)
+
     groups = {}
     for r in rows:
-        groups.setdefault(r["source_group"], []).append(r)
+        groups.setdefault(r.get("source_group", "unknown"), []).append(r)
     validation_paths = set()
     for group, items in groups.items():
         ranked = sorted(items, key=lambda x: hashlib.sha256((x["path"] + x.get("sha256", "")).encode()).hexdigest())
@@ -94,46 +96,43 @@ def main():
     for r in rows:
         path = r["path"]
         subject = humanize(path)
-        is_environment = r["source_group"] == "sana_sprint_1_6b"
-        caption = f"{STYLE} Subject: {subject}. " + (
-            "Environment concept art; architecture and spatial storytelling are the focal point."
-            if is_environment else
-            "MarperWorld lore artwork; preserve the depicted subject's distinctive silhouette and concept."
-        )
+        kind = kind_for(subject)
+        caption = f"{STYLE} Subject: {subject}. {kind}."
         split = "validation" if path in validation_paths else "train"
         record = {
             "asset_id": r["asset_id"], "image": path, "caption": caption,
-            "split": split, "source_group": r["source_group"],
-            "sha256": r.get("sha256"), "subject": subject,
-            "caption_mode": "shared_instance_prompt_style_lora"
+            "split": split, "source_group": r.get("source_group"),
+            "category": r.get("category"), "sha256": r.get("sha256"),
+            "subject": subject, "asset_kind": kind,
+            "caption_mode": "shared_style_prompt_with_subject_caption"
         }
         (val if split == "validation" else train).append(record)
-        target_dir = export / ("validation" if split == "validation" else "train")
+        target_dir = export / split
         target_dir.mkdir(parents=True, exist_ok=True)
-        suffix = Path(path).suffix.lower()
-        target = target_dir / f"{r['asset_id']}{suffix}"
+        target = target_dir / f'{r["asset_id"]}{Path(path).suffix.lower()}'
         shutil.copy2(ROOT / path, target)
 
     def write_jsonl(path, items):
-        path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in items), encoding="utf-8")
+        path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\\n" for x in items), encoding="utf-8")
     write_jsonl(OUT_TRAIN, train)
     write_jsonl(OUT_VAL, val)
     summary = {
-        "dataset_id": "MARPERWORLD-SANA-LORA-STYLE-PILOT-V1",
-        "status": "prepared_not_trained",
-        "base_family": "SANA-Sprint 1.6B teacher-compatible SanaTransformer",
+        "dataset_id": "MARPERWORLD-SANA-SPRINT-0.6B-FULL-CURATED-V1",
+        "status": "prepared_for_full_curated_positive_lora_training",
+        "base_model": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_teacher_diffusers",
         "source_count": len(rows), "train_count": len(train), "validation_count": len(val),
-        "legacy_root_art": sum(x["source_group"] == "legacy_root_art" for x in rows),
-        "unique_sana_environment_block01": sum(x["source_group"] == "sana_sprint_1_6b" for x in rows),
-        "identity_reference_images_excluded": 23,
-        "v1_hard_negatives_excluded": 151,
-        "repeated_sana_tournament_blocks_excluded": True,
-        "validation_grouped_by_source_family": True,
+        "source_groups": {k: len(v) for k, v in sorted(groups.items())},
+        "negative_and_rejected_images_included": 0,
+        "identity_reference_only_images_included": 0,
+        "exact_duplicates_included": 0,
+        "split_method": "deterministic 20 percent validation, stratified by source family",
         "export_dir": str(export),
-        "training_note": "Style-only pilot. Identity references need background cleanup and separate identity-conditioned training; negatives are evaluation/preference-only."
+        "training_note": "All 113 manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
     }
-    OUT_SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT_SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
+    if len(train) + len(val) != 113 or not train or not val:
+        raise SystemExit("Dataset export count validation failed.")
 
 if __name__ == "__main__":
     main()
