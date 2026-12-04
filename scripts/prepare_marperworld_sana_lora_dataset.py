@@ -107,6 +107,7 @@ def main():
 
     train, val = [], []
     export = args.export_dir.resolve()
+    imagefolder_metadata = {"train": [], "validation": []}
     for r in rows:
         path = r["path"]
         subject = humanize(path)
@@ -125,6 +126,15 @@ def main():
         target_dir.mkdir(parents=True, exist_ok=True)
         target = target_dir / f'{r["asset_id"]}{Path(path).suffix.lower()}'
         shutil.copy2(ROOT / path, target)
+        imagefolder_metadata[split].append({"file_name": target.name, "caption": caption})
+
+    # Hugging Face ImageFolder consumes per-image prompts from metadata.jsonl.
+    for split_name, records in imagefolder_metadata.items():
+        metadata_path = export / split_name / "metadata.jsonl"
+        metadata_path.write_text(
+            "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in records),
+            encoding="utf-8",
+        )
 
     def write_jsonl(path, items):
         path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in items), encoding="utf-8")
