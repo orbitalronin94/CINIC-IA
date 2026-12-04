@@ -2,6 +2,10 @@ name: MarperWorld Sana teacher LoRA CPU pilot
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/train-marperworld-sana-lora.yml"
 
 permissions:
   contents: read
@@ -97,7 +101,7 @@ jobs:
             --instance_data_dir="$RUNNER_TEMP/marperworld_sana_lora_dataset/train" \
             --output_dir="output/marperworld_sana_06b_full_lora_cpu" \
             --mixed_precision="bf16" \
-            --instance_prompt="MarperWorld dark gothic seinen fantasy game illustration, hand-painted ink contours, charcoal black, weathered bone, aged parchment, oxidised copper, dark teal, restrained candle amber, cinematic atmospheric depth, mature serious tone" \
+            --instance_prompt="MarperWorld dark gothic cyberpunk seinen fantasy game illustration, hand-painted ink contours, charcoal black, weathered bone, aged parchment, oxidised copper, toxic magenta, electric cyan and ultraviolet neon integrated into architecture and materials, cinematic volumetric lighting, dense baroque environments, mature serious tone" \
             --resolution=256 \
             --center_crop \
             --train_batch_size=1 \
