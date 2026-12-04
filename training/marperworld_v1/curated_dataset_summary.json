@@ -1,8 +1,8 @@
 {
   "dataset_id": "MARPERWORLD-CURATED-DATASET-V2",
   "status": "identity_aware_full_inventory_with_hard_negatives_and_draft_preference_pairs",
-  "inventory_records": 1963,
-  "unique_sha256_assets": 1843,
+  "inventory_records": 1970,
+  "unique_sha256_assets": 1850,
   "exact_duplicate_extra_files": 120,
   "counts_by_label_split": [
     {
@@ -58,7 +58,7 @@
     {
       "label": "positive_selected",
       "split": "train_candidate",
-      "count": 125
+      "count": 143
     },
     {
       "label": "reference_only_style_mismatch",
@@ -73,13 +73,13 @@
     {
       "label": "review_candidate",
       "split": "holdout",
-      "count": 240
+      "count": 229
     }
   ],
-  "training_candidate_files": 125,
+  "training_candidate_files": 143,
   "negative_reject_files": 448,
   "v1_identity_reject_files": 151,
-  "holdout_review_files": 660,
+  "holdout_review_files": 649,
   "identity_preference_draft_pairs": 23,
   "identity_positive_reference_files": 23,
   "sana_style_dataset_counts": {

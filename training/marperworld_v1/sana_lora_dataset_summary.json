@@ -2,11 +2,11 @@
   "dataset_id": "MARPERWORLD-SANA-SPRINT-0.6B-FULL-CURATED-V1",
   "status": "prepared_for_full_curated_positive_lora_training",
   "base_model": "Efficient-Large-Model/Sana_Sprint_0.6B_1024px_teacher_diffusers",
-  "source_count": 125,
-  "train_count": 100,
-  "validation_count": 25,
+  "source_count": 143,
+  "train_count": 114,
+  "validation_count": 29,
   "source_groups": {
-    "legacy_root_art": 35,
+    "legacy_root_art": 53,
     "sana_sprint_1_6b": 90
   },
   "negative_and_rejected_images_included": 0,
@@ -14,5 +14,5 @@
   "exact_duplicates_included": 0,
   "split_method": "deterministic 20 percent validation, stratified by source family",
   "export_dir": "/home/runner/work/_temp/marperworld_sana_lora_dataset",
-  "training_note": "All 125 manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
+  "training_note": "All 143 manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
 }
