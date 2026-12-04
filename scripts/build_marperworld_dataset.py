@@ -20,12 +20,15 @@ ROOT_POS={
 "MaatPura.jpeg","Monje.jpeg","OsirisCorrupto.jpeg","OsirisPuro.jpeg","PrometeoCorrupto.jpeg",
 "PrometeoPuro.jpeg","Scriptorium.jpeg","SombraQueTeHaceMirarAtrás.jpeg","Soñador.jpeg","ThorCorrupto.jpeg",
 "CampanaDelJuicio.jpeg","ArchivoDeLosPendientes.jpeg","DiezmoDeLasAlmas.jpeg",
-"ElJugueteDeMadera.jpeg","CapillaDeSantaMeloria.jpeg","ConcilioDeLosEnmascarados.jpeg"}
+"ElJugueteDeMadera.jpeg","CapillaDeSantaMeloria.jpeg","ConcilioDeLosEnmascarados.jpeg",
+"1796372403017.jpg","1796372419378.jpg","1796372465213.jpg",
+"1796372474784.jpg","1796372480906.jpg","1796372486476.jpg"}
 ROOT_NEG={
 " EnemigoSombraPequeña.jpeg","AmaterasuPura.jpeg","GargolaDelCampanario.jpeg",
 "HadesyPerséfoneCorruptos.jpeg","HadesyPerséfonePuros.jpeg","NiñaDeLaVela.jpeg",
 "OrfeoCorrupto.jpeg","ThorPuro.jpeg","TsukuyomiPuro.jpeg"}
-ROOT_REVIEW={"IsisPura.jpeg","OrfeoPuro.jpeg","TsukuyomiCorrupto.jpeg"}
+ROOT_REVIEW={"IsisPura.jpeg","OrfeoPuro.jpeg","TsukuyomiCorrupto.jpeg",
+"1796372583614.jpg","1796372587956.jpg"}
 SANA_ENV={
 "01_hub_scriptorium.png","02_hub_cloister.png","03_hub_scroll_cell.png",
 "04_hub_console.png","05_hub_silicon_abbey.png","06_arena_greek.png",
