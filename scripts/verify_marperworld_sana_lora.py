@@ -114,6 +114,22 @@ def main() -> None:
         lora_path = args.output_dir / f"{scene_id}__marperworld_lora.png"
         lora_image.save(lora_path)
 
+        # Lightweight paired-image diagnostics. These do not replace human review,
+        # but quantify whether the adapter changes pixels and shifts the neon palette.
+        import numpy as np
+        base_rgb = np.asarray(base_image.convert("RGB"), dtype=np.int16)
+        lora_rgb = np.asarray(lora_image.convert("RGB"), dtype=np.int16)
+        delta = np.abs(base_rgb - lora_rgb)
+        def palette_stats(rgb):
+            arr = rgb.astype(np.uint8)
+            hi = arr.max(axis=2)
+            lo = arr.min(axis=2)
+            neon = (hi >= 150) & ((hi - lo) >= 70) & (lo <= 110)
+            return {
+                "mean_rgb": [round(float(v), 2) for v in arr.mean(axis=(0, 1))],
+                "neon_pixel_fraction": round(float(neon.mean()), 5),
+                "mean_luminance": round(float((0.2126*arr[:,:,0] + 0.7152*arr[:,:,1] + 0.0722*arr[:,:,2]).mean()), 2),
+            }
         report["results"].append({
             "scene_id": scene_id,
             "title": item["title"],
@@ -122,6 +138,12 @@ def main() -> None:
             "lora_image": lora_path.name,
             "base_bytes": base_path.stat().st_size,
             "lora_bytes": lora_path.stat().st_size,
+            "paired_pixel_diagnostics": {
+                "mean_absolute_rgb_difference": round(float(delta.mean()), 3),
+                "fraction_pixels_changed_over_20": round(float((delta.max(axis=2) > 20).mean()), 5),
+                "base_palette": palette_stats(base_rgb),
+                "lora_palette": palette_stats(lora_rgb),
+            },
         })
         for label, image in (("BASE", base_image), ("MARPERWORLD LORA", lora_image)):
             tile = ImageOps.contain(image.convert("RGB"), (384, 576))
