@@ -23,6 +23,18 @@ ROOT_POS={
 "ElJugueteDeMadera.jpeg","CapillaDeSantaMeloria.jpeg","ConcilioDeLosEnmascarados.jpeg",
 "1796372403017.jpg","1796372419378.jpg","1796372465213.jpg",
 "1796372474784.jpg","1796372480906.jpg","1796372486476.jpg"}
+# Individually reviewed MARPERWORLD-ART-AUDIT-02 positives. Keep these decisions
+# explicit in the builder so inventory refreshes cannot silently drop them.
+ROOT_POS |= {
+"ElCaballeroAnteLaVidrieraVioleta.jpeg","LaCatedralDeLosColoresRot.jpeg",
+"LaCiudadBajoElCampanarioNeon.jpeg","LaMaquinaDeLasCampanas.jpeg",
+"LaNecropolisBajoLaLunaAzul.jpeg","LaCampanaQueDesgarraElCielo.jpeg",
+"ElColosoDeLaAvenida.jpeg","LaProcesionDeLosNinosSinSombra.jpeg",
+"ElReyDeLasEspinasUltravioleta.jpeg","ElVerdugoDeLosSantos.jpeg",
+"LaNoviaDelCorazonMecanico.jpeg","LaBestiaDeLaCatedralHundida.jpeg",
+"ElNinoBajoElSolNegro.jpeg","ElConsejoDeLosUltimosMonjes.jpeg",
+"ElDiezmoDelPozo.jpeg","ElInterrogatorioDeLaGlosa.jpeg",
+"LasLlavesDeLaPenitente.jpeg","ElRefugioDeLosHuerfanos.jpeg"}
 ROOT_NEG={
 " EnemigoSombraPequeña.jpeg","AmaterasuPura.jpeg","GargolaDelCampanario.jpeg",
 "HadesyPerséfoneCorruptos.jpeg","HadesyPerséfonePuros.jpeg","NiñaDeLaVela.jpeg",
