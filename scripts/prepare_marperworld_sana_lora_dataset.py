@@ -29,10 +29,10 @@ STYLE = (
 def humanize(path: str) -> str:
     import re
     stem = Path(path).stem
-    stem = re.sub(r"^\\d+_", "", stem)
+    stem = re.sub(r"^\d+_", "", stem)
     stem = re.sub(r"(?<=[a-záéíóúñ])(?=[A-ZÁÉÍÓÚÑ])", " ", stem)
     stem = stem.replace("_", " ").replace("-", " ")
-    return re.sub(r"\\s+", " ", stem).strip()
+    return re.sub(r"\s+", " ", stem).strip()
 
 def kind_for(name: str) -> str:
     s = name.lower()
