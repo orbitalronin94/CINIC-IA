@@ -28,7 +28,19 @@ STYLE = (
 
 def humanize(path: str) -> str:
     import re
+    curated_names = {
+        "1796372403017": "The Bell of the Unfinished Cathedral",
+        "1796372419378": "The Child Beneath the Broken Moon",
+        "1796372465213": "The Throne of the Tithe",
+        "1796372474784": "The Price of Sanctuary",
+        "1796372480906": "The Cage of the Penitents",
+        "1796372486476": "The Hunter and the Last Vial",
+        "1796372583614": "The Scribe Before the Colossus",
+        "1796372587956": "The King of the Shattered Cathedral",
+    }
     stem = Path(path).stem
+    if stem in curated_names:
+        return curated_names[stem]
     stem = re.sub(r"^\d+_", "", stem)
     stem = re.sub(r"(?<=[a-záéíóúñ])(?=[A-ZÁÉÍÓÚÑ])", " ", stem)
     stem = stem.replace("_", " ").replace("-", " ")
