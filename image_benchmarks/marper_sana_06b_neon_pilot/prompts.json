@@ -1,0 +1,44 @@
+[
+  {
+    "id": "01_the_last_coronation",
+    "name": "The Last Coronation",
+    "category": "character_scene",
+    "seed": 20261231,
+    "prompt": "Lucifer is being crowned inside a colossal ruined cathedral as Michael thrusts a white-gold sword toward his heart. Lucifer is wounded yet smiles with quiet, terrifying contempt. One torn black wing spreads behind him; the other resembles a cathedral skeleton. Michael descends from upper right, armor shattered, six damaged wings flaring. Between their faces hangs an enormous crown of broken halos, cathedral iron, angel bone and stained glass, held by spectral hands. Behind Lucifer, dead kings, drowned nuns, masked executioners and broken knights crawl up the steps. Low three-quarter camera; sword, crown and faces form a tight visual triangle. Foreground: shattered relics and wet marble. Background: towering nave and inverted celestial city. Full environment, no cutout."
+  },
+  {
+    "id": "02_hades_vs_corrupt_thor",
+    "name": "The Hammer That Heaven Could Not Lift",
+    "category": "character_scene",
+    "seed": 20261232,
+    "prompt": "Inside a shattered Gothic cathedral, corrupted Thor forces Mjolnir down toward kneeling Hades; the hammer is centimeters from his skull. Hades twists backward, shielding his head with one hand while underworld chains erupt from his wounds. Five distinct dead spirits physically restrain the hammer: a blind king grips its head, an iron-masked executioner braces its edge, a drowned abbess pulls the chain, a ruined silver knight hangs from the handle, and an ash-covered child strains with hands and feet. Thor is monstrous, furious and split by crimson energy. Hades is wounded and defiant. Low three-quarter camera, brutal diagonal action. Foreground broken halos and wet feathers; background towering columns, hanging bells and a violet underworld portal. Full cathedral environment, no cutout figures."
+  },
+  {
+    "id": "03_the_bell_bearer",
+    "name": "The Bell Bearer",
+    "category": "character_scene",
+    "seed": 20261233,
+    "prompt": "A painfully thin young bell bearer struggles through a flooded underground basilica carrying a gigantic cathedral bell larger than his body. Show exactly how he bears its weight: a thick iron-and-leather harness crosses his back, the yoke rests across both shoulders, one hand grips a chain above his head and the other braces the lower rim. His knees buckle, torso leans forward, narrow arms tremble and bare feet slide on wet marble. The black bronze bell bears oxidized silver saints, tiny skulls, broken halos and glowing inscriptions. Behind him: submerged pews, hanging chains, shattered windows, distant statues and a vast circular doorway. Low close camera; bell dominates the upper frame, fragile carrier remains readable beneath it. Full environment, not a character sheet."
+  },
+  {
+    "id": "04_prometheus_corrupted",
+    "name": "Prometheus, Furnace of the Fallen",
+    "category": "mythic_character_scene",
+    "seed": 20261234,
+    "prompt": "Corrupted Prometheus, a colossal chained titan with believable anatomy, hangs inside the engine-chapel of a dead celestial foundry. Enormous black chains drag his wrists apart into the cathedral vault; his feet barely touch a fractured bronze platform. A furnace wound splits his torso, consuming a living strip of parchment with black fire. Copper circuits have grown into his flesh, some acidic green, others rupturing crimson and ultraviolet. Wires and tiny bells thread his wild hair and beard; his face shows pain turned to hatred. A mechanical eagle of black iron, bone and stained glass descends from the rafters. Arches, furnace pipes, chained statues, molten channels and distant industrial towers fill the scene. Low camera, diagonal chains, full environment, no generic volcano."
+  },
+  {
+    "id": "05_the_drowned_scriptorium",
+    "name": "The Drowned Scriptorium",
+    "category": "environment",
+    "seed": 20261235,
+    "prompt": "A colossal monastic archive lies half-submerged beneath a dead city. Endless Gothic shelves climb into vaulted darkness, packed with chained codices and water-damaged manuscripts. Narrow iron bridges cross black reflective water; overturned writing desks and broken lecterns form the foreground. A monumental stained-glass rose window glows at the center, while luminous conduits run through stone ribs like veins. A distant crimson elevator descends into an impossible abyss. Suspended bells, cables, bronze machinery and statues of blind scribes establish scale. Strong one-point perspective: foreground water reflections, middle-ground bridges and desks, deep background towers and arches. Ancient sacred architecture corrupted by technology, not clean science fiction. No characters, no generic castle, no empty void, no text or UI."
+  },
+  {
+    "id": "06_the_gargoyle_of_the_last_bell",
+    "name": "The Gargoyle of the Last Bell",
+    "category": "creature_scene",
+    "seed": 20261236,
+    "prompt": "A gigantic cathedral gargoyle awakens on a ruined bell tower during a supernatural storm. Its body fuses weathered stone, black iron braces, exposed bone and wet leathery wings; its silhouette is unmistakably gargoyle, never a humanoid knight. A cracked saint-mask is fused to its brow; tiny lights burn deep in its throat. One claw grips a broken flying buttress, the other reaches toward a massive swinging bell. Torn wings spread across the upper frame. Below, tiny rooftops, bridges, statues and a flooded Gothic plaza establish scale; distant figures flee beneath illuminated arches. Upward camera from the plaza, rain-slick chains and broken stone in foreground, creature in middle, cathedral skyline behind. Full environment and coherent depth, no isolated monster, no generic dragon."
+  }
+]
