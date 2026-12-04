@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   train:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -105,14 +105,14 @@ jobs:
 
       - name: Verify adapter output
         run: |
-          find output/marperworld_sana_teacher_lora_cpu_pilot -maxdepth 2 -type f -printf "%p %s bytes\\n"
-          test -s output/marperworld_sana_teacher_lora_cpu_pilot/pytorch_lora_weights.safetensors
+          find output/marperworld_sana_06b_full_lora_cpu -maxdepth 2 -type f -printf "%p %s bytes\\n"
+          test -s output/marperworld_sana_06b_full_lora_cpu/pytorch_lora_weights.safetensors
 
       - uses: actions/upload-artifact@v4
         with:
           name: marperworld-sana-06b-full-curated-lora-cpu
           path: |
-            output/marperworld_sana_teacher_lora_cpu_pilot/
+            output/marperworld_sana_06b_full_lora_cpu/
             training/marperworld_v1/sana_lora_dataset_summary.json
             training/marperworld_v1/sana_lora_train_manifest.jsonl
             training/marperworld_v1/sana_lora_validation_manifest.jsonl
