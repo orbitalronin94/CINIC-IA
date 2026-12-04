@@ -1,9 +1,9 @@
 {
   "dataset_id": "MARPERWORLD-IMAGE-INVENTORY-V1",
   "status": "automated_inventory_complete_visual_review_incomplete",
-  "total_images": 1957,
+  "total_images": 1963,
   "formats": {
-    "JPEG": 494,
+    "JPEG": 500,
     "PNG": 1463
   },
   "dimensions": {
@@ -17,7 +17,9 @@
     "576x1540": 20,
     "768x880": 20,
     "848x1264": 8,
+    "1280x1920": 4,
     "918x515": 3,
+    "1920x1280": 2,
     "968x526": 2,
     "1600x3968": 1
   },
@@ -62,7 +64,7 @@
       "source_group": "legacy_root_art",
       "category": "legacy_art",
       "label": "curated_in_legacy_manifest",
-      "count": 233
+      "count": 239
     },
     {
       "source_group": "legacy_seed_tournament",
