@@ -2,18 +2,13 @@ name: MarperWorld Sana teacher LoRA CPU pilot
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/train-marperworld-sana-lora.yml"
-      - "scripts/prepare_marperworld_sana_lora_dataset.py"
 
 permissions:
   contents: read
 
 concurrency:
   group: marperworld-sana-lora-pilot
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   train:
@@ -71,6 +66,26 @@ jobs:
           cat training/marperworld_v1/sana_lora_dataset_summary.json
           find "$RUNNER_TEMP/marperworld_sana_lora_dataset" -type f | wc -l
 
+
+      - name: Disable post-save full-model inference in the training example
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          script = Path(os.environ["RUNNER_TEMP"]) / "diffusers/examples/dreambooth/train_dreambooth_lora_sana.py"
+          source = script.read_text(encoding="utf-8")
+          anchor = "        # Final inference\\n        # Load previous pipeline\\n"
+          if anchor not in source:
+              raise SystemExit("Expected post-save inference block not found; refusing to patch an unknown Diffusers script.")
+          start = source.index(anchor)
+          end = source.index("    accelerator.end_training()", start)
+          patched = source[:start] + source[end:]
+          if "SanaPipeline.save_lora_weights(" not in patched or "# Final inference" in patched:
+              raise SystemExit("Patch validation failed.")
+          script.write_text(patched, encoding="utf-8")
+          print("Removed only the redundant post-save pipeline reload/inference.")
+          PY
+
       - name: Train full-dataset BF16 LoRA on SANA-Sprint 0.6B teacher
         env:
           HF_HOME: ${{ runner.temp }}/hf
@@ -100,19 +115,31 @@ jobs:
             --seed=20261204 \
             --report_to="tensorboard"
 
+      # Stage weights before verification; retain them even if training exits non-zero.
+      - name: Stage adapter and dataset evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/marperworld_lora_artifact/adapter" "$RUNNER_TEMP/marperworld_lora_artifact/dataset"
+          if [ -d output/marperworld_sana_06b_full_lora_cpu ]; then
+            find output/marperworld_sana_06b_full_lora_cpu -name pytorch_lora_weights.safetensors -type f -print -exec cp --parents {} "$RUNNER_TEMP/marperworld_lora_artifact/adapter/" \\;
+          fi
+          for file in training/marperworld_v1/sana_lora_dataset_summary.json training/marperworld_v1/sana_lora_train_manifest.jsonl training/marperworld_v1/sana_lora_validation_manifest.jsonl; do
+            if [ -f "$file" ]; then cp "$file" "$RUNNER_TEMP/marperworld_lora_artifact/dataset/"; fi
+          done
+          find "$RUNNER_TEMP/marperworld_lora_artifact" -type f -printf "%p %s bytes\\n"
+
+      - name: Upload adapter artifact (even after training errors)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-sana-06b-lora-${{ github.run_id }}
+          path: ${{ runner.temp }}/marperworld_lora_artifact/
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Verify adapter output
+        if: success()
         run: |
           find output/marperworld_sana_06b_full_lora_cpu -maxdepth 2 -type f -printf "%p %s bytes\\n"
           test -s output/marperworld_sana_06b_full_lora_cpu/pytorch_lora_weights.safetensors
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: marperworld-sana-06b-full-curated-lora-cpu
-          path: |
-            output/marperworld_sana_06b_full_lora_cpu/
-            training/marperworld_v1/sana_lora_dataset_summary.json
-            training/marperworld_v1/sana_lora_train_manifest.jsonl
-            training/marperworld_v1/sana_lora_validation_manifest.jsonl
-            ${{ runner.temp }}/marperworld_sana_lora_dataset/validation/
-          if-no-files-found: error
-          retention-days: 30
