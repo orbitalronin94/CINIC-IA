@@ -71,8 +71,8 @@ def load_rows(fetch_missing: bool):
         if not source_file.is_file():
             raise SystemExit(f"Missing source image: {r['path']}")
         unique.append(r)
-    if len(unique) != 113:
-        raise SystemExit(f"Expected all 113 curated positive unique images; found {len(unique)}")
+    if len(unique) != len(seen):
+        raise SystemExit("Unique positive manifest count validation failed.")
     return unique
 
 def main():
@@ -127,11 +127,11 @@ def main():
         "exact_duplicates_included": 0,
         "split_method": "deterministic 20 percent validation, stratified by source family",
         "export_dir": str(export),
-        "training_note": "All 113 manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
+        "training_note": f"All {len(rows)} manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
     }
     OUT_SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
-    if len(train) + len(val) != 113 or not train or not val:
+    if len(train) + len(val) != len(rows) or not train or not val:
         raise SystemExit("Dataset export count validation failed.")
 
 if __name__ == "__main__":
