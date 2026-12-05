@@ -1,0 +1,66 @@
+[
+  {
+    "id": "scene_01_the_orphanage_of_stolen_shadows",
+    "title": "The Orphanage of Stolen Shadows",
+    "seed": 202612081,
+    "aspect_ratio": "2:3",
+    "category": "MarperWorld narrative scene",
+    "prompt": "A vast orphanage occupies the hollow chest of a petrified giant beneath a city of leaning black towers. Children move between dormitories, kitchens and suspended gardens while silent wardens collect their shadows in glass reliquaries. One child has discovered that the shadow in their vessel is older than they are and wears a crown. Show the child on a narrow bridge above the giant's ribbed heart, holding a wooden toy while hundreds of shadow vessels glow below. Rich vertical 2:3 composition, architectural scale, tiny human figures, layered foreground and distant city. Toxic magenta, electric cyan and ultraviolet violet are dominant integrated light sources in glass, water, stone and smoke; amber only in a kitchen window and the toy's worn highlights. Gothic brutalist seinen, painterly ink, tactile black basalt, bone, parchment and oxidised copper, dense narrative detail, volumetric neon. No text, UI, cute mascot styling or glossy 3D. Do not reveal where the shadows go."
+  },
+  {
+    "id": "scene_02_the_market_of_dead_gods",
+    "title": "The Market of Dead Gods",
+    "seed": 202612082,
+    "aspect_ratio": "2:3",
+    "category": "MarperWorld narrative scene",
+    "prompt": "A night market sprawls through the nave of a collapsed cathedral, selling relics from gods officially declared dead. Vendors offer broken halos, rusted divine masks, bottled thunder and fragments of sacred statues; buyers inspect them like ordinary household goods. Above the stalls, a gigantic headless idol forms the roof, with rain falling through its ribs. A tax clerk quietly weighs a child's memory in a copper balance while a tired soldier tries to sell a crown that keeps whispering. Portrait 2:3, packed foreground stalls, human gestures in the middle plane, monumental architecture behind. Magenta, electric cyan and ultraviolet neon must dominate the illumination and reflect across wet stone, relic glass and smoke; amber only from tiny human candles. Mature dark gothic seinen, brutalist baroque city, hand-painted ink contours, tactile materials, oppressive scale. No readable text, UI, generic fantasy bazaar or glossy 3D. Keep the gods' deaths uncertain."
+  },
+  {
+    "id": "scene_03_the_saint_under_the_skin",
+    "title": "The Saint Beneath the Skin",
+    "seed": 202612083,
+    "aspect_ratio": "2:3",
+    "category": "MarperWorld narrative scene",
+    "prompt": "A colossal wounded saint lies across the roofs of a densely inhabited city, but the streets and houses have been built beneath the translucent layers of her ceremonial skin. Through the luminous wounds, tiny chapels, staircases and entire families can be seen living inside her. A procession of masked surgeons climbs ladders toward a wound that glows like a stained-glass rose window. On a nearby balcony, a woman hangs laundry while the saint's enormous hand twitches above the district. Compose a dramatic vertical 2:3 image with the saint's body as architecture, human lives as intimate details and a storm-lit skyline behind. Toxic magenta, electric cyan and ultraviolet violet glow through anatomy, glass, rain and copper instruments; amber restricted to domestic windows. Brutal gothic seinen, painterly ink, dense worldbuilding, tactile stone and flesh, no gore spectacle, no typography or UI. Do not tell whether the saint is alive or whether the city is parasitic."
+  },
+  {
+    "id": "scene_04_the_court_of_empty_thrones",
+    "title": "The Court of Empty Thrones",
+    "seed": 202612084,
+    "aspect_ratio": "2:3",
+    "category": "MarperWorld narrative scene",
+    "prompt": "An immense tribunal chamber contains seven thrones, each occupied by a shadow cast by a different unseen person. Judges, monks, soldiers and petitioners argue before the empty seats while scribes record contradictory verdicts. One throne has fresh mud beneath it; another drips seawater; a third is covered in tiny children's drawings. At the centre, a weary executioner waits with a ceremonial axe lowered, unsure which shadow has been sentenced. The chamber opens onto stacked galleries and a distant neon city. Portrait 2:3, strong central perspective, readable silhouettes, layered balconies, foreground petitioners and towering architecture. Toxic magenta, electric cyan and ultraviolet violet dominate stained glass and reflected light; amber only from a single family candle. Charcoal, aged ivory, parchment and oxidised copper, gothic brutalist seinen, intricate painterly inkwork, cinematic volumetric lighting. No text, UI or visible rulers. Never identify who owns the shadows."
+  },
+  {
+    "id": "scene_05_the_shipyard_of_broken_angels",
+    "title": "The Shipyard of Broken Angels",
+    "seed": 202612085,
+    "aspect_ratio": "2:3",
+    "category": "MarperWorld narrative scene",
+    "prompt": "Inside a flooded industrial basilica, workers dismantle enormous fallen angel statues and use their wings as hulls for ships that will never sail on water. Cranes made of copper ribs lift feathers of black iron; scaffolds cross the nave; exhausted workers carry tools past shrines built from discarded halos. A young mechanic discovers that one broken wing is still beating beneath the water. In the background, a vessel shaped like a cathedral is being assembled around an empty cockpit. Portrait 2:3 with huge vertical machinery, tiny workers, foreground water and deep architectural layers. Vivid magenta, electric cyan and ultraviolet violet illuminate the machinery, water, stained glass and smoke as primary light sources; amber only in human lanterns. Mature gothic cyber-seinen, brutalist sacred industry, hand-painted detail, tactile rust and stone. No clean steampunk, text, UI or glossy 3D. Leave the wing's movement unexplained."
+  },
+  {
+    "id": "scene_06_the_child_who_hears_the_silent_bell",
+    "title": "The Child Who Hears the Silent Bell",
+    "seed": 202612086,
+    "aspect_ratio": "2:3",
+    "category": "MarperWorld narrative scene",
+    "prompt": "A child stands alone in a vast bell foundry where every bell has been silenced and wrapped in layers of black cloth. The child presses an ear against the smallest cracked bell while enormous bell-ringers watch from iron galleries above. Behind them, a city of flooded rooftops and broken towers glows through a wall of rain. The child's shadow points toward a sealed doorway rather than toward the light. The scene should feel intimate inside monumental architecture: tiny human gesture, enormous hanging bells, chains, scaffolds, water channels and distant windows. Portrait 2:3. Toxic magenta, electric cyan and ultraviolet violet are strong structural illumination in metal, cloth, rain and stone; amber only from a tiny candle near the child's hand. Dark gothic seinen, brutalist scale, intricate painterly ink, tactile materials, cinematic volumetric light. No text, UI, cute styling or generic fantasy. Do not explain what the child hears."
+  },
+  {
+    "id": "scene_07_the_monument_that_walks_at_night",
+    "title": "The Monument That Walks at Night",
+    "seed": 202612087,
+    "aspect_ratio": "2:3",
+    "category": "MarperWorld narrative scene",
+    "prompt": "A monumental statue of a forgotten judge has stepped down from its plinth and walks through a narrow city district while the inhabitants pretend nothing has changed. Its stone feet crush empty market stalls; entire balconies and shrines cling to its robes; hundreds of tiny lamps move inside its hollow chest. A procession follows behind carrying the empty plinth on their shoulders. At a window, an old woman continues eating supper as the statue passes inches away. Portrait 2:3, towering diagonal silhouette, dense city architecture, foreground debris and small human stories. Magenta, electric cyan and ultraviolet violet dominate the wet night, integrated into windows, cracks, rain and internal lights; amber only from domestic candlelight. Gothic brutalist seinen, baroque painterly inkwork, tactile stone and copper, cinematic atmosphere. No typography, UI, glossy 3D or generic monster. Do not reveal why the statue walks."
+  },
+  {
+    "id": "scene_08_the_room_where_the_sun_is_kept",
+    "title": "The Room Where the Sun Is Kept",
+    "seed": 202612088,
+    "aspect_ratio": "2:3",
+    "category": "MarperWorld narrative scene",
+    "prompt": "Deep beneath a monastery, a small chamber contains a chained miniature sun suspended over a stone basin. The room is impossibly large beyond its doorway: pillars disappear into darkness, copper chains descend from unseen heights, and thousands of empty lanterns hang like fruit. A child in a patched coat stands at the threshold with a folded drawing, watched by monks whose faces are hidden behind mirrored masks. The sun casts a damaged pale core but its light fractures into toxic magenta, electric cyan and ultraviolet violet across the chamber. Amber is restricted to the sun's innermost ember and one candle. Portrait 2:3, strong doorway framing, tiny child against monumental architecture, rich material detail, deep volumetric space. Mature gothic seinen, brutalist sacred architecture, hand-painted ink, tactile metal and stone. No text, UI, chibi or glossy 3D. Do not reveal whether the sun is captive, artificial or being protected."
+  }
+]
