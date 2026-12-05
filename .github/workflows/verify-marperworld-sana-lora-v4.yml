@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/verify-marperworld-sana-lora.yml"
+      - ".github/workflows/verify-marperworld-sana-lora-v4.yml"
       - "scripts/verify_marperworld_sana_lora.py"
       - "image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v4.json"
   workflow_dispatch:
@@ -71,7 +71,7 @@ jobs:
           python scripts/verify_marperworld_sana_lora.py \
             --artifact-dir artifact/adapter \
             --prompt-file image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v4.json \
-            --output-dir output/marperworld_sana_06b_visual_verification \
+            --output-dir output/marperworld_sana_06b_visual_verification_v4 \
             --steps "${{ inputs.steps || '8' }}" \
             --scenes scene_01_bishop_inside_the_beast,scene_03_bride_of_buried_engine \
             --width 384 --height 576 --threads 4
@@ -80,7 +80,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: marperworld-sana-06b-visual-verification-${{ github.run_id }}
+          name: marperworld-sana-06b-visual-verification-v4-${{ github.run_id }}
           path: output/marperworld_sana_06b_visual_verification/
           if-no-files-found: warn
           retention-days: 30
