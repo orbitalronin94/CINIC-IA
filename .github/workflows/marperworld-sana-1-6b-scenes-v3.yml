@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/marperworld-sana-1-6b-scenes-v3.yml"
-      - "scripts/generate_marperworld_sana_scenes_1_6b_v2.py"
+      - "scripts/generate_marperworld_sana_scenes_1_6b_v3.py"
       - "image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v3.json"
   workflow_dispatch:
 
@@ -54,11 +54,11 @@ jobs:
       - name: Verify Sana Sprint 1.6B pipeline
         run: |
           python -c "import torch, diffusers; from diffusers import SanaSprintPipeline; print(torch.__version__, diffusers.__version__, SanaSprintPipeline)"
-          python -m py_compile scripts/generate_marperworld_sana_scenes_1_6b_v2.py
+          python -m py_compile scripts/generate_marperworld_sana_scenes_1_6b_v3.py
 
       - name: Generate twelve new scenes at portrait 2:3
         run: |
-          python scripts/generate_marperworld_sana_scenes_1_6b_v2.py --width 512 --height 768 --steps 2 --threads 4
+          python scripts/generate_marperworld_sana_scenes_1_6b_v3.py --width 512 --height 768 --steps 2 --threads 4
 
       - name: Publish generated scenes into repository
         if: success()
@@ -68,7 +68,7 @@ jobs:
           set -euo pipefail
           DEST="art/scenes/MARPER-SANA-SPRINT-1.6B/SCENES-V3"
           mkdir -p "$DEST"
-          cp -a "output/marperworld_sana_scenes_1_6b_v2/." "$DEST/"
+          cp -a "output/marperworld_sana_scenes_1_6b_v3/." "$DEST/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$DEST"
@@ -92,7 +92,7 @@ jobs:
         with:
           name: marperworld-sana-1-6b-scenes-v3-${{ github.run_id }}
           path: |
-            output/marperworld_sana_scenes_1_6b_v2/
+            output/marperworld_sana_scenes_1_6b_v3/
             output-dependencies.txt
           if-no-files-found: warn
           retention-days: 30
