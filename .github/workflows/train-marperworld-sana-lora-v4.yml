@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/train-marperworld-sana-lora.yml"
+      - ".github/workflows/train-marperworld-sana-lora-v4.yml"
 
 permissions:
   contents: read
