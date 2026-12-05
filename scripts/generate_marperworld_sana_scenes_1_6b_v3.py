@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate four new long-form MarperWorld scenes with Sana Sprint 1.6B (collection V2)."""
+"""Generate twelve new long-form MarperWorld scenes with Sana Sprint 1.6B (collection V3)."""
 from __future__ import annotations
 
 import argparse
