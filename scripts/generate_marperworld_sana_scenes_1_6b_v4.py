@@ -156,7 +156,7 @@ def main() -> int:
                 sheet.paste(tile, (x, y))
             sheet.save(out / "contact_sheet.jpg", quality=92)
         (out / "README.md").write_text(
-            "# MarperWorld — Sana Sprint 1.6B — Eight New Scenes — Collection V3\n\n"
+            "# MarperWorld — Sana Sprint 1.6B — Eight New Scenes — Collection V4\n\n"
             f"- Status: {report['status']}\n"
             f"- Images: {len(report['assets'])}/{len(scenes)}\n"
             f"- Resolution: {args.width}x{args.height} (portrait 2:3)\n"
