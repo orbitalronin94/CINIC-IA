@@ -1,0 +1,99 @@
+name: MarperWorld new scene collection V4 — Sana Sprint 1.6B
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/marperworld-sana-1-6b-scenes-v4.yml"
+      - "scripts/generate_marperworld_sana_scenes_1_6b_v2.py"
+      - "image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v4.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marperworld-sana-1-6b-scenes-v4
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+      MODEL_REVISION: "main"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+
+      - name: Install Sana inference dependencies
+        run: |
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+
+      - name: Verify Sana Sprint 1.6B pipeline
+        run: |
+          python -c "import torch, diffusers; from diffusers import SanaSprintPipeline; print(torch.__version__, diffusers.__version__, SanaSprintPipeline)"
+          python -m py_compile scripts/generate_marperworld_sana_scenes_1_6b_v2.py
+
+      - name: Generate eight new scenes at portrait 2:3
+        run: |
+          python scripts/generate_marperworld_sana_scenes_1_6b_v2.py --width 512 --height 768 --steps 2 --threads 4
+
+      - name: Publish generated scenes into repository
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DEST="art/scenes/MARPER-SANA-SPRINT-1.6B/SCENES-V4"
+          mkdir -p "$DEST"
+          cp -a "output/marperworld_sana_scenes_1_6b_v2/." "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Add eight new MarperWorld scenes generated with Sana 1.6B"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "PUBLISHED=$DEST"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 4))
+          done
+          echo "Failed to publish generated scenes after retries"
+          exit 1
+
+      - name: Upload scene generation artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-sana-1-6b-scenes-v4-${{ github.run_id }}
+          path: |
+            output/marperworld_sana_scenes_1_6b_v2/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
