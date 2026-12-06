@@ -1,0 +1,158 @@
+name: MarperWorld Sana 0.6B LoRA rank-16 — controlled CPU ablation
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_train_steps:
+        description: "Total optimizer steps"
+        required: true
+        default: "900"
+        type: choice
+        options: ["600", "900", "1200"]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/train-marperworld-sana-lora-rank16.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marperworld-sana-lora-rank16
+  cancel-in-progress: false
+
+jobs:
+  train:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/prepare_marperworld_sana_lora_dataset.py
+            training/marperworld_v1/train_candidates.jsonl
+            training/marperworld_v1/curated_dataset_summary.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inspect CPU and disk budget
+        run: |
+          lscpu
+          free -h
+          df -h
+
+      - name: Install CPU PyTorch and Sana LoRA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          git init "$RUNNER_TEMP/diffusers"
+          git -C "$RUNNER_TEMP/diffusers" remote add origin https://github.com/huggingface/diffusers.git
+          # Use a released Diffusers version whose Hub API matches Transformers 4.x.
+          git -C "$RUNNER_TEMP/diffusers" fetch --depth 1 origin refs/tags/v0.35.2
+          git -C "$RUNNER_TEMP/diffusers" checkout FETCH_HEAD
+          python -m pip install "huggingface_hub==0.36.2"
+          python -m pip install -e "$RUNNER_TEMP/diffusers"
+          python -m pip install "accelerate==1.10.1" "transformers==4.57.6" ftfy tensorboard Jinja2 "peft==0.18.0" sentencepiece datasets safetensors
+          # Re-assert the compatible Hub pin after transitive dependency resolution.
+          python -m pip install --force-reinstall --no-deps "huggingface_hub==0.36.2"
+          python -m pip check
+          python - <<'PY'
+          import diffusers, huggingface_hub, transformers
+          from diffusers import SanaTransformer2DModel
+          print("diffusers", diffusers.__version__)
+          print("huggingface_hub", huggingface_hub.__version__)
+          print("transformers", transformers.__version__)
+          print("SanaTransformer2DModel import: OK")
+          PY
+
+      - name: Prepare all curated positive images (manifest-driven)
+        env:
+          HF_HOME: ${{ runner.temp }}/hf
+        run: |
+          python scripts/prepare_marperworld_sana_lora_dataset.py --fetch-missing --export-dir "$RUNNER_TEMP/marperworld_sana_lora_dataset"
+          cat training/marperworld_v1/sana_lora_dataset_summary.json
+          find "$RUNNER_TEMP/marperworld_sana_lora_dataset" -type f | wc -l
+
+
+      - name: Disable post-save full-model inference in the training example
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          script = Path(os.environ["RUNNER_TEMP"]) / "diffusers/examples/dreambooth/train_dreambooth_lora_sana.py"
+          source = script.read_text(encoding="utf-8")
+          anchor = "        # Final inference\n        # Load previous pipeline\n"
+          if anchor not in source:
+              raise SystemExit("Expected post-save inference block not found; refusing to patch an unknown Diffusers script.")
+          start = source.index(anchor)
+          end = source.index("    accelerator.end_training()", start)
+          patched = source[:start] + source[end:]
+          if "SanaPipeline.save_lora_weights(" not in patched or "# Final inference" in patched:
+              raise SystemExit("Patch validation failed.")
+          script.write_text(patched, encoding="utf-8")
+          print("Removed only the redundant post-save pipeline reload/inference.")
+          PY
+
+      - name: Train full-dataset BF16 LoRA on SANA-Sprint 0.6B teacher
+        env:
+          HF_HOME: ${{ runner.temp }}/hf
+          TORCH_NUM_THREADS: "4"
+          TOKENIZERS_PARALLELISM: "false"
+        run: |
+          python "$RUNNER_TEMP/diffusers/examples/dreambooth/train_dreambooth_lora_sana.py" \
+            --pretrained_model_name_or_path="Efficient-Large-Model/Sana_Sprint_0.6B_1024px_teacher_diffusers" \
+            --dataset_name="$RUNNER_TEMP/marperworld_sana_lora_dataset/train" \
+            --caption_column="caption" \
+            --image_column="image" \
+            --output_dir="output/marperworld_sana_06b_lora_rank16_cpu" \
+            --mixed_precision="bf16" \
+            --instance_prompt="MarperWorld dark gothic cyberpunk seinen fantasy game illustration, hand-painted ink contours, charcoal black, weathered bone, aged parchment, oxidised copper, toxic magenta, electric cyan and ultraviolet neon as dominant integrated light sources in architecture, anatomy, armour, machinery, stained glass, inscriptions, water, smoke and reflections, strong volumetric neon lighting visible at thumbnail scale, dense baroque environments, mature serious tone" \
+            --resolution=256 \
+            --center_crop \
+            --train_batch_size=1 \
+            --gradient_accumulation_steps=1 \
+            --gradient_checkpointing \
+            --rank=16 \
+            --lora_alpha=16 \
+            --learning_rate=5e-6 \
+            --lr_scheduler="constant" \
+            --lr_warmup_steps=0 \
+            --max_train_steps="${{ inputs.max_train_steps || '900' }}" \
+            --checkpointing_steps=300 \
+            --checkpoints_total_limit=3 \
+            --max_sequence_length=128 \
+            --seed=20261205 \
+            --report_to="tensorboard"
+
+      # Stage weights before verification; retain them even if training exits non-zero.
+      - name: Stage adapter and dataset evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/marperworld_lora_artifact/adapter" "$RUNNER_TEMP/marperworld_lora_artifact/dataset"
+          if [ -d output/marperworld_sana_06b_lora_rank16_cpu ]; then
+            find output/marperworld_sana_06b_lora_rank16_cpu -name pytorch_lora_weights.safetensors -type f -print -exec cp --parents {} "$RUNNER_TEMP/marperworld_lora_artifact/adapter/" \;
+          fi
+          for file in training/marperworld_v1/sana_lora_dataset_summary.json training/marperworld_v1/sana_lora_train_manifest.jsonl training/marperworld_v1/sana_lora_validation_manifest.jsonl; do
+            if [ -f "$file" ]; then cp "$file" "$RUNNER_TEMP/marperworld_lora_artifact/dataset/"; fi
+          done
+          find "$RUNNER_TEMP/marperworld_lora_artifact" -type f -printf "%p %s bytes\n"
+
+      - name: Upload adapter artifact (even after training errors)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-sana-06b-lora-rank16-${{ github.run_id }}
+          path: ${{ runner.temp }}/marperworld_lora_artifact/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Verify adapter output
+        if: success()
+        run: |
+          find output/marperworld_sana_06b_lora_rank16_cpu -maxdepth 2 -type f -printf "%p %s bytes\n"
+          test -s output/marperworld_sana_06b_lora_rank16_cpu/pytorch_lora_weights.safetensors
+
