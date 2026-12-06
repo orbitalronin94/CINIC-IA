@@ -55,3 +55,12 @@ The 145 positive candidates are retained. The 23 user-authored sprite/character 
 - Review remaining legacy environment/object tournament images; current inventory labels are not visual approval.
 - Audit the incoming mature sprites for transparent-background cleanup, normalized scale/pivot and 96/128 px readability.
 - Integrate the pending Sana V2 400-scene batch only after its artifact is complete, then review it independently.
+
+
+### Sana Sprint 1.6B — 500-image batch (manual contact-sheet pass, 2026-12-06)
+
+- Workflow run: https://github.com/orbitalronin94/CINIC-IA/actions/runs/47651241589
+- Artifact ID: `15997281788`; generation completed successfully: 500/500, 500 unique prompts, 0 failures, CPU 512×768, 2 steps.
+- Manual review: 51 visual shortlist candidates; 2 explicit rejects (visible watermark/pseudo-text); 447 remain unreviewed.
+- **None of the 51 are promoted to positives yet.** They remain in a separate review lane pending full-resolution inspection, prompt/image match and duplicate checks.
+- Full decision log: `SANA500_MANUAL_CONTACT_SHEET_REVIEW_V1.md`.
