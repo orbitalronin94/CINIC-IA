@@ -96,8 +96,9 @@ def main() -> None:
         base_image.save(base_path)
 
         print(f"LOAD_LORA {adapter_dir}", flush=True)
-        if index == 0:
-            pipe.load_lora_weights(str(adapter_dir), weight_name="pytorch_lora_weights.safetensors")
+        # Load the adapter only for this paired sample. Always unload it before
+        # generating the next BASE image, otherwise later pairs are contaminated.
+        pipe.load_lora_weights(str(adapter_dir), weight_name="pytorch_lora_weights.safetensors")
 
         print(f"LORA_GENERATE {scene_id} seed={seed}", flush=True)
         generator = torch.Generator(device="cpu").manual_seed(seed)
@@ -152,6 +153,7 @@ def main() -> None:
             ImageDraw.Draw(canvas).text((12, 8), f"{item['title']} - {label}", fill="black")
             contact_tiles.append(canvas)
 
+        pipe.unload_lora_weights()
         del base_image, lora_image
 
     sheet = Image.new("RGB", (800, 620 * len(scene_ids)), "white")
