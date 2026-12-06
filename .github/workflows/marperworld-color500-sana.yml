@@ -1,0 +1,67 @@
+name: MarperWorld Color500 — Sana Sprint 1.6B
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/marperworld-color500-sana.yml"
+      - "scripts/generate_marperworld_color500.py"
+      - "training/marperworld_v1/MARPERWORLD_COLOR_BIBLE_V1.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marperworld-color500-sana
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        batch: [0,1,2,3,4,5,6,7,8,9]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+      - name: Install Sana dependencies
+        run: |
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+      - name: Verify Sana pipeline
+        run: |
+          python -c "import torch, diffusers; from diffusers import SanaSprintPipeline; print(torch.__version__, diffusers.__version__, SanaSprintPipeline)"
+          python -m py_compile scripts/generate_marperworld_color500.py
+      - name: Generate 50 scenes
+        run: |
+          python scripts/generate_marperworld_color500.py --batch "${{ matrix.batch }}" --batch-size 50 --width 512 --height 768 --steps 2 --threads 4
+      - name: Upload batch artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-color500-sana-batch-${{ matrix.batch }}-${{ github.run_id }}
+          path: |
+            output/marperworld_color500/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
