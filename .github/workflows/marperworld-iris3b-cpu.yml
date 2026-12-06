@@ -1,0 +1,82 @@
+name: MarperWorld — Iris-3B Turbo — CPU pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/marperworld-iris3b-cpu.yml'
+      - 'scripts/generate_marperworld_iris3b_cpu.py'
+  workflow_dispatch:
+    inputs:
+      start:
+        description: Zero-based prompt offset
+        required: true
+        default: "0"
+        type: string
+      count:
+        description: Number of prompts (pilot default 4; max 500)
+        required: true
+        default: "4"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: marperworld-iris3b-cpu
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      DEVICE: "cpu"
+    steps:
+      - name: Checkout MarperWorld
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install FastSD CPU without desktop GUI
+        run: |
+          git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsdcpu
+          cd /tmp/fastsdcpu
+          printf '\n' | ./install.sh --disable-gui
+          env/bin/python -m pip install requests
+      - name: Start persistent FastSD API
+        run: |
+          cd /tmp/fastsdcpu
+          nohup env/bin/python src/app.py --api > "$GITHUB_WORKSPACE/fastsd-api.log" 2>&1 &
+          for i in $(seq 1 180); do
+            if curl -fsS http://127.0.0.1:8000/api/info >/dev/null; then
+              echo "FastSD API ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$GITHUB_WORKSPACE/fastsd-api.log"
+          exit 1
+      - name: Run 4-image CPU pilot with Iris-3B Turbo INT8
+        env:
+          START: ${{ inputs.start || '0' }}
+          COUNT: ${{ inputs.count || '4' }}
+        run: |
+          /tmp/fastsdcpu/env/bin/python scripts/generate_marperworld_iris3b_cpu.py --start "$START" --count "$COUNT" --width 1024 --height 1024 --steps 4
+      - name: Upload pilot images, manifest and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-iris3b-cpu-pilot-${{ github.run_id }}
+          path: |
+            output/marperworld_iris3b_cpu/
+            fastsd-api.log
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
