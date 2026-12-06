@@ -60,8 +60,9 @@ def kind_for(name: str) -> str:
 
 def caption_for(path: str, subject: str, kind: str) -> str:
     """Grounded, compositional caption: infer only broad asset role from its curated path/name."""
-    name = Path(path).stem.lower()
-    tokens = set(name.replace("-", "_").split("_"))
+    # Curated timestamp filenames carry no semantics; always include the human-reviewed subject.
+    name = f"{Path(path).stem} {subject}".lower()
+    tokens = set(name.replace("-", "_").replace(" ", "_").split("_"))
     roles = []
     vocab = {
         "bell": "monumental bells and sound rituals", "campana": "monumental bells and sound rituals",
