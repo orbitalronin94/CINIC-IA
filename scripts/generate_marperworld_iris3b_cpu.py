@@ -86,7 +86,8 @@ def main():
             with Image.open(OUT/a["file"]) as im:
                 thumb=ImageOps.fit(im.convert("RGB"),(cw,ch))
             x=(i%cols)*cw; y=(i//cols)*(ch+28); sheet.paste(thumb,(x,y))
-            draw.text((x+6,y+ch+5),a["id"]+" - "+a["title"][:42],fill=(240,230,245))
+            label=(a["id"]+" - "+a["title"][:42]).encode("ascii","replace").decode("ascii")
+            draw.text((x+6,y+ch+5),label,fill=(240,230,245))
         sheet.save(OUT/"contact_sheet.jpg",quality=90)
     (OUT/"README.md").write_text("# MarperWorld — Iris-3B Turbo CPU test\n\n"
       f"- Status: {report['status']}\n- Generated: {len(assets)}/{len(selected)}\n"
