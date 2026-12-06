@@ -122,7 +122,7 @@ def main():
     args=ap.parse_args()
     if args.width%32 or args.height%32 or round(args.width/args.height,3)!=round(2/3,3): raise SystemExit("Use portrait 2:3 resolution divisible by 32.")
     prompts=build_prompts(); OUT.mkdir(parents=True,exist_ok=True)
-    PROMPT_PATH.write_text(json.dumps(prompts,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    PROMPT_PATH.write_text(json.dumps(prompts,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     selected=prompts[args.start:args.start+args.count]
     if not selected or len(selected)!=args.count: raise SystemExit("Requested prompt slice is outside the bank.")
     torch.set_num_threads(args.threads); torch.set_num_interop_threads(1)
@@ -155,7 +155,7 @@ def main():
             if n%10==0 or n==len(selected):
                 report["completed"]=len(report["assets"]); report["failed"]=len(report["errors"])
                 report["elapsed_seconds"]=round(time.time()-started,2); report["rss_mb"]=rss_mb()
-                (OUT/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+                (OUT/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
                 print(f"CHECKPOINT completed={report['completed']} failed={report['failed']} elapsed={report['elapsed_seconds']} rss={report['rss_mb']}",flush=True)
         report["status"]="success" if len(report["assets"])==len(selected) else ("partial" if report["assets"] else "failed")
     except Exception as exc:
@@ -163,7 +163,7 @@ def main():
         print(report["traceback"],flush=True)
     finally:
         report["total_seconds"]=round(time.time()-started,2); report["finished_unix"]=time.time()
-        (OUT/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        (OUT/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         assets=report["assets"]
         for offset in range(0,len(assets),50):
             batch=assets[offset:offset+50]; cw,ch,cols=128,192,5; rows=(len(batch)+cols-1)//cols
@@ -172,10 +172,10 @@ def main():
                 im=Image.open(OUT/a["file"]).convert("RGB"); im=ImageOps.fit(im,(cw,ch))
                 x=(j%cols)*cw; y=(j//cols)*(ch+22); sheet.paste(im,(x,y)); draw.text((x+3,y+ch+3),a["id"],fill=(240,230,245))
             sheet.save(OUT/f"contact_{offset+1:03d}_{offset+len(batch):03d}.jpg",quality=88)
-        (OUT/"README.md").write_text("# MarperWorld — Sana Sprint 1.6B — 500 prompts\\n\\n"
-          f"- Status: {report['status']}\\n- Generated: {len(assets)}/{len(selected)}\\n- Resolution: {args.width}x{args.height}\\n"
-          f"- Steps: {args.steps}\\n- Runtime seconds: {report['total_seconds']:.1f}\\n"
-          "- Every output is an unreviewed candidate, not an approved training positive.\\n",encoding="utf-8")
+        (OUT/"README.md").write_text("# MarperWorld — Sana Sprint 1.6B — 500 prompts\n\n"
+          f"- Status: {report['status']}\n- Generated: {len(assets)}/{len(selected)}\n- Resolution: {args.width}x{args.height}\n"
+          f"- Steps: {args.steps}\n- Runtime seconds: {report['total_seconds']:.1f}\n"
+          "- Every output is an unreviewed candidate, not an approved training positive.\n",encoding="utf-8")
     return 0 if report["status"]=="success" else 1
 
 if __name__=="__main__": raise SystemExit(main())
