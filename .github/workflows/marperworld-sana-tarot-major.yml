@@ -55,7 +55,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: marperworld-sana-1-6b-tarot-major-\${{ github.run_id }}
+          name: marperworld-sana-1-6b-tarot-major-${{ github.run_id }}
           path: |
             output/marperworld_tarot_major_arcana/
             output-dependencies.txt
