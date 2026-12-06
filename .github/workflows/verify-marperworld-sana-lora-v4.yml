@@ -73,7 +73,6 @@ jobs:
             --prompt-file image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v4.json \
             --output-dir output/marperworld_sana_06b_visual_verification_v4 \
             --steps "${{ inputs.steps || '8' }}" \
-            --scenes scene_01_the_orphanage_of_stolen_shadows,scene_03_the_saint_under_the_skin \
             --width 384 --height 576 --threads 4
 
       - name: Upload visual comparison and report
