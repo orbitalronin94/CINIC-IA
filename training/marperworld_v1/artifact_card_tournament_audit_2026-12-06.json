@@ -1,0 +1,76 @@
+{
+  "audit_id": "MARPERWORLD-ARTIFACT-AND-CARD-TOURNAMENT-AUDIT-2026-12-06",
+  "inventory": {
+    "snapshot_a": {
+      "total": 1582,
+      "sana_1_6b_unreviewed": 517,
+      "legacy_character_tournament": 420,
+      "legacy_environment_unreviewed": 220,
+      "legacy_object_unreviewed": 300,
+      "legacy_root_art": 35,
+      "incoming_mature_sprite_candidates": 24,
+      "derived_contact_sheets": 60,
+      "external_references": 6,
+      "exact_duplicate_groups": 95
+    },
+    "snapshot_b": {
+      "total": 1558,
+      "scope_note": "Does not include the 24 incoming mature sprite files."
+    }
+  },
+  "card_tournaments": {
+    "batch_01": {
+      "cards": 47,
+      "candidates": 810,
+      "exact_duplicate_files": 47,
+      "remaining_after_exact_duplicates": 763
+    },
+    "batch_02_04": {
+      "cards": 104,
+      "candidates": 1917,
+      "exact_duplicate_files": 228,
+      "remaining_after_exact_duplicates": 1689
+    },
+    "total": {
+      "cards": 151,
+      "candidates": 2727,
+      "exact_duplicate_files": 275,
+      "remaining_after_exact_duplicates": 2452,
+      "missing_images": 0,
+      "visual_status": "pending_manual_review"
+    }
+  },
+  "visual_triage": [
+    {
+      "card_id": "017_gargola_del_campanario",
+      "decision": "reject_character_art_holdout_environment",
+      "reason": "20 variants show hooded human before cathedral; no recognizable gargoyle"
+    },
+    {
+      "card_id": "018_fenrir_corrupto",
+      "decision": "holdout",
+      "reason": "recognizable lupine silhouette but small, weakly legible, pale green-gray palette"
+    },
+    {
+      "card_id": "043_prometeo_corrupto",
+      "decision": "reject_character_art_holdout_environment",
+      "reason": "street and tiny human silhouette; no chained titan/Prometheus"
+    },
+    {
+      "card_id": "044_prometeo_liberado",
+      "decision": "reject_character_art_holdout_environment",
+      "reason": "street and lone silhouette; does not depict Prometheus"
+    }
+  ],
+  "training_admission": {
+    "new_positive_images": 0,
+    "dpo_enabled": false,
+    "automatic_selection_allowed": false
+  },
+  "next_actions": [
+    "Review Sana 1.6B 517-image backlog in category batches",
+    "Audit 220 legacy environments",
+    "For card tournaments, choose max 1-3 visually reviewed variants per card after prompt/conditioning correction",
+    "Keep contact sheets, external refs and base-vs-LoRA comparisons out of training"
+  ]
+}
