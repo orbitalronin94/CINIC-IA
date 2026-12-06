@@ -21,7 +21,7 @@ permissions:
   contents: read
 concurrency:
   group: marperworld-sana-1-6b-500-candidates
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   generate:
     runs-on: ubuntu-24.04
