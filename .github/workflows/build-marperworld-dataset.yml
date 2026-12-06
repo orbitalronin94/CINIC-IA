@@ -5,6 +5,7 @@ on:
     paths:
       - "scripts/build_marperworld_dataset.py"
       - "scripts/prepare_marperworld_sana_lora_dataset.py"
+      - "scripts/prepare_marperworld_preference_pairs.py"
       - "scripts/audit_marperworld_assets.py"
       - "training/marperworld_v1/image_inventory.jsonl"
       - "training/marperworld_v1/STYLE-DATASETS-README.md"
@@ -40,16 +41,17 @@ jobs:
         run: python scripts/build_marperworld_dataset.py
       - name: Validate generated manifests and preference pairs
         run: |
-          python -m py_compile scripts/audit_marperworld_assets.py scripts/build_marperworld_dataset.py scripts/audit_marper_preference_dataset.py scripts/prepare_marperworld_sana_lora_dataset.py
+          python -m py_compile scripts/audit_marperworld_assets.py scripts/build_marperworld_dataset.py scripts/audit_marper_preference_dataset.py scripts/prepare_marperworld_sana_lora_dataset.py scripts/prepare_marperworld_preference_pairs.py
           python scripts/audit_marper_preference_dataset.py
           python scripts/prepare_marperworld_sana_lora_dataset.py --export-dir "$RUNNER_TEMP/marperworld_sana_lora_dataset"
+          python scripts/prepare_marperworld_preference_pairs.py
       - name: Commit dataset
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f training/marperworld_v1/STYLE-DATASETS-README.md ]; then git add training/marperworld_v1/STYLE-DATASETS-README.md; fi
-          git add training/marperworld_v1/image_inventory.jsonl training/marperworld_v1/image_inventory_summary.json training/marperworld_v1/contact_sheets training/marperworld_v1/curation_manifest.jsonl training/marperworld_v1/train_candidates.jsonl training/marperworld_v1/negative_and_rejects.jsonl training/marperworld_v1/review_queue.jsonl training/marperworld_v1/excluded_and_duplicates.jsonl training/marperworld_v1/sana_style_fit_environment_reference.jsonl training/marperworld_v1/sana_style_character_style_mismatch.jsonl training/marperworld_v1/sana_style_object_auxiliary_reference.jsonl training/marperworld_v1/sana_style_individual_review_holdout.jsonl training/marperworld_v1/curated_dataset_summary.json training/marperworld_v1/identity_preference_pairs_v1.jsonl training/marperworld_v1/identity_positive_references.jsonl training/marperworld_v1/sana_lora_train_manifest.jsonl training/marperworld_v1/sana_lora_validation_manifest.jsonl training/marperworld_v1/sana_lora_dataset_summary.json
+          git add training/marperworld_v1/image_inventory.jsonl training/marperworld_v1/image_inventory_summary.json training/marperworld_v1/contact_sheets training/marperworld_v1/curation_manifest.jsonl training/marperworld_v1/train_candidates.jsonl training/marperworld_v1/negative_and_rejects.jsonl training/marperworld_v1/review_queue.jsonl training/marperworld_v1/excluded_and_duplicates.jsonl training/marperworld_v1/sana_style_fit_environment_reference.jsonl training/marperworld_v1/sana_style_character_style_mismatch.jsonl training/marperworld_v1/sana_style_object_auxiliary_reference.jsonl training/marperworld_v1/sana_style_individual_review_holdout.jsonl training/marperworld_v1/curated_dataset_summary.json training/marperworld_v1/identity_preference_pairs_v1.jsonl training/marperworld_v1/identity_positive_references.jsonl training/marperworld_v1/sana_lora_train_manifest.jsonl training/marperworld_v1/sana_lora_validation_manifest.jsonl training/marperworld_v1/sana_lora_dataset_summary.json training/marperworld_v1/approved_preference_pairs_v1.jsonl training/marperworld_v1/preference_training_readiness.json
           if git diff --cached --quiet; then
             echo "Dataset outputs are already current"
             exit 0
