@@ -1,17 +1,17 @@
 {
   "dataset_id": "MARPERWORLD-IMAGE-INVENTORY-V1",
   "status": "automated_inventory_complete_visual_review_incomplete",
-  "total_images": 2010,
+  "total_images": 2232,
   "formats": {
-    "JPEG": 511,
+    "JPEG": 733,
     "PNG": 1499
   },
   "dimensions": {
-    "1024x1024": 1458,
+    "1024x1024": 1658,
     "768x1152": 151,
     "1050x1260": 130,
+    "512x768": 101,
     "768x768": 86,
-    "512x768": 79,
     "1050x945": 21,
     "768x660": 20,
     "576x1540": 20,
@@ -65,6 +65,12 @@
       "count": 4
     },
     {
+      "source_group": "iris3b_generated",
+      "category": "environment",
+      "label": "unreviewed_generated_candidate",
+      "count": 200
+    },
+    {
       "source_group": "legacy_root_art",
       "category": "legacy_art",
       "label": "curated_in_legacy_manifest",
@@ -111,6 +117,12 @@
       "category": "generated_asset",
       "label": "unreviewed",
       "count": 557
+    },
+    {
+      "source_group": "sana_tarot_major_arcana",
+      "category": "environment",
+      "label": "user_approved_style_reference",
+      "count": 22
     }
   ],
   "exact_duplicate_groups": [
