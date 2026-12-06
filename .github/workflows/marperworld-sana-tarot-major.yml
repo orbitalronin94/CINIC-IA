@@ -1,0 +1,64 @@
+name: MarperWorld — Sana Sprint 1.6B — Tarot Major Arcana
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/marperworld-sana-tarot-major.yml'
+      - 'scripts/generate_marperworld_sana_tarot.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: marperworld-sana-tarot-major
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-image-cpu.txt
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu"
+      - name: Install Sana inference dependencies
+        run: |
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+      - name: Validate tarot prompt bank
+        run: |
+          python -m py_compile scripts/generate_marperworld_sana_tarot.py
+          python - <<'PY'
+          import runpy
+          m=runpy.run_path("scripts/generate_marperworld_sana_tarot.py")
+          assert len(m["ARCANA"]) == 22
+          assert len({x[0] for x in m["ARCANA"]}) == 22
+          print("VALIDATED 22 unique Major Arcana")
+          PY
+      - name: Generate with Sana Sprint 1.6B on CPU
+        run: python scripts/generate_marperworld_sana_tarot.py --width 512 --height 768 --steps 2 --threads 4
+      - name: Upload tarot artwork and contact sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-sana-1-6b-tarot-major-\${{ github.run_id }}
+          path: |
+            output/marperworld_tarot_major_arcana/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
