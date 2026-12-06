@@ -48,7 +48,7 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsdcpu
           cd /tmp/fastsdcpu
-          printf '\n' | ./install.sh --disable-gui
+          printf '\n' | bash install.sh --disable-gui
           uv pip install --python env/bin/python requests
           python - <<'PY'
           from pathlib import Path
