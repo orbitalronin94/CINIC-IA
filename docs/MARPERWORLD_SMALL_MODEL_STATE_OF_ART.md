@@ -120,4 +120,4 @@ La cuantización es principalmente una mejora de despliegue, no una técnica que
 
 ---
 
-**Decisión técnica:** no aumentar pasos del LoRA V4 a ciegas. Primero evaluación amplia y captions; después rank 16 como ablación aislada. El 1.6B sigue siendo el generador de candidatas, y ninguna candidata se convierte en positivo sin auditoría visual.
+**Nota de ingeniería detectada:** el workflow V4 declara una entrada `max_train_steps` con opciones 600/900/1200, pero el comando de entrenamiento fija actualmente `--max_train_steps=900`. Hay que conectar esa entrada antes de usarla como matriz experimental; de momento no debe asumirse que seleccionar 600 o 1200 cambia el entrenamiento.\n\n**Decisión técnica:** no aumentar pasos del LoRA V4 a ciegas. Primero evaluación amplia y captions; después rank 16 como ablación aislada. El 1.6B sigue siendo el generador de candidatas, y ninguna candidata se convierte en positivo sin auditoría visual.
