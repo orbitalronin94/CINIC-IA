@@ -27,7 +27,7 @@ def main() -> None:
     ap.add_argument("--artifact-dir", type=Path, required=True)
     ap.add_argument("--prompt-file", type=Path, required=True)
     ap.add_argument("--output-dir", type=Path, required=True)
-    ap.add_argument("--scenes", default="scene_01_four_testimonies,scene_04_hunter_wooden_child")
+    ap.add_argument("--scenes", default="scene_01_the_orphanage_of_stolen_shadows,scene_02_the_market_of_dead_gods,scene_03_the_saint_under_the_skin,scene_04_the_court_of_empty_thrones,scene_05_the_shipyard_of_broken_angels,scene_06_the_child_who_hears_the_silent_bell,scene_07_the_monument_that_walks_at_night,scene_08_the_room_where_the_sun_is_kept")
     ap.add_argument("--steps", type=int, default=8)
     ap.add_argument("--width", type=int, default=384)
     ap.add_argument("--height", type=int, default=576)
@@ -66,7 +66,7 @@ def main() -> None:
         "base_model": MODEL_ID,
         "adapter": str(adapter_dir),
         "adapter_file": "pytorch_lora_weights.safetensors",
-        "comparison": "same prompt, seed, dimensions and scheduler settings; base first, LoRA second",
+        "comparison": "same prompt, seed, dimensions and scheduler settings; base first, LoRA second",\n        "evaluation_scope": "all eight held-out V4 narrative scene prompts; human review required",
         "width": args.width,
         "height": args.height,
         "steps": args.steps,
