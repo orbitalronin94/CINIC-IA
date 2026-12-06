@@ -83,6 +83,7 @@ def caption_for(path: str, subject: str, kind: str) -> str:
         "bishop": "inquisitorial hierarchy and ritual authority", "obispo": "inquisitorial hierarchy and ritual authority",
         "orphanage": "stolen childhood and institutional refuge", "orfanato": "stolen childhood and institutional refuge",
         "tithe": "sacrificial taxation and ritual economy", "diezmo": "sacrificial taxation and ritual economy",
+        "sanctuary": "refuge, coercion and the price of belonging", "santuario": "refuge, coercion and the price of belonging",
         "throne": "ceremonial power and sovereignty", "trono": "ceremonial power and sovereignty",
         "court": "tribunal ritual and contested judgement", "tribunal": "tribunal ritual and contested judgement",
         "shipyard": "fallen angel machinery and industrial ruins", "astillero": "fallen angel machinery and industrial ruins",
