@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   train:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -33,8 +33,41 @@ jobs:
           sparse-checkout: |
             scripts/prepare_marperworld_sana_lora_dataset.py
             training/marperworld_v1/train_candidates.jsonl
-            training/marperworld_v1/curated_dataset_summary.json
+            training/marperworld_v1/curated_dataset_summary.json\n            art/generated_external
 
+      - name: Restore generated Tarot and Iris source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fetch_iris() {
+            local artifact_id="$1"
+            local target="$2"
+            mkdir -p "$target"
+            curl --fail --location --retry 3 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" \
+              -o "$RUNNER_TEMP/artifact-$artifact_id.zip"
+            unzip -q "$RUNNER_TEMP/artifact-$artifact_id.zip" -d "$RUNNER_TEMP/extract-$artifact_id"
+            find "$RUNNER_TEMP/extract-$artifact_id" -type f -name 'MW16B-*.jpg' -exec cp {} "$target/" \;
+            find "$RUNNER_TEMP/extract-$artifact_id" -type f -name 'manifest.json' -exec cp {} "$target/" \;
+          }
+          fetch_iris 15991477577 art/generated_external/iris3b/batch_200
+          fetch_iris 15992360351 art/generated_external/iris3b/batch_250
+          fetch_iris 15992435146 art/generated_external/iris3b/batch_300
+          fetch_iris 15992395086 art/generated_external/iris3b/batch_400
+          mkdir -p art/generated_external/tarot
+          curl --fail --location --retry 3 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15986978444/zip" \
+            -o "$RUNNER_TEMP/artifact-tarot.zip"
+          unzip -q "$RUNNER_TEMP/artifact-tarot.zip" -d "$RUNNER_TEMP/extract-tarot"
+          find "$RUNNER_TEMP/extract-tarot" -type f -name 'MW-TAROT-*.jpg' -exec cp {} art/generated_external/tarot/ \;
+          find "$RUNNER_TEMP/extract-tarot" -type f -name 'manifest.json' -exec cp {} art/generated_external/tarot/ \;
+          echo "Restored generated source images and original prompt metadata."
+      
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
