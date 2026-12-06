@@ -1,0 +1,79 @@
+name: MarperWorld Sana 0.6B LoRA rank-16 — paired visual verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_run_id:
+        description: "Successful rank-16 training run ID"
+        required: true
+        type: string
+      steps:
+        description: "Denoising steps per image"
+        required: true
+        default: "8"
+        type: choice
+        options: ["4", "8", "12"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: marperworld-sana-lora-rank16-visual-verification
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: marperworld-sana-06b-lora-rank16-${{ inputs.artifact_run_id }}
+          run-id: ${{ inputs.artifact_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifact
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU inference dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          git init "$RUNNER_TEMP/diffusers"
+          git -C "$RUNNER_TEMP/diffusers" remote add origin https://github.com/huggingface/diffusers.git
+          git -C "$RUNNER_TEMP/diffusers" fetch --depth 1 origin refs/tags/v0.35.2
+          git -C "$RUNNER_TEMP/diffusers" checkout FETCH_HEAD
+          python -m pip install "huggingface_hub==0.36.2"
+          python -m pip install -e "$RUNNER_TEMP/diffusers"
+          python -m pip install "transformers==4.57.6" "peft==0.18.0" sentencepiece safetensors ftfy
+          python -m pip install --force-reinstall --no-deps "huggingface_hub==0.36.2"
+          python -m pip check
+
+      - name: Verify rank-16 artifact and generate paired base/LoRA samples
+        env:
+          HF_HOME: ${{ runner.temp }}/hf
+          TORCH_NUM_THREADS: "4"
+          TOKENIZERS_PARALLELISM: "false"
+        run: |
+          test -s artifact/adapter/output/marperworld_sana_06b_lora_rank16_cpu/pytorch_lora_weights.safetensors
+          python scripts/verify_marperworld_sana_lora.py \
+            --artifact-dir artifact/adapter \
+            --prompt-file image_benchmarks/sana_sprint_1_6b/marperworld_scenes_v4.json \
+            --output-dir output/marperworld_sana_06b_visual_verification_rank16 \
+            --steps "${{ inputs.steps || '8' }}" \
+            --width 384 --height 576 --threads 4
+
+      - name: Upload visual comparison and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-sana-06b-visual-verification-rank16-${{ github.run_id }}
+          path: output/marperworld_sana_06b_visual_verification_rank16/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
