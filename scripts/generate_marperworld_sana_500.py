@@ -90,7 +90,7 @@ MATERIALS=[
 "Keep the image coherent rather than ornamental noise: one dominant action, secondary narrative clues and a clear hierarchy of light.",
 ]
 CATS=["ritual","architecture","character","procession","relic","mythic_encounter","inquisition","plague","underworld","dream_logic"]
-AVOID="No card frame, UI, lettering, typography, watermark, chibi, cute anime, generic fantasy dungeon, clean steampunk showroom or isolated character on an empty background."
+AVOID="Absolutely no text of any kind: no letters, words, pseudo-writing, glyph-like typography, logos, signatures, watermarks, labels, title lettering, card frame or UI. No chibi, cute anime, generic fantasy dungeon, clean steampunk showroom or isolated character on an empty background."
 
 def build_prompts():
     result=[]
@@ -98,7 +98,7 @@ def build_prompts():
         title,scene=THEMES[i//10]; view,composition=VIEWS[i%10]
         light=LIGHT[(i*3+i//10)%len(LIGHT)]
         material=MATERIALS[(i*7+i//10)%len(MATERIALS)]
-        prompt=(f"Create a finished MarperWorld dark-fantasy scene, not a character sheet. Scene: {scene} "
+        prompt=(f"Create a finished dark-fantasy scene, not a character sheet or promotional logo. The image is pure environmental concept art with absolutely no writing. Scene: {scene} "
           f"Composition: {composition}. Camera language: {view}; preserve a strong focal silhouette and readable action across foreground, middle distance and background. "
           "Visual identity: gothic brutalism, corrupted sacred architecture, seinen-scale violence and solemn ritual horror; the world must feel inhabited, ancient, damaged and internally consistent. "
           f"Lighting and palette: {light}. Material and atmosphere: {material} "
