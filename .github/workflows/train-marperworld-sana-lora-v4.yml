@@ -156,3 +156,5 @@ jobs:
           find output/marperworld_sana_06b_lora_v4_cpu -maxdepth 2 -type f -printf "%p %s bytes\n"
           test -s output/marperworld_sana_06b_lora_v4_cpu/pytorch_lora_weights.safetensors
 
+
+# Re-run after the dataset caption/split syntax fix; controlled experiment settings unchanged.
