@@ -1,0 +1,97 @@
+name: MarperWorld — Iris-3B Turbo — 500 CPU batches
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/marperworld-iris3b-cpu-500-batches.yml'
+      - 'scripts/generate_marperworld_iris3b_cpu.py'
+      - 'scripts/generate_marperworld_sana_500.py'
+permissions:
+  contents: read
+concurrency:
+  group: marperworld-iris3b-500-batches
+  cancel-in-progress: false
+jobs:
+  generate:
+    name: Batch ${{ matrix.start }}-${{ matrix.end }}
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - { start: 0, end: 50 }
+          - { start: 50, end: 100 }
+          - { start: 100, end: 150 }
+          - { start: 150, end: 200 }
+          - { start: 200, end: 250 }
+          - { start: 250, end: 300 }
+          - { start: 300, end: 350 }
+          - { start: 350, end: 400 }
+          - { start: 400, end: 450 }
+          - { start: 450, end: 500 }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      DEVICE: "cpu"
+    steps:
+      - name: Checkout MarperWorld
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install FastSD CPU without desktop GUI
+        run: |
+          git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsdcpu
+          cd /tmp/fastsdcpu
+          printf '\n' | bash install.sh --disable-gui
+          uv pip install --python env/bin/python requests
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("src/backend/openvino/pipelines.py")
+          s=p.read_text()
+          old = '    pipeline = OVIrisTurboPipeline.from_pretrained(\\n        model_id,\\n        local_files_only=use_local_model,\\n        ov_config={"CACHE_DIR": ""},\\n        device=DEVICE.upper(),\\n    )'
+          new = '    pipeline = OVIrisTurboPipeline.from_pretrained(\\n        model_id,\\n        local_files_only=use_local_model,\\n        ov_config={"CACHE_DIR": ""},\\n        device=DEVICE.upper(),\\n        low_memory=True,\\n    )'
+          assert old in s, "Iris pipeline factory changed; refusing unsafe patch"
+          p.write_text(s.replace(old, new, 1))
+          print("Enabled Iris low_memory=True for 16 GB CPU runners")
+          PY
+      - name: Start persistent FastSD API
+        run: |
+          cd /tmp/fastsdcpu
+          nohup env/bin/python src/app.py --api > "$GITHUB_WORKSPACE/fastsd-api.log" 2>&1 &
+          for i in $(seq 1 180); do
+            if curl -fsS http://127.0.0.1:8000/api/info >/dev/null; then
+              echo "FastSD API ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$GITHUB_WORKSPACE/fastsd-api.log"
+          exit 1
+      - name: Generate 50 Iris-3B CPU images
+        env:
+          START: ${{ matrix.start }}
+          COUNT: 50
+        run: |
+          /tmp/fastsdcpu/env/bin/python scripts/generate_marperworld_iris3b_cpu.py --start "$START" --count "$COUNT" --width 1024 --height 1024 --steps 4
+      - name: Upload batch images, manifest and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-iris3b-cpu-batch-${{ matrix.start }}-${{ github.run_id }}
+          path: |
+            output/marperworld_iris3b_cpu/
+            fastsd-api.log
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
