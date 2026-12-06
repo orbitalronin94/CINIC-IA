@@ -121,3 +121,12 @@ La cuantización es principalmente una mejora de despliegue, no una técnica que
 ---
 
 **Nota de ingeniería detectada:** el workflow V4 declara una entrada `max_train_steps` con opciones 600/900/1200, pero el comando de entrenamiento fija actualmente `--max_train_steps=900`. Hay que conectar esa entrada antes de usarla como matriz experimental; de momento no debe asumirse que seleccionar 600 o 1200 cambia el entrenamiento.\n\n**Decisión técnica:** no aumentar pasos del LoRA V4 a ciegas. Primero evaluación amplia y captions; después rank 16 como ablación aislada. El 1.6B sigue siendo el generador de candidatas, y ninguna candidata se convierte en positivo sin auditoría visual.
+
+
+## Actualización 2026-12-06 — captions v3 y trabajos paralelos
+
+- Detectado un defecto en captions v2: para imágenes con nombre de archivo numérico (uploads revisados y renombrados en el manifiesto), el captioner solo tokenizaba el nombre del archivo y perdía el título semántico revisado. Además, cuando no encontraba tokens, repetía literalmente la etiqueta de tipo de asset.
+- Corregido en `scripts/prepare_marperworld_sana_lora_dataset.py`: captions v3 incorporan el título humano revisado junto al nombre de archivo, amplían vocabulario de escenas/personajes/reliquias y evitan duplicar la frase de tipo de asset. La corrección afecta a futuras preparaciones; no modifica retrospectivamente los datasets ya preparados ni los dos entrenamientos que estaban en ejecución.
+- Añadidas pruebas de regresión para títulos timestamped y nombres semánticos en `tests/test_marperworld_caption_semantics.py`, con workflow ligero `.github/workflows/marperworld-caption-tests.yml`.
+- Los entrenamientos LoRA V4 y rank16 actualmente en curso prepararon su dataset antes de este cambio. Deben evaluarse como ablaciones con captions anteriores; si rank16 gana, el siguiente experimento aislado será captions v3 con configuración fija.
+- Sana 1.6B 500 escenas y tarot Major Arcana continúan como generación independiente; sus resultados son candidatas sin admisión automática al dataset.
