@@ -1,0 +1,63 @@
+{
+  "dataset_id": "MARPERWORLD-SANA-ARTIFACT-CURATION-2026-12-06",
+  "source_runs": [
+    47504937964,
+    47555218659,
+    47555201557
+  ],
+  "total_reviewed": 24,
+  "shortlist_candidates": 15,
+  "holdout_references": 9,
+  "training_positive_admission": false,
+  "rule": "All generated artifacts remain outside the positive training manifest until final user approval.",
+  "batches": {
+    "V2": {
+      "run_id": 47504937964,
+      "artifact_id": 15928268433,
+      "shortlist": [
+        "scene_04_last_bell_drowned_cathedral.png"
+      ],
+      "holdout": [
+        "scene_01_bishop_inside_the_beast.png",
+        "scene_02_child_carries_chained_sun.png",
+        "scene_03_bride_of_buried_engine.png"
+      ]
+    },
+    "V3": {
+      "run_id": 47555218659,
+      "artifact_id": 15948031275,
+      "shortlist": [
+        "scene_02_city_eats_its_procession.png",
+        "scene_04_monastery_of_four_testimonies.png",
+        "scene_05_hunter_and_the_buried_prayer.png",
+        "scene_06_kingdom_under_the_black_tide.png",
+        "scene_07_the_saint_who_ate_the_bells.png",
+        "scene_09_the_last_tax_of_dead_god.png",
+        "scene_11_the_court_of_two_kings.png"
+      ],
+      "holdout": [
+        "scene_01_executioner_of_undead_saints.png",
+        "scene_03_archive_of_unfinished_deaths.png",
+        "scene_08_the_house_of_borrowed_shadows.png",
+        "scene_10_the_widow_of_the_copper_furnace.png",
+        "scene_12_the_bridge_of_unreturned_names.png"
+      ]
+    },
+    "V4": {
+      "run_id": 47555201557,
+      "artifact_id": 15947746054,
+      "shortlist": [
+        "scene_01_the_orphanage_of_stolen_shadows.png",
+        "scene_02_the_market_of_dead_gods.png",
+        "scene_03_the_saint_under_the_skin.png",
+        "scene_04_the_court_of_empty_thrones.png",
+        "scene_05_the_shipyard_of_broken_angels.png",
+        "scene_07_the_monument_that_walks_at_night.png",
+        "scene_08_the_room_where_the_sun_is_kept.png"
+      ],
+      "holdout": [
+        "scene_06_the_child_who_hears_the_silent_bell.png"
+      ]
+    }
+  }
+}
