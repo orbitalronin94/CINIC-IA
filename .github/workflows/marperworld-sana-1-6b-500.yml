@@ -64,7 +64,7 @@ jobs:
           PY
       - name: Generate with Sana Sprint 1.6B on CPU
         run: |
-          python scripts/generate_marperworld_sana_500.py --width 512 --height 768 --steps 2 --threads 4 --start "${{ inputs.start }}" --count "${{ inputs.count }}"
+          python scripts/generate_marperworld_sana_500.py --width 512 --height 768 --steps 2 --threads 4
       - name: Upload generated candidate dataset and contact sheets
         if: always()
         uses: actions/upload-artifact@v4
