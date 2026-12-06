@@ -234,7 +234,9 @@ def main():
         "negative_and_rejected_images_included": 0,
         "identity_reference_only_images_included": 0,
         "exact_duplicates_included": 0,
-        "split_method": "deterministic 20 percent validation, source-family stratification with perceptual near-duplicate clusters kept together",\n        "caption_method": "grounded filename/path role tags plus explicit MarperWorld composition, material and neon-lighting attributes; no unverified scene objects inferred",\n        "perceptual_hash": "64-bit dHash; distance <= 3 clustered before split",
+        "split_method": "deterministic 20 percent validation, source-family stratification with perceptual near-duplicate clusters kept together",
+        "caption_method": "grounded filename/path role tags plus explicit MarperWorld composition, material and neon-lighting attributes; no unverified scene objects inferred",
+        "perceptual_hash": "64-bit dHash; distance <= 3 clustered before split",
         "export_dir": str(export),
         "training_note": f"All {len(rows)} manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
     }
