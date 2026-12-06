@@ -1,0 +1,86 @@
+{
+  "dataset_id": "MARPERWORLD-SANA-ARTIFACT-CURATION-V2-2026-12-06",
+  "reviewed_total": 28,
+  "counts": {
+    "user_approved_visual_references": 2,
+    "user_rejected": 2,
+    "shortlist_pending_user_approval": 15,
+    "holdout_references": 9
+  },
+  "admitted_to_training": 0,
+  "policy": "User-approved V1 references remain separate from training; user-rejected V1 images are excluded; V2-V4 shortlist require final approval; holdout and comparison renders are not positive training images.",
+  "v1": {
+    "approved": [
+      "scene_01_four_testimonies.png",
+      "scene_03_corrupted_saints.png"
+    ],
+    "rejected": [
+      "scene_02_hades_burned_kingdom.png",
+      "scene_04_hunter_wooden_child.png"
+    ]
+  },
+  "v2": {
+    "shortlist": [
+      "scene_04_last_bell_drowned_cathedral.png"
+    ],
+    "holdout": [
+      "scene_01_bishop_inside_the_beast.png",
+      "scene_02_child_carries_chained_sun.png",
+      "scene_03_bride_of_buried_engine.png"
+    ]
+  },
+  "v3": {
+    "shortlist": [
+      "scene_02_city_eats_its_procession.png",
+      "scene_04_monastery_of_four_testimonies.png",
+      "scene_05_hunter_and_the_buried_prayer.png",
+      "scene_06_kingdom_under_the_black_tide.png",
+      "scene_07_the_saint_who_ate_the_bells.png",
+      "scene_09_the_last_tax_of_dead_god.png",
+      "scene_11_the_court_of_two_kings.png"
+    ],
+    "holdout": [
+      "scene_01_executioner_of_undead_saints.png",
+      "scene_03_archive_of_unfinished_deaths.png",
+      "scene_08_the_house_of_borrowed_shadows.png",
+      "scene_10_the_widow_of_the_copper_furnace.png",
+      "scene_12_the_bridge_of_unreturned_names.png"
+    ]
+  },
+  "v4": {
+    "shortlist": [
+      "scene_01_the_orphanage_of_stolen_shadows.png",
+      "scene_02_the_market_of_dead_gods.png",
+      "scene_03_the_saint_under_the_skin.png",
+      "scene_04_the_court_of_empty_thrones.png",
+      "scene_05_the_shipyard_of_broken_angels.png",
+      "scene_07_the_monument_that_walks_at_night.png",
+      "scene_08_the_room_where_the_sun_is_kept.png"
+    ],
+    "holdout": [
+      "scene_06_the_child_who_hears_the_silent_bell.png"
+    ]
+  },
+  "sources": {
+    "v1": {
+      "run_id": 47327530365,
+      "artifact_id": 15837986295
+    },
+    "v2": {
+      "run_id": 47504937964,
+      "artifact_id": 15928268433
+    },
+    "v3": {
+      "run_id": 47555218659,
+      "artifact_id": 15948031275
+    },
+    "v4": {
+      "run_id": 47555201557,
+      "artifact_id": 15947746054
+    },
+    "v4_lora_verification": {
+      "run_id": 47628781700,
+      "artifact_id": 15979580129
+    }
+  }
+}
