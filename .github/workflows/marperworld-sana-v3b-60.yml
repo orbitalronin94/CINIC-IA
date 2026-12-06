@@ -1,0 +1,60 @@
+name: MarperWorld — Sana Sprint 1.6B — V3B independent runner
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/marperworld-sana-v3b-60.yml'
+      - 'scripts/generate_marperworld_sana_v3b_60.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: marperworld-sana-v3b-independent-runner
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      TORCH_NUM_THREADS: "4"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-image-cpu.txt
+          python -m pip freeze > output-dependencies.txt
+      - name: Validate independent 60-image pass
+        run: |
+          python -m py_compile scripts/generate_marperworld_sana_v3b_60.py
+          python - <<'PY'
+          import runpy
+          m=runpy.run_path("scripts/generate_marperworld_sana_v3b_60.py")
+          p=m["build_prompts"]()
+          assert len(p)==60 and len({x["seed"] for x in p})==60
+          print("VALIDATED",len(p),"independent prompts/seeds")
+          PY
+      - name: Generate with Sana Sprint 1.6B on separate CPU runner
+        run: python scripts/generate_marperworld_sana_v3b_60.py
+      - name: Upload V3B images and contact sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-sana-v3b-60-${{ github.run_id }}
+          path: |
+            output/marperworld_sana_v3b_60/
+            output-dependencies.txt
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
