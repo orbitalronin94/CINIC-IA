@@ -141,6 +141,10 @@ def main():
    # User originals are immutable canonical visual references, not automatic
    # training positives. Only explicitly approved derivatives may train.
    label="canonical_reference_only"; reason=note; split="excluded"; visual="manual_visual_review_user_reference"
+  elif grp=="sana_tarot_major_arcana":
+   label="positive_selected"; reason="All 22 Major Arcana illustrations explicitly approved by the user after visual review. Use as positive MarperWorld environment/style references only; do not teach card borders, titles or typography."; split="train_candidate"; visual="user_approved_all_22_tarot_illustrations"
+  elif grp=="iris3b_generated":
+   label="review_candidate"; reason="Iris-3B Turbo generated environmental candidates. Contact-sheet review shows strong gothic neon architecture but high scene repetition; retain all for review, with a provisional 25-image shortlist prioritized for full-resolution inspection. Not approved as training positives."; split="holdout"; visual="contact_sheet_reviewed_priority_shortlist_pending_full_review"
   elif grp=="legacy_seed_tournament":
    if r.get("category")=="character":
     label="negative_candidate"; reason="Legacy character tournament prompts explicitly requested chibi-seinen proportions. Preserve these 420 outputs as prompt-derived hard-negative candidates for review, not confirmed rejects and never positive training examples."; split="holdout"; visual="prompt_derived_candidate_not_confirmed"
