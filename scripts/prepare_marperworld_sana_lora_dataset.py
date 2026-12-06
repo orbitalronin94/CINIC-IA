@@ -154,6 +154,40 @@ def load_rows(fetch_missing: bool):
         raise SystemExit("Unique positive manifest count validation failed.")
     return unique
 
+def load_generated_metadata():
+    """Load exact prompt/title provenance for generated artifact images."""
+    metadata = {}
+    roots = [ROOT / "art/generated_external"]
+    for base in roots:
+        if not base.exists():
+            continue
+        for manifest_path in base.rglob("manifest.json"):
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            for asset in manifest.get("assets", []):
+                filename = asset.get("file")
+                if filename:
+                    metadata[filename] = asset
+    return metadata
+
+def generated_caption(row, metadata):
+    asset = metadata.get(Path(row["path"]).name)
+    if not asset or row.get("source_group") != "sana_tarot_major_arcana":
+        return None
+    title = asset.get("title", "Tarot archetype")
+    prompt = asset.get("prompt", "")
+    # Preserve the authored scene description as supervision, but explicitly
+    # tell the model not to reproduce the card's name or any graphic framing.
+    return (
+        f"MarperWorld Major Arcana archetype illustration: {title}. "
+        f"{prompt} "
+        "Train only on the painted illustration and its environmental visual language. "
+        "Do not render the card name, numbers, border, frame, typography, labels or UI. "
+        + STYLE
+    )
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--export-dir", type=Path, default=Path("output/marperworld_sana_06b_full_dataset"))
@@ -249,7 +283,7 @@ def main():
         "identity_reference_only_images_included": 0,
         "exact_duplicates_included": 0,
         "split_method": "deterministic 20 percent validation, source-family stratification with perceptual near-duplicate clusters kept together",
-        "caption_method": "grounded filename/path semantic tags v3 with expanded character, architecture, ritual and relic vocabulary; avoids duplicate role phrases and does not infer unverified scene objects",
+        "caption_method": "grounded semantic captions for curated repository assets; generated Tarot images use their original scene prompts and archetype titles while explicitly excluding card typography and framing",
         "perceptual_hash": "64-bit dHash; distance <= 3 clustered before split",
         "export_dir": str(export),
         "training_note": f"All {len(rows)} manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
