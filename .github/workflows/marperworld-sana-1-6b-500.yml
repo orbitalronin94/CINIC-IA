@@ -1,5 +1,10 @@
 name: MarperWorld — Sana Sprint 1.6B — 500 scene candidates
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/marperworld-sana-1-6b-500.yml'
+      - 'scripts/generate_marperworld_sana_500.py'
   workflow_dispatch:
     inputs:
       start:
