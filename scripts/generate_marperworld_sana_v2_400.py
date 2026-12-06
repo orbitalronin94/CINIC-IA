@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """MarperWorld V2: 400 lore-grounded Sana Sprint 1.6B CPU candidates."""
+# V2 generation is serialized behind the existing Sana CPU run.
 from __future__ import annotations
 import argparse, json, time, traceback
 from pathlib import Path
