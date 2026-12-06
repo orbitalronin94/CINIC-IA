@@ -29,6 +29,8 @@ def classify(s):
   if "/backgrounds/" in s: return "legacy_seed_tournament","environment","unreviewed"
   if "/objects/" in s: return "legacy_seed_tournament","object","unreviewed"
   if "/contact-sheets/" in s: return "derived_contact_sheet","contact_sheet","derived_not_training"
+ if s.startswith("art/generated_external/iris3b/"): return "iris3b_generated","environment","unreviewed_generated_candidate"
+ if s.startswith("art/generated_external/tarot/"): return "sana_tarot_major_arcana","environment","user_approved_style_reference"
  if s.startswith("art/") and Path(s).suffix.lower() in {".jpg",".jpeg"}: return "legacy_root_art","legacy_art","curated_in_legacy_manifest"
  if s.startswith("art/"): return "other_art","unknown","unreviewed"
  return "other_repository_image","unknown","external_reference"
