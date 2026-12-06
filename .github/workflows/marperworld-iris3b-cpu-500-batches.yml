@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/marperworld-iris3b-cpu-500-batches.yml'
       - 'scripts/generate_marperworld_iris3b_cpu.py'
       - 'scripts/generate_marperworld_sana_500.py'
 permissions:
@@ -59,8 +58,8 @@ jobs:
           from pathlib import Path
           p=Path("src/backend/openvino/pipelines.py")
           s=p.read_text()
-          old = '    pipeline = OVIrisTurboPipeline.from_pretrained(\\n        model_id,\\n        local_files_only=use_local_model,\\n        ov_config={"CACHE_DIR": ""},\\n        device=DEVICE.upper(),\\n    )'
-          new = '    pipeline = OVIrisTurboPipeline.from_pretrained(\\n        model_id,\\n        local_files_only=use_local_model,\\n        ov_config={"CACHE_DIR": ""},\\n        device=DEVICE.upper(),\\n        low_memory=True,\\n    )'
+          old = '    pipeline = OVIrisTurboPipeline.from_pretrained(\n        model_id,\n        local_files_only=use_local_model,\n        ov_config={"CACHE_DIR": ""},\n        device=DEVICE.upper(),\n    )'
+          new = '    pipeline = OVIrisTurboPipeline.from_pretrained(\n        model_id,\n        local_files_only=use_local_model,\n        ov_config={"CACHE_DIR": ""},\n        device=DEVICE.upper(),\n        low_memory=True,\n    )'
           assert old in s, "Iris pipeline factory changed; refusing unsafe patch"
           p.write_text(s.replace(old, new, 1))
           print("Enabled Iris low_memory=True for 16 GB CPU runners")
