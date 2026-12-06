@@ -1,0 +1,9 @@
+{
+  "dataset_id": "MARPERWORLD-APPROVED-PREFERENCES-V1",
+  "status": "waiting_for_individual_human_pair_approval",
+  "approved_pairs": 0,
+  "excluded_draft_or_unreviewed_pairs": 23,
+  "errors": [],
+  "training_allowed": false,
+  "policy": "Only individually approved user-reviewed pairs are exported. Draft identity-reference comparisons and unreviewed generated negatives are excluded. This manifest is not a DPO training run."
+}

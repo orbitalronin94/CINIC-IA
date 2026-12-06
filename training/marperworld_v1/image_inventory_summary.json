@@ -1,17 +1,17 @@
 {
   "dataset_id": "MARPERWORLD-IMAGE-INVENTORY-V1",
   "status": "automated_inventory_complete_visual_review_incomplete",
-  "total_images": 1975,
+  "total_images": 2010,
   "formats": {
-    "JPEG": 508,
-    "PNG": 1467
+    "JPEG": 511,
+    "PNG": 1499
   },
   "dimensions": {
     "1024x1024": 1458,
     "768x1152": 151,
     "1050x1260": 130,
     "768x768": 86,
-    "512x768": 47,
+    "512x768": 79,
     "1050x945": 21,
     "768x660": 20,
     "576x1540": 20,
@@ -20,9 +20,11 @@
     "1280x1920": 4,
     "918x515": 3,
     "1920x1280": 2,
+    "640x960": 2,
     "968x526": 2,
     "768x512": 1,
-    "640x960": 1,
+    "640x2880": 1,
+    "640x1920": 1,
     "1600x3968": 1
   },
   "groups": [
@@ -108,7 +110,7 @@
       "source_group": "sana_sprint_1_6b",
       "category": "generated_asset",
       "label": "unreviewed",
-      "count": 522
+      "count": 557
     }
   ],
   "exact_duplicate_groups": [
