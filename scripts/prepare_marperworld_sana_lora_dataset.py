@@ -58,6 +58,57 @@ def kind_for(name: str) -> str:
         return "mythic character or creature concept; preserve iconic silhouette, anatomy, costume, materials and mythic identity"
     return "character, creature or lore concept artwork; preserve distinctive silhouette, anatomy, costume, materials and signature props"
 
+def caption_for(path: str, subject: str, kind: str) -> str:
+    """Grounded, compositional caption: infer only broad asset role from its curated path/name."""
+    name = Path(path).stem.lower()
+    tokens = set(name.replace("-", "_").split("_"))
+    roles = []
+    vocab = {
+        "bell": "monumental bells and sound rituals", "campana": "monumental bells and sound rituals",
+        "cathedral": "cathedral architecture", "catedral": "cathedral architecture",
+        "abbey": "monastic architecture", "abadia": "monastic architecture", "convento": "monastic architecture",
+        "procession": "ritual procession", "procesion": "ritual procession",
+        "throne": "ceremonial throne and power", "trono": "ceremonial throne and power",
+        "archive": "forbidden archive and written memory", "archivo": "forbidden archive and written memory",
+        "hunter": "demon hunter and relics", "cazador": "demon hunter and relics",
+        "child": "human memory and childhood", "nino": "human memory and childhood", "hija": "human memory and childhood",
+        "inquisitor": "inquisitorial ritual", "inquisidor": "inquisitorial ritual",
+        "engine": "buried sacred machinery", "maquina": "buried sacred machinery",
+        "flood": "drowned ruins and black water", "inundada": "drowned ruins and black water",
+        "hades": "underworld mythology", "thor": "corrupted northern mythology",
+        "prometeo": "bound mythic figure and stolen fire", "fenrir": "corrupted mythic beast",
+    }
+    for key, value in vocab.items():
+        if key in tokens and value not in roles:
+            roles.append(value)
+    role_text = "; ".join(roles) if roles else kind
+    return (
+        f"{subject}. {role_text}. {kind}. "
+        "MarperWorld dark gothic cyberpunk seinen fantasy illustration; "
+        "monumental brutalist-gothic forms, dense baroque worldbuilding, "
+        "layered foreground, middle distance and deep background, readable silhouette, "
+        "hand-painted ink contours and tactile aged surfaces. "
+        "Toxic magenta, electric cyan and ultraviolet neon must act as visible motivated light "
+        "sources integrated into architecture, stained glass, armour, machinery, inscriptions, "
+        "water, smoke and reflections; preserve strong luminous accents against charcoal black, "
+        "weathered bone, aged parchment and oxidised copper. Cinematic volumetric lighting, "
+        "dramatic but legible contrast, mature solemn atmosphere, no chibi, no kawaii, no UI, no text."
+    )
+
+def image_dhash(path: Path) -> int:
+    """Small dependency-free perceptual hash used to keep near-identical crops together."""
+    from PIL import Image
+    with Image.open(path) as image:
+        pixels = list(image.convert("L").resize((9, 8)).getdata())
+    value = 0
+    for y in range(8):
+        for x in range(8):
+            value = (value << 1) | int(pixels[y * 9 + x] > pixels[y * 9 + x + 1])
+    return value
+
+def hamming(a: int, b: int) -> int:
+    return (a ^ b).bit_count()
+
 def load_rows(fetch_missing: bool):
     if not SOURCE.is_file():
         raise SystemExit(f"Missing curated positive manifest: {SOURCE}")
@@ -99,11 +150,45 @@ def main():
     groups = {}
     for r in rows:
         groups.setdefault(r.get("source_group", "unknown"), []).append(r)
+    # Build near-duplicate clusters before splitting so sibling crops cannot leak
+    # across train/validation. Exact SHA duplicates were already removed in load_rows.
+    hashes = {}
+    for row in rows:
+        try:
+            hashes[row["path"]] = image_dhash(ROOT / row["path"])
+        except Exception as exc:
+            raise SystemExit(f"Could not perceptually hash {row['path']}: {exc}")
+    parent = {row["path"]: row["path"] for row in rows}
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+    ordered = [row["path"] for row in rows]
+    for i, left in enumerate(ordered):
+        for right in ordered[i + 1:]:
+            if hamming(hashes[left], hashes[right]) <= 3:
+                union(left, right)
+    clusters = {}
+    for path in ordered:
+        clusters.setdefault(find(path), []).append(path)
+    group_clusters = {}
+    for root_path, members in clusters.items():
+        group = next(r.get("source_group", "unknown") for r in rows if r["path"] == members[0])
+        group_clusters.setdefault(group, []).append((root_path, members))
     validation_paths = set()
-    for group, items in groups.items():
-        ranked = sorted(items, key=lambda x: hashlib.sha256((x["path"] + x.get("sha256", "")).encode()).hexdigest())
-        n_val = max(1, math.ceil(len(ranked) * 0.20))
-        validation_paths.update(x["path"] for x in ranked[:n_val])
+    for group, items in group_clusters.items():
+        ranked = sorted(items, key=lambda item: hashlib.sha256((group + item[0]).encode()).hexdigest())
+        target = max(1, math.ceil(sum(len(m) for _, m in ranked) * 0.20))
+        selected = 0
+        for _, members in ranked:
+            if selected < target and len(ranked) > 1:
+                validation_paths.update(members)
+                selected += len(members)
 
     train, val = [], []
     export = args.export_dir.resolve()
@@ -112,14 +197,14 @@ def main():
         path = r["path"]
         subject = humanize(path)
         kind = kind_for(subject)
-        caption = f"{STYLE} Subject: {subject}. {kind}."
+        caption = caption_for(path, subject, kind)
         split = "validation" if path in validation_paths else "train"
         record = {
             "asset_id": r["asset_id"], "image": path, "caption": caption,
             "split": split, "source_group": r.get("source_group"),
             "category": r.get("category"), "sha256": r.get("sha256"),
             "subject": subject, "asset_kind": kind,
-            "caption_mode": "shared_style_prompt_with_subject_caption"
+            "caption_mode": "grounded_compositional_caption_v2"
         }
         (val if split == "validation" else train).append(record)
         target_dir = export / split
@@ -149,7 +234,7 @@ def main():
         "negative_and_rejected_images_included": 0,
         "identity_reference_only_images_included": 0,
         "exact_duplicates_included": 0,
-        "split_method": "deterministic 20 percent validation, stratified by source family",
+        "split_method": "deterministic 20 percent validation, source-family stratification with perceptual near-duplicate clusters kept together",\n        "caption_method": "grounded filename/path role tags plus explicit MarperWorld composition, material and neon-lighting attributes; no unverified scene objects inferred",\n        "perceptual_hash": "64-bit dHash; distance <= 3 clustered before split",
         "export_dir": str(export),
         "training_note": f"All {len(rows)} manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
     }
