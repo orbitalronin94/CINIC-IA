@@ -50,12 +50,12 @@ def humanize(path: str) -> str:
 
 def kind_for(name: str) -> str:
     s = name.lower()
-    if any(k in s for k in ("arena", "hub", "abbey", "abad", "convent", "convento", "scriptorium", "cloister", "celda", "cell", "consola", "temple", "templo", "procession", "procesion")):
+    if any(k in s for k in ("arena", "hub", "abbey", "abad", "convent", "convento", "scriptorium", "cloister", "celda", "cell", "consola", "temple", "templo", "procession", "procesion", "cathedral", "catedral", "monastery", "monasterio", "orphanage", "orfanato", "shipyard", "astillero", "market", "mercado", "archive", "archivo", "city", "ciudad", "bridge", "puente", "court", "tribunal")):
         return "environment concept; architecture, scale, spatial storytelling and lighting are the focal points"
-    if any(k in s for k in ("bell", "campana", "scroll", "pergamino", "token", "feather", "pluma", "pomegranate", "granada", "lyre", "lira", "ankh", "mirror", "espejo", "ink", "tinta", "relic", "reliquia")):
+    if any(k in s for k in ("bell", "campana", "scroll", "pergamino", "token", "feather", "pluma", "pomegranate", "granada", "lyre", "lira", "ankh", "mirror", "espejo", "ink", "tinta", "relic", "reliquia", "toy", "juguete", "vial", "chalice")):
         return "artifact and prop concept; preserve material design, silhouette, ornament and readable construction"
-    if any(k in s for k in ("fenrir", "thor", "osiris", "maat", "prometheus", "prometeo", "hades", "isis", "orfeo", "amaterasu", "tsukuyomi", "izanagi", "pers")):
-        return "mythic character or creature concept; preserve iconic silhouette, anatomy, costume, materials and mythic identity"
+    if any(k in s for k in ("fenrir", "thor", "osiris", "maat", "prometheus", "prometeo", "hades", "isis", "orfeo", "amaterasu", "tsukuyomi", "izanagi", "pers", "wolf", "lobo", "beast", "bestia", "saint", "santo", "bishop", "obispo", "king", "rey", "queen", "reina", "hunter", "cazador", "child", "nino", "niña", "monk", "monje", "inquisitor", "inquisidor")):
+        return "character, creature or mythic figure concept; preserve iconic silhouette, anatomy, costume, materials and signature props"
     return "character, creature or lore concept artwork; preserve distinctive silhouette, anatomy, costume, materials and signature props"
 
 def caption_for(path: str, subject: str, kind: str) -> str:
@@ -77,11 +77,23 @@ def caption_for(path: str, subject: str, kind: str) -> str:
         "flood": "drowned ruins and black water", "inundada": "drowned ruins and black water",
         "hades": "underworld mythology", "thor": "corrupted northern mythology",
         "prometeo": "bound mythic figure and stolen fire", "fenrir": "corrupted mythic beast",
+        "market": "night market and relic trade", "mercado": "night market and relic trade",
+        "saint": "corrupted saint and false sanctity", "santo": "corrupted saint and false sanctity",
+        "bishop": "inquisitorial hierarchy and ritual authority", "obispo": "inquisitorial hierarchy and ritual authority",
+        "orphanage": "stolen childhood and institutional refuge", "orfanato": "stolen childhood and institutional refuge",
+        "tithe": "sacrificial taxation and ritual economy", "diezmo": "sacrificial taxation and ritual economy",
+        "throne": "ceremonial power and sovereignty", "trono": "ceremonial power and sovereignty",
+        "court": "tribunal ritual and contested judgement", "tribunal": "tribunal ritual and contested judgement",
+        "shipyard": "fallen angel machinery and industrial ruins", "astillero": "fallen angel machinery and industrial ruins",
+        "hunter": "demon hunter and relics", "cazador": "demon hunter and relics",
+        "toy": "human memory and childhood", "juguete": "human memory and childhood",
+        "belladonna": "dangerous sacrament and forbidden medicine",
+        "wolf": "corrupted mythic beast", "lobo": "corrupted mythic beast",
     }
     for key, value in vocab.items():
         if key in tokens and value not in roles:
             roles.append(value)
-    role_text = "; ".join(roles) if roles else kind
+    role_text = "; ".join(roles) if roles else "scene-specific visual storytelling"
     return (
         f"{subject}. {role_text}. {kind}. "
         "MarperWorld dark gothic cyberpunk seinen fantasy illustration; "
@@ -204,7 +216,7 @@ def main():
             "split": split, "source_group": r.get("source_group"),
             "category": r.get("category"), "sha256": r.get("sha256"),
             "subject": subject, "asset_kind": kind,
-            "caption_mode": "grounded_compositional_caption_v2"
+            "caption_mode": "grounded_compositional_caption_v3"
         }
         (val if split == "validation" else train).append(record)
         target_dir = export / split
@@ -235,7 +247,7 @@ def main():
         "identity_reference_only_images_included": 0,
         "exact_duplicates_included": 0,
         "split_method": "deterministic 20 percent validation, source-family stratification with perceptual near-duplicate clusters kept together",
-        "caption_method": "grounded filename/path role tags plus explicit MarperWorld composition, material and neon-lighting attributes; no unverified scene objects inferred",
+        "caption_method": "grounded filename/path semantic tags v3 with expanded character, architecture, ritual and relic vocabulary; avoids duplicate role phrases and does not infer unverified scene objects",
         "perceptual_hash": "64-bit dHash; distance <= 3 clustered before split",
         "export_dir": str(export),
         "training_note": f"All {len(rows)} manually curated positive unique images are included. Rejected, negative, unreviewed and external assets are excluded. Canonical identity references remain a separate future identity-conditioning stage."
