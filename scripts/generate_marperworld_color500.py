@@ -53,8 +53,8 @@ def make_prompts():
            f"Composición vertical 2:3, 512x768, {COMPS[vi]}. Materialidad: {MATERIALS[(fi+si+vi)%5]}. "
            "Gothic cyberpunk solemne, barroco brutalista, seinen oscuro, ilustración pictórica con tinta, anatomía y vestuario elaborados, decadencia sagrada, belleza siniestra. "
            "El neón debe integrarse físicamente en arquitectura, cuerpos, agua, humo, vidrio, tela y maquinaria; nunca como filtro global. Narrativa ambigua, contradicciones sin explicación. Marper nunca aparece ni se representa. "
-           "Sin texto legible, letras, interfaz, marco de carta, chibi, fantasía genérica, castillo genérico, steampunk limpio, sujeto aislado, fondo vacío ni render 3D plástico.")
-        out.append({"id":f"MW-COLOR-{n:03d}","title":f"{f[1]} — {s[1]} — variación {vi+1}","faction_code":f[0],"faction":f[1],"scene_code":s[0],"scene":s[1],"seed":202612060+n,"aspect_ratio":"2:3","width":512,"height":768,"prompt":p})
+           "Evitar por completo: realismo fotográfico, aspecto de concept art occidental hiperrealista, render 3D, CGI, plástico, estética de videojuego genérico, pintura sin lineart, anatomía realista occidental, chibi, moe infantil, ojos gigantes, proporciones infantiles, fantasía genérica, castillo genérico, steampunk limpio, sujeto aislado, fondo vacío, texto legible, letras, interfaz o marco de carta.")
+        out.append({"id":f"MW-COLOR-{n:03d}","title":f"{f[1]} — {s[1]} — variación {vi+1}","faction_code":f[0],"faction":f[1],"scene_code":s[0],"scene":s[1],"seed":202612070+n,"aspect_ratio":"2:3","width":512,"height":768,"prompt":p})
     return out
 
 def main():
