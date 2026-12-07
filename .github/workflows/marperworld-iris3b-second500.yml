@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: marperworld-iris3b-second500
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   generate:
     name: Iris second campaign ${{ matrix.start }}-${{ matrix.end }}
