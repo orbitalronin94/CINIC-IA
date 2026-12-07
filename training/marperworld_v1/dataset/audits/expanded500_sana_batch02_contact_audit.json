@@ -1,0 +1,281 @@
+{
+  "audit_version": "1.0",
+  "project": "MarperWorld",
+  "source": {
+    "repo": "orbitalronin94/CINIC-IA",
+    "workflow_run_id": 47778311448,
+    "artifact_id": 16042558250,
+    "artifact_name": "marperworld-expanded500-sana-batch-2-47778311448",
+    "batch": 2,
+    "model": "Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers",
+    "device": "CPU",
+    "resolution": "512x768",
+    "steps": 2,
+    "images_reviewed": 50
+  },
+  "method": "Provisional manual triage from the full contact sheet. Enlarged/full-resolution inspection is still pending; no candidate is approved as a training positive.",
+  "summary": {
+    "style_anchor_candidates": 2,
+    "secondary_candidates": 3,
+    "hold_not_positive": 45,
+    "rejects": 0,
+    "positive_approvals": 0
+  },
+  "style_findings": [
+    "This batch contains more visible neon variation and a few stronger anime-adjacent character designs than batch 01.",
+    "The same overuse of isolated character portraits and hooded figures persists.",
+    "The clearest stylistic candidates are the masked cybernetic portrait and the pink-haired futuristic portrait; both need full-resolution verification."
+  ],
+  "assets": [
+    {
+      "id": "MW-EXP-101",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-102",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-103",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-104",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-105",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-106",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-107",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-108",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-109",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-110",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-111",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-112",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-113",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-114",
+      "classification": "style_anchor_candidate",
+      "reason": "Máscara/casco orgánico con acentos violeta y verde, rostro parcialmente visible y lenguaje gráfico más cercano al anime cyberpunk. Candidata visual fuerte; requiere inspección a resolución completa."
+    },
+    {
+      "id": "MW-EXP-115",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-116",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-117",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-118",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-119",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-120",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-121",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-122",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-123",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-124",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-125",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-126",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-127",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-128",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-129",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-130",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-131",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-132",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-133",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-134",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-135",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-136",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-137",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-138",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-139",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-140",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-141",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-142",
+      "classification": "secondary_candidate",
+      "reason": "Diseño de personaje con sombrero y acentos magenta/azul, silueta diferenciada; útil para variedad de vestuario, aunque el acabado parece híbrido."
+    },
+    {
+      "id": "MW-EXP-143",
+      "classification": "secondary_candidate",
+      "reason": "Dos personajes adultos en escena urbana inundada, interacción y contexto más narrativos que el retrato individual; mantener como referencia de composición."
+    },
+    {
+      "id": "MW-EXP-144",
+      "classification": "secondary_candidate",
+      "reason": "Figura amarilla en callejón de neón rosa/cian, buena lectura cromática y entorno; la pose sigue siendo de póster y debe comprobarse el acabado."
+    },
+    {
+      "id": "MW-EXP-145",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-146",
+      "classification": "style_anchor_candidate",
+      "reason": "Retrato adulto de pelo rosa con encuadre y rasgos anime más reconocibles, contraste magenta/cian y fondo tecnológico. Candidata fuerte para identidad de personaje; comprobar detalles a resolución completa."
+    },
+    {
+      "id": "MW-EXP-147",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-148",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-149",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    },
+    {
+      "id": "MW-EXP-150",
+      "classification": "hold_not_positive",
+      "reason": "No seleccionada en la revisión de contacto: repetición de figura posando o encapuchada, acabado pictórico/semi-realista, acción débil o identidad anime insuficiente. No usar como positivo sin una razón concreta adicional."
+    }
+  ]
+}
