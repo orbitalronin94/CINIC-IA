@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/marperworld-iris3b-second500.yml"
       - "scripts/generate_marperworld_iris3b_expanded500_v2.py"
       - "scripts/generate_marperworld_expanded500.py"
   workflow_dispatch:
@@ -53,7 +52,7 @@ jobs:
           git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsdcpu
           cd /tmp/fastsdcpu
           printf '\n' | bash install.sh --disable-gui
-          uv pip install --python env/bin/python requests
+          "$HOME/.local/bin/uv" pip install --python env/bin/python requests
           python - <<'PY'
           from pathlib import Path
           p=Path("src/backend/openvino/pipelines.py")
