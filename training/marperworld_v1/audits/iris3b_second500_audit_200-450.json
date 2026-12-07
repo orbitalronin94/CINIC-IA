@@ -1,0 +1,1362 @@
+{
+  "audit_version": 1,
+  "date": "2026-12-07",
+  "workflow_run_id": 47788324243,
+  "model": "rupeshs/iris-3b-int8-ov",
+  "review_method": "Contact-sheet batch triage plus full-resolution spot check of MW-IRIS3-401.jpg",
+  "reviewed_images": 150,
+  "positive_admissions": 0,
+  "batches": [
+    {
+      "id": "MW-IRIS3-201",
+      "file": "MW-IRIS3-201.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-202",
+      "file": "MW-IRIS3-202.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-203",
+      "file": "MW-IRIS3-203.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-204",
+      "file": "MW-IRIS3-204.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-205",
+      "file": "MW-IRIS3-205.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-206",
+      "file": "MW-IRIS3-206.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-207",
+      "file": "MW-IRIS3-207.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-208",
+      "file": "MW-IRIS3-208.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-209",
+      "file": "MW-IRIS3-209.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-210",
+      "file": "MW-IRIS3-210.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-211",
+      "file": "MW-IRIS3-211.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-212",
+      "file": "MW-IRIS3-212.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-213",
+      "file": "MW-IRIS3-213.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-214",
+      "file": "MW-IRIS3-214.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-215",
+      "file": "MW-IRIS3-215.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-216",
+      "file": "MW-IRIS3-216.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-217",
+      "file": "MW-IRIS3-217.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-218",
+      "file": "MW-IRIS3-218.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-219",
+      "file": "MW-IRIS3-219.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-220",
+      "file": "MW-IRIS3-220.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-221",
+      "file": "MW-IRIS3-221.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-222",
+      "file": "MW-IRIS3-222.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-223",
+      "file": "MW-IRIS3-223.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-224",
+      "file": "MW-IRIS3-224.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-225",
+      "file": "MW-IRIS3-225.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-226",
+      "file": "MW-IRIS3-226.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-227",
+      "file": "MW-IRIS3-227.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-228",
+      "file": "MW-IRIS3-228.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-229",
+      "file": "MW-IRIS3-229.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-230",
+      "file": "MW-IRIS3-230.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-231",
+      "file": "MW-IRIS3-231.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-232",
+      "file": "MW-IRIS3-232.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-233",
+      "file": "MW-IRIS3-233.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-234",
+      "file": "MW-IRIS3-234.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-235",
+      "file": "MW-IRIS3-235.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-236",
+      "file": "MW-IRIS3-236.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-237",
+      "file": "MW-IRIS3-237.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-238",
+      "file": "MW-IRIS3-238.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-239",
+      "file": "MW-IRIS3-239.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-240",
+      "file": "MW-IRIS3-240.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-241",
+      "file": "MW-IRIS3-241.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-242",
+      "file": "MW-IRIS3-242.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-243",
+      "file": "MW-IRIS3-243.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-244",
+      "file": "MW-IRIS3-244.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-245",
+      "file": "MW-IRIS3-245.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-246",
+      "file": "MW-IRIS3-246.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-247",
+      "file": "MW-IRIS3-247.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-248",
+      "file": "MW-IRIS3-248.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-249",
+      "file": "MW-IRIS3-249.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-250",
+      "file": "MW-IRIS3-250.jpg",
+      "batch": "200-250",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Repeated frontal faction lineup/poster composition; weak readable combat; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-351",
+      "file": "MW-IRIS3-351.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-352",
+      "file": "MW-IRIS3-352.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-353",
+      "file": "MW-IRIS3-353.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-354",
+      "file": "MW-IRIS3-354.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-355",
+      "file": "MW-IRIS3-355.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-356",
+      "file": "MW-IRIS3-356.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-357",
+      "file": "MW-IRIS3-357.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-358",
+      "file": "MW-IRIS3-358.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-359",
+      "file": "MW-IRIS3-359.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-360",
+      "file": "MW-IRIS3-360.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-361",
+      "file": "MW-IRIS3-361.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-362",
+      "file": "MW-IRIS3-362.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-363",
+      "file": "MW-IRIS3-363.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-364",
+      "file": "MW-IRIS3-364.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-365",
+      "file": "MW-IRIS3-365.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-366",
+      "file": "MW-IRIS3-366.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-367",
+      "file": "MW-IRIS3-367.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-368",
+      "file": "MW-IRIS3-368.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-369",
+      "file": "MW-IRIS3-369.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-370",
+      "file": "MW-IRIS3-370.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-371",
+      "file": "MW-IRIS3-371.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-372",
+      "file": "MW-IRIS3-372.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-373",
+      "file": "MW-IRIS3-373.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-374",
+      "file": "MW-IRIS3-374.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-375",
+      "file": "MW-IRIS3-375.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-376",
+      "file": "MW-IRIS3-376.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-377",
+      "file": "MW-IRIS3-377.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-378",
+      "file": "MW-IRIS3-378.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-379",
+      "file": "MW-IRIS3-379.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-380",
+      "file": "MW-IRIS3-380.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-381",
+      "file": "MW-IRIS3-381.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-382",
+      "file": "MW-IRIS3-382.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-383",
+      "file": "MW-IRIS3-383.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-384",
+      "file": "MW-IRIS3-384.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-385",
+      "file": "MW-IRIS3-385.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-386",
+      "file": "MW-IRIS3-386.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-387",
+      "file": "MW-IRIS3-387.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-388",
+      "file": "MW-IRIS3-388.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-389",
+      "file": "MW-IRIS3-389.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-390",
+      "file": "MW-IRIS3-390.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-391",
+      "file": "MW-IRIS3-391.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-392",
+      "file": "MW-IRIS3-392.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-393",
+      "file": "MW-IRIS3-393.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-394",
+      "file": "MW-IRIS3-394.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-395",
+      "file": "MW-IRIS3-395.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-396",
+      "file": "MW-IRIS3-396.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-397",
+      "file": "MW-IRIS3-397.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-398",
+      "file": "MW-IRIS3-398.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-399",
+      "file": "MW-IRIS3-399.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-400",
+      "file": "MW-IRIS3-400.jpg",
+      "batch": "350-400",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Static central faction portrait/lineup repeated across scenes; weak battle choreography; pseudo-typography."
+    },
+    {
+      "id": "MW-IRIS3-401",
+      "file": "MW-IRIS3-401.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-402",
+      "file": "MW-IRIS3-402.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-403",
+      "file": "MW-IRIS3-403.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-404",
+      "file": "MW-IRIS3-404.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-405",
+      "file": "MW-IRIS3-405.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-406",
+      "file": "MW-IRIS3-406.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-407",
+      "file": "MW-IRIS3-407.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-408",
+      "file": "MW-IRIS3-408.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-409",
+      "file": "MW-IRIS3-409.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-410",
+      "file": "MW-IRIS3-410.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-411",
+      "file": "MW-IRIS3-411.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-412",
+      "file": "MW-IRIS3-412.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-413",
+      "file": "MW-IRIS3-413.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-414",
+      "file": "MW-IRIS3-414.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-415",
+      "file": "MW-IRIS3-415.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-416",
+      "file": "MW-IRIS3-416.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-417",
+      "file": "MW-IRIS3-417.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-418",
+      "file": "MW-IRIS3-418.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-419",
+      "file": "MW-IRIS3-419.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-420",
+      "file": "MW-IRIS3-420.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-421",
+      "file": "MW-IRIS3-421.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-422",
+      "file": "MW-IRIS3-422.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-423",
+      "file": "MW-IRIS3-423.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-424",
+      "file": "MW-IRIS3-424.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-425",
+      "file": "MW-IRIS3-425.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-426",
+      "file": "MW-IRIS3-426.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-427",
+      "file": "MW-IRIS3-427.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-428",
+      "file": "MW-IRIS3-428.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-429",
+      "file": "MW-IRIS3-429.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-430",
+      "file": "MW-IRIS3-430.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-431",
+      "file": "MW-IRIS3-431.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-432",
+      "file": "MW-IRIS3-432.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-433",
+      "file": "MW-IRIS3-433.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-434",
+      "file": "MW-IRIS3-434.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-435",
+      "file": "MW-IRIS3-435.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-436",
+      "file": "MW-IRIS3-436.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-437",
+      "file": "MW-IRIS3-437.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-438",
+      "file": "MW-IRIS3-438.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-439",
+      "file": "MW-IRIS3-439.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-440",
+      "file": "MW-IRIS3-440.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-441",
+      "file": "MW-IRIS3-441.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-442",
+      "file": "MW-IRIS3-442.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-443",
+      "file": "MW-IRIS3-443.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-444",
+      "file": "MW-IRIS3-444.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-445",
+      "file": "MW-IRIS3-445.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-446",
+      "file": "MW-IRIS3-446.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-447",
+      "file": "MW-IRIS3-447.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-448",
+      "file": "MW-IRIS3-448.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-449",
+      "file": "MW-IRIS3-449.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    },
+    {
+      "id": "MW-IRIS3-450",
+      "file": "MW-IRIS3-450.jpg",
+      "batch": "400-450",
+      "status": "reject_training_candidate",
+      "anchor": false,
+      "positive": false,
+      "reason": "Superhero-like uniformed lineup and frontal posing; weak battle choreography; generated title text."
+    }
+  ],
+  "note": "Batch-level exclusion from positive training candidates. Preserve original artifacts. Re-review individual images only if a later full-resolution pass identifies a genuine exception."
+}
