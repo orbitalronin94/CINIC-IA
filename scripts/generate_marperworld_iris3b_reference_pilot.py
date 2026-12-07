@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Small reference-led Iris 3B Turbo pilot for MarperWorld."""
-import base64, json, time
+import argparse, base64, json, time
 from pathlib import Path
 from io import BytesIO
 import requests
@@ -22,10 +22,16 @@ PROMPTS = [
 ]
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--start',type=int,default=0)
+    parser.add_argument('--count',type=int,default=len(PROMPTS))
+    args=parser.parse_args()
+    selected=PROMPTS[args.start:args.start+args.count]
+    if len(selected)!=args.count: raise SystemExit('Invalid pilot slice')
     folder = OUT
     folder.mkdir(parents=True, exist_ok=True)
     manifest = {"model":"rupeshs/iris-3b-int8-ov","runtime":"FastSD CPU / OpenVINO INT8","steps":4,"resolution":"1024x1024 center-cropped to 683x1024","assets":[],"errors":[]}
-    for idx, (name, prompt) in enumerate(PROMPTS):
+    for idx, (name, prompt) in enumerate(selected, start=args.start):
         payload = {"openvino_lcm_model_id":"rupeshs/iris-3b-int8-ov","use_openvino":True,"use_lcm_lora":False,"prompt":prompt,"image_height":1024,"image_width":1024,"inference_steps":4,"guidance_scale":1.0,"number_of_images":1,"seed":202612700+idx,"use_seed":True,"use_tiny_auto_encoder":False,"use_safety_checker":False,"diffusion_task":"text_to_image","rebuild_pipeline":False}
         started=time.time()
         try:
