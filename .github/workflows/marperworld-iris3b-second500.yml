@@ -1,4 +1,4 @@
-name: MarperWorld — Iris 3B Turbo — Second 500 scenes
+name: MarperWorld — Iris 3B Turbo — Baroque Neon Battle 500
 on:
   push:
     branches: [main]
@@ -63,7 +63,7 @@ jobs:
           block = source[start:close]
           assert "device=DEVICE.upper()," in block, "Iris pipeline signature changed"
           assert "low_memory=True" not in block, "low_memory already enabled"
-          source = source[:close] + "        low_memory=True,\\n" + source[close:]
+          source = source[:close] + "        low_memory=True,\n" + source[close:]
           p.write_text(source)
           print("Enabled Iris low_memory=True")
           PY
@@ -97,9 +97,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: marperworld-iris3b-second500-batch-${{ matrix.start }}-${{ github.run_id }}
+          name: marperworld-iris3b-baroque-battle500-batch-${{ matrix.start }}-${{ github.run_id }}
           path: |
-            output/marperworld_iris3b_expanded500_v2/
+            output/marperworld_iris3b_baroque_battle500/
             fastsd-api.log
           if-no-files-found: warn
           retention-days: 30
