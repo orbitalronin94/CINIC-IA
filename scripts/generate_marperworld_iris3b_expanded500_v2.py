@@ -155,7 +155,7 @@ def make_prompts():
           "Do not drift into 3D, CGI, photorealism or western hyperrealistic concept art. Maintain a coherent 2D anime identity across characters and architecture. "
           "LIGHTING PHYSICS: separate red, green, violet, cyan, amber and spectral sources; visible emitters; believable colored reflections; deep black shadows; restrained bloom; luminous materials with clear surface response. "
           "MARPER LORE: preserve institutional contradictions, ritual violence, factional conflict and melancholy. Marper must never appear, speak or be confirmed or denied; no avatar, face, statue, emblem or direct representation. "
-          f"NEGATIVE QUALITY CONTROL: {NEG} No text or typography. Vertical 2:3 composition, safe central framing for later card crop; preserve the full action silhouette, keep faces, hands and weapon impacts away from the extreme edges."
+          f"NEGATIVE QUALITY CONTROL: {NEG} No text or typography. Vertical 2:3 composition, safe central framing for later card crop; preserve the full action silhouette and environmental battle damage, keep faces, hands and weapon impacts away from the extreme edges."
         )
         out.append({"id":f"MW-IRIS3-{n:03d}","title":f"{f[1]} / {s[1]} / battle variation {vi+1}","faction":f[1],"scene":s[1],
           "seed":202612100+n,"prompt":p,"negative_prompt":NEG,
