@@ -14,7 +14,7 @@ This folder is the canonical index and assembly point for the complete image dat
 
 The 431 active Actions artifacts total **20.69 GB**. This includes model/checkpoint payloads that are not training images. The repository currently tracks **2058 images** already. Committing several additional GB of generated images directly into ordinary Git history would make the repository unwieldy and may hit GitHub repository/LFS quotas.
 
-Therefore this commit establishes the complete, reproducible dataset folder and catalogues every artifact. The materializer writes the actual image corpus into this folder when run with a GitHub token. The binary archives remain in their original Actions artifact storage; they are not falsely represented as already copied into Git.
+Therefore this commit establishes the complete, reproducible dataset folder and catalogues every artifact. The materializer writes additional image candidates from Actions archives into `review/` when run with a GitHub token. The artifact manifest retains exact download provenance; those archives are not falsely represented as already extracted.
 
 ## Split policy
 
@@ -33,7 +33,7 @@ python -m pip install pillow
 GITHUB_TOKEN=... python training/marperworld_v1/dataset/materialize_dataset.py
 ```
 
-By default it downloads all non-model artifact classes (visual/mixed and metadata/review), extracts valid image files only, and writes them under `review/`. It records non-image files and artifact sources in the manifest. Use `--include-model-artifacts` only if you deliberately want to download checkpoints as well; they are not part of the image dataset.
+By default it downloads all non-model artifact classes (visual/mixed and metadata/review), extracts valid image files only, and writes them under `review/`. The artifact manifest records all 431 artifact sources, including model/checkpoint payloads that are deliberately excluded from the image corpus. Use `--include-model-artifacts` only if you deliberately want to download checkpoints as well; they are not part of the image dataset.
 
 ## Current inventory
 
