@@ -1,0 +1,87 @@
+name: MarperWorld — Iris 3B Turbo — Reference Pilot 10
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/marperworld-iris3b-reference-pilot.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: marperworld-iris3b-reference-pilot
+  cancel-in-progress: false
+jobs:
+  generate:
+    name: Iris reference pilot ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - { part: "01-05" }
+          - { part: "06-10" }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      DEVICE: "cpu"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install FastSD CPU and enable low-memory Iris
+        run: |
+          git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsdcpu
+          cd /tmp/fastsdcpu
+          printf '\n' | bash install.sh --disable-gui
+          "$HOME/.local/bin/uv" pip install --python env/bin/python requests pillow
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("src/backend/openvino/pipelines.py")
+          source = p.read_text()
+          marker = "pipeline = OVIrisTurboPipeline.from_pretrained("
+          start = source.index(marker)
+          close = source.index("    )", start)
+          block = source[start:close]
+          assert "device=DEVICE.upper()," in block, "Iris pipeline signature changed"
+          if "low_memory=True" not in block:
+              source = source[:close] + "        low_memory=True,\n" + source[close:]
+              p.write_text(source)
+          print("Iris low_memory=True enabled")
+          PY
+      - name: Start FastSD API
+        run: |
+          cd /tmp/fastsdcpu
+          nohup env/bin/python src/app.py --api > "$GITHUB_WORKSPACE/fastsd-api.log" 2>&1 &
+          for i in $(seq 1 180); do
+            if curl -fsS http://127.0.0.1:8000/api/info >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat "$GITHUB_WORKSPACE/fastsd-api.log"
+          exit 1
+      - name: Generate five reference-led images
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          if [ "$PART" = "01-05" ]; then START=0; else START=5; fi
+          /tmp/fastsdcpu/env/bin/python scripts/generate_marperworld_iris3b_reference_pilot.py --start "$START" --count 5
+      - name: Upload pilot images and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-iris3b-reference-pilot-${{ matrix.part }}-${{ github.run_id }}
+          path: |
+            output/marperworld_iris3b_reference_pilot/
+            fastsd-api.log
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
