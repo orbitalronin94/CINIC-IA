@@ -1,0 +1,279 @@
+{
+  "audit_version": "1.0",
+  "project": "MarperWorld",
+  "source": {
+    "repo": "orbitalronin94/CINIC-IA",
+    "workflow_run_id": 47778311448,
+    "artifact_id": 16041164541,
+    "artifact_name": "marperworld-expanded500-sana-batch-1-47778311448",
+    "batch": 1,
+    "model": "Sana Sprint 1.6B",
+    "images_reviewed": 50
+  },
+  "method": "Contact-sheet triage only. No full-resolution inspection was completed for this block; therefore no style anchors or final positive approvals are assigned.",
+  "summary": {
+    "style_anchor_candidates": 0,
+    "secondary_candidates": 7,
+    "hold_not_positive": 43,
+    "rejects": 0,
+    "positive_approvals": 0
+  },
+  "style_findings": [
+    "The batch is dominated by green monochrome cloaked portraits and doorway/corridor staging.",
+    "Gothic motifs are mostly generic arches and halls rather than distinctive ecclesiastical architecture.",
+    "Neon is weak or absent in most images; green grading often substitutes for emissive materials.",
+    "Anime 2D lineart and graphic cel-shading are inconsistent; much of the batch reads as painterly fantasy illustration."
+  ],
+  "assets": [
+    {
+      "id": "MW-EXP-051",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-052",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-053",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-054",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-055",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-056",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-057",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-058",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-059",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-060",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-061",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-062",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-063",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-064",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-065",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-066",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-067",
+      "classification": "secondary_candidate",
+      "reason": "Dos personajes adultos en un entorno pantanoso; interacción y profundidad útiles, aunque el acabado se acerca más a fantasía pictórica que a anime 2D."
+    },
+    {
+      "id": "MW-EXP-068",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-069",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-070",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-071",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-072",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-073",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-074",
+      "classification": "secondary_candidate",
+      "reason": "Retrato de combatiente con armadura verde y maquinaria; buena silueta y acento industrial, pero demasiado centrado y estático."
+    },
+    {
+      "id": "MW-EXP-075",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-076",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-077",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-078",
+      "classification": "secondary_candidate",
+      "reason": "Dos figuras enfrentadas en una nave oscura; interacción legible y composición ambiental aprovechable, neon poco desarrollado."
+    },
+    {
+      "id": "MW-EXP-079",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-080",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-081",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-082",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-083",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-084",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-085",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-086",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-087",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-088",
+      "classification": "secondary_candidate",
+      "reason": "Silueta potente contra arquitectura industrial; lenguaje gráfico más cercano a tinta/cel shading, pero personaje y escena demasiado monocromos."
+    },
+    {
+      "id": "MW-EXP-089",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-090",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-091",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-092",
+      "classification": "secondary_candidate",
+      "reason": "Dúo de personajes con buena lectura facial; vestuario y acabado semirrealista, y neón integrado insuficiente."
+    },
+    {
+      "id": "MW-EXP-093",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-094",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-095",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-096",
+      "classification": "secondary_candidate",
+      "reason": "Diseño de personaje y ornamentación botánica atractivos; retrato estático y halo circular dominante."
+    },
+    {
+      "id": "MW-EXP-097",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-098",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    },
+    {
+      "id": "MW-EXP-099",
+      "classification": "secondary_candidate",
+      "reason": "Diseño mecánico/respirador con buena iconografía industrial; útil como referencia de utilería y materiales, no como estilo general."
+    },
+    {
+      "id": "MW-EXP-100",
+      "classification": "hold_not_positive",
+      "reason": "Triage por hoja de contacto: conservar solo para revisión posterior; no hay evidencia suficiente de fusión consistente entre arquitectura gótica distintiva, anime seinen 2D y neón físico integrado."
+    }
+  ]
+}
