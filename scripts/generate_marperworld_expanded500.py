@@ -43,7 +43,7 @@ ROLES = [
 "una actriz enmascarada de porte elegante, maquillaje corrido y abanico metálico",
 "un explorador fronterizo con capa de lona, botas embarradas y trofeos de viaje",
 "una médica de campaña adulta con maletín de reliquias y uniforme improvisado",
-"un niño no protagonista no aparece: sustituir por una mensajera adulta de baja estatura, rápida y desconfiada",
+"una mensajera adulta de baja estatura, rápida y desconfiada",
 "un monje anciano de espalda encorvada que protege un relicario vacío",
 "una guardiana anfibia con escamas discretas, arnés de buceo y ojos cansados",
 "un noble arruinado con corona desmontada, ropas lujosas deterioradas y manos temblorosas",
@@ -211,7 +211,7 @@ def main():
  items=make_prompts()
  if len(items)!=500: raise SystemExit(f"Expected 500 prompts, got {len(items)}")
  root=Path("output/marperworld_expanded500"); root.mkdir(parents=True,exist_ok=True)
- (root/"prompts_500.json").write_text(json.dumps(items,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ (root/"prompts_500.json").write_text(json.dumps(items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  start=a.batch*a.batch_size; batch=items[start:start+a.batch_size]
  if not batch: raise SystemExit("Empty batch")
  out=root/f"batch_{a.batch:02d}"; out.mkdir(parents=True,exist_ok=True)
@@ -227,19 +227,19 @@ def main():
     result=pipe(prompt=item["prompt"],height=a.height,width=a.width,num_inference_steps=a.steps,guidance_scale=4.5,max_sequence_length=300,generator=gen)
    im=result.images[0].convert("RGB"); fn=f"{item['id']}.jpg"; im.save(out/fn,quality=94,optimize=True)
    report["assets"].append({"id":item["id"],"title":item["title"],"faction":item["faction"],"scene":item["scene"],"seed":item["seed"],"file":fn,"width":im.width,"height":im.height,"seconds":round(time.time()-tick,2),"prompt":item["prompt"],"axes":item["axes"]})
-   (out/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+   (out/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
    print(f"SAVED {item['id']}",flush=True)
   report["status"]="success" if len(report["assets"])==len(batch) else "incomplete"
  except Exception as e:
   report["status"]="failed"; report["error"]=repr(e); report["traceback"]=traceback.format_exc(); print(report["traceback"],flush=True)
  finally:
-  report["total_seconds"]=round(time.time()-t0,2); (out/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+  report["total_seconds"]=round(time.time()-t0,2); (out/"manifest.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
   if report["assets"]:
    thumbs=[ImageOps.contain(Image.open(out/x["file"]).convert("RGB"),(192,288)) for x in report["assets"]]
    cols=5; sheet=Image.new("RGB",(cols*192,((len(thumbs)+cols-1)//cols)*288),(12,12,16))
    for i,im in enumerate(thumbs): sheet.paste(im,((i%cols)*192,(i//cols)*288))
    sheet.save(out/"contact_sheet.jpg",quality=90)
-  (out/"README.md").write_text(f"# MarperWorld expanded500 batch {a.batch}\\nStatus: {report['status']}\\nImages: {len(report['assets'])}/{len(batch)}\\nRuntime: {report['total_seconds']}s\\n",encoding="utf-8")
+  (out/"README.md").write_text(f"# MarperWorld expanded500 batch {a.batch}\nStatus: {report['status']}\nImages: {len(report['assets'])}/{len(batch)}\nRuntime: {report['total_seconds']}s\n",encoding="utf-8")
  return 0 if report["status"]=="success" else 1
 
 if __name__=="__main__": raise SystemExit(main())
