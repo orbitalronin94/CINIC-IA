@@ -1,0 +1,40 @@
+{
+  "dataset": "MARPERWORLD_MASTER_DATASET",
+  "generated_at": "2026-12-07",
+  "repository": "orbitalronin94/CINIC-IA",
+  "active_artifacts": 431,
+  "expired_artifacts": 0,
+  "artifact_size_bytes": 22216693222,
+  "artifact_size_gb": 20.69,
+  "repository_image_files": 2058,
+  "repository_image_files_by_top_level": {
+    "root": 1,
+    "art": 1804,
+    "cards": 176,
+    "game": 5,
+    "training": 72
+  },
+  "artifact_categories": {
+    "visual_or_mixed": {
+      "artifacts": 375,
+      "size_bytes": 5590362308,
+      "size_gb": 5.21
+    },
+    "model_checkpoint": {
+      "artifacts": 21,
+      "size_bytes": 16314229254,
+      "size_gb": 15.19
+    },
+    "metadata_review": {
+      "artifacts": 32,
+      "size_bytes": 312085664,
+      "size_gb": 0.29
+    },
+    "other": {
+      "artifacts": 3,
+      "size_bytes": 15996,
+      "size_gb": 0
+    }
+  },
+  "policy": "Image files from visual/mixed artifacts are candidates only; all imported images must be reviewed before training. Model/checkpoint artifacts are catalogued but excluded from the image corpus."
+}
