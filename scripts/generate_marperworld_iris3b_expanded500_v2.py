@@ -179,7 +179,7 @@ def main():
     for item in items:
       tick=time.time()
       payload={"openvino_lcm_model_id":"rupeshs/iris-3b-int8-ov","use_openvino":True,"use_lcm_lora":False,
-        "prompt":item["prompt"],"negative_prompt":item["negative_prompt"],"image_height":1024,"image_width":1024,
+        "prompt":item["prompt"],"image_height":1024,"image_width":1024,
         "inference_steps":a.steps,"guidance_scale":1.0,"number_of_images":1,"seed":item["seed"],"use_seed":True,
         "use_tiny_auto_encoder":False,"use_safety_checker":False,"diffusion_task":"text_to_image","rebuild_pipeline":False}
       try:
