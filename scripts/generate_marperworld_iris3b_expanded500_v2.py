@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MarperWorld Iris-3B Turbo INT8: baroque neon battle 500-prompt campaign."""
+"""MarperWorld Iris-3B Turbo INT8: 500 baroque, combat-heavy, neon-saturated scenes."""
 from __future__ import annotations
 import argparse, importlib.util, json, time, base64
 from pathlib import Path
