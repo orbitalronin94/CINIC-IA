@@ -1,0 +1,50 @@
+{
+  "dataset_id": "MARPERWORLD-ARTIFACT-IMAGE-INVENTORY-2026-12-07",
+  "total_images": 834,
+  "unique_sha256_assets": 834,
+  "exact_duplicate_extra_files": 0,
+  "sources": {
+    "sana_color500_legacy_prompt": {
+      "images": 380,
+      "dimensions": "512x768",
+      "pending_visual_review": 285,
+      "sampled_visual_review": 95,
+      "artifact_ids": [
+        16028485409,
+        16028211289,
+        16028097657,
+        16028017913,
+        16021557363,
+        16013651820,
+        16013361296,
+        16013107085,
+        16012846222,
+        16012366945
+      ]
+    },
+    "iris3b_turbo": {
+      "images": 454,
+      "dimensions": "1024x1024",
+      "pending_visual_review": 406,
+      "sampled_visual_review": 48,
+      "artifact_ids": [
+        16018647045,
+        16018404334,
+        16018344717,
+        16011479660,
+        16007754828,
+        16007515509,
+        16007511337,
+        16007236988,
+        16006946472,
+        16006867832
+      ]
+    }
+  },
+  "curation_policy": "All imported artifact images remain review_candidate/holdout until individually approved. No new positive training assets are created by this import.",
+  "visual_sampling": {
+    "color500": "Contact-sheet sample inspected across MW-COLOR-101..145 and MW-COLOR-401..450. Strong painterly gothic environments and useful neon/scene variety, but not consistently aligned with the newly tightened 2D seinen-anime lineart target. Keep as environment/reference holdout pending full-resolution review.",
+    "iris3b": "Contact-sheet sample inspected across MW16B-301..348. Strong magenta/cyan gothic architecture and atmosphere, but substantial repetition of cathedrals, portals and hooded silhouettes. Keep as environment holdout pending diversity and full-resolution review."
+  },
+  "note": "This inventory records generated source artifacts and provenance. It does not replace the repository image inventory or authorize training."
+}
