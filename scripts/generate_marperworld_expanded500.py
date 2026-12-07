@@ -183,7 +183,7 @@ def make_prompts():
           f"Localización: {s[1]}; representa con claridad {s[2]}. "
           f"Personaje principal: {role}; su indumentaria combina {shape}. "
           f"Acción y conflicto del instante: {action}. La escena debe sugerir qué ocurrió antes y qué podría ocurrir después, sin explicarlo todo. "
-          f"Paleta dominante obligatoria: {f[2]}; expresa {f[5]} mediante el color y los objetos. "
+          f"Paleta dominante obligatoria: {f[2]}; expresa {f[4]} mediante el color y los objetos. "
           f"Iluminación específica: {light}. Condiciones atmosféricas: {weather}. {accent}. "
           f"Objeto narrativo visible: {prop}; debe estar integrado en la acción y no colocado como decoración gratuita. "
           f"Composición: {camera}. Materialidad y desgaste: {material}. "
