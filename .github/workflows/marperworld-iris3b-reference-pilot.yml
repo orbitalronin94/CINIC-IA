@@ -2,9 +2,6 @@ name: MarperWorld — Iris 3B Turbo — Reference Pilot 10
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/marperworld-iris3b-reference-pilot.yml"
-      - "scripts/generate_marperworld_iris3b_reference_pilot.py"
   workflow_dispatch:
 permissions:
   contents: read
