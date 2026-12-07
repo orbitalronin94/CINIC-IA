@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MarperWorld Iris-3B Turbo INT8: second, independent 500-prompt campaign."""
+"""MarperWorld Iris-3B Turbo INT8: baroque neon battle 500-prompt campaign."""
 from __future__ import annotations
 import argparse, importlib.util, json, time, base64
 from pathlib import Path
@@ -9,7 +9,7 @@ from PIL import Image, ImageOps, ImageDraw
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/"scripts/generate_marperworld_expanded500.py"
-OUT=ROOT/"output/marperworld_iris3b_expanded500_v2"
+OUT=ROOT/"output/marperworld_iris3b_baroque_battle500"
 
 def load_base():
     spec=importlib.util.spec_from_file_location("mw_axes",BASE)
@@ -18,90 +18,109 @@ def load_base():
 
 def make_prompts():
     b=load_base()
-    # Fresh narrative axes: not the first campaign's action/prop/camera combinations.
+    # 500 battle-first scenes: 10 factions x 10 locations x 5 distinct dramatic variations.
     EVENTS=[
-      "una negociación diplomática se rompe cuando una reliquia comienza a emitir luz desde dentro de una caja sellada",
-      "una patrulla encuentra un vagón detenido con todas las puertas abiertas y huellas que terminan en el techo",
-      "dos facciones rivales deben sostener juntas una estructura que se desploma sobre un barrio habitado",
-      "un juicio público se celebra mientras una inundación sube escalón a escalón por la plaza",
-      "una ceremonia de duelo queda interrumpida por una señal luminosa procedente de una torre clausurada",
-      "un grupo atraviesa una zona de cuarentena transportando un archivo que nadie admite haber escrito",
-      "un personaje regresa a un lugar familiar y descubre que sus habitantes han cambiado los nombres de todas las calles",
-      "un convoy de refugiados cruza una nave industrial mientras una procesión avanza en dirección contraria",
-      "una ladrona devuelve discretamente un objeto robado y observa quién se atreve a recogerlo",
-      "una máquina de mantenimiento abre por accidente una cámara antigua bajo un edificio en uso",
-      "un duelo se aplaza para evacuar a civiles atrapados entre dos líneas de fuego",
-      "un coro sin director continúa cantando en una galería vacía mientras los demás huyen",
-      "un equipo improvisado intenta apagar un incendio químico sin destruir el jardín que crece sobre el tejado",
-      "una figura entrega su uniforme y sus insignias antes de cruzar una puerta vigilada",
-      "un mercado entero guarda silencio al pasar una caravana que transporta ataúdes transparentes",
-      "una mensajera debe elegir entre entregar una carta o advertir a quienes aparecen nombrados en ella",
-      "un guardián descubre que alguien ha reparado durante la noche una estatua que él mismo destruyó",
-      "una expedición encuentra una escalera descendente construida en el interior de una columna hueca",
-      "un grupo de trabajadores detiene una máquina para escuchar golpes procedentes de sus cimientos",
-      "dos desconocidos protegen una pequeña llama mientras el viento atraviesa un puente suspendido",
+      "a Belladonna strike team breaches a fortified inquisitorial altar while defenders countercharge down the nave",
+      "a chain bridge collapses during a duel between two rival commanders, forcing fighters to battle on falling fragments",
+      "a masked executioner swings a monumental ritual hammer as three defenders attempt to stop its descent",
+      "a toxic greenhouse erupts into combat when an armored patrol discovers prisoners hidden among the roots",
+      "a street uprising spills into a cathedral square as barricades, banners and mechanical statues are torn apart",
+      "a desperate rearguard holds a narrow stairway against a larger force while civilians escape through a side crypt",
+      "two armored champions collide beneath a shattered rose window as smaller skirmishes rage across the balconies",
+      "a squad fights across the roof of a moving industrial convoy while sparks and rain whip through the night",
+      "a harbor battle erupts between drowned soldiers and copper-clad salvagers among cranes, chains and flooded chapels",
+      "a masked duelist cuts through a ceremonial procession that has turned into an ambush",
+      "a prison break becomes a running battle through stacked galleries, locked bridges and suspended cages",
+      "a veteran captain shields a wounded rival from a volley while still fighting off the attackers",
+      "a colossal bell crashes through the floor as combatants leap between broken supports and falling masonry",
+      "a pair of twin-blade assassins attack from opposite sides of a mechanical reliquary guarded by inquisitors",
+      "a siege engine breaches an outer wall and the defenders counterattack through smoke-filled workshops",
+      "a rooftop pursuit becomes a blade fight above a neon-lit market during a violent electrical storm",
+      "a group of exhausted fighters defend a tiny refuge and its improvised medical station against a final assault",
+      "a battle erupts around a transport carrying sealed botanical specimens that both factions refuse to surrender",
+      "a ritual combat is interrupted by a third faction attacking from the organ loft and upper transepts",
+      "a lone fighter confronts a towering armored guardian while the surrounding battlefield fractures into smaller duels",
     ]
     CASTS=[
-      "tres personajes adultos con siluetas claramente distintas: una figura alta con armadura, una técnica compacta y un anciano desarmado",
-      "dos rivales adultos separados por un objeto frágil, con lenguaje corporal opuesto y miradas legibles",
-      "un personaje principal acompañado por cuatro habitantes del lugar realizando tareas cotidianas en segundo plano",
-      "un pequeño grupo heterogéneo de viajeros, cada uno con equipo, edad, postura y vestuario diferenciados",
-      "una figura adulta solitaria observada desde balcones por varias siluetas secundarias no idénticas",
-      "dos hermanas adultas con vestuario contrastado, una vinculada a la institución y otra a la calle",
-      "una cuadrilla de operarios adultos coordinando una tarea física alrededor de maquinaria enorme",
-      "una persona herida escoltada por dos guardianes que discrepan sobre el destino",
-      "un juez, una testigo y un escriba reunidos en una mesa demasiado pequeña para la sala",
-      "una capitana veterana y una aprendiz adulta que intenta ocultar su miedo sin infantilizar su expresión",
+      "an adult female Belladonna swordmaster in thorn-engraved black armor, an adult scarlet inquisitor with a reliquary harness, and several distinct adult fighters in the middle distance",
+      "an adult masked executioner wielding a massive mechanical hammer, opposed by two agile adult assassins with hooked blades",
+      "a veteran female commander with a damaged cape leading three adult soldiers whose silhouettes, weapons and expressions are clearly different",
+      "two adult rival champions in ornate asymmetrical armor, surrounded by combatants fighting on multiple architectural levels",
+      "an adult exiled mercenary with a broken polearm protecting a wounded adult archivist while attackers close in",
+      "a group of adult industrial workers turned defenders, using heavy tools, shields and improvised weapons against armored intruders",
+      "an adult drowned captain in layered oilskin and corroded plate fighting a copper-armored salvage leader",
+      "an adult masked priest directing armed retainers from a raised pulpit while a duelist climbs toward him",
+      "three adult sisters from opposing orders, each with a distinct weapon, costume language and conflicting combat objective",
+      "a solitary adult warrior in elaborate ceremonial armor facing a formation of distinct opponents, with no duplicated silhouettes",
     ]
     ARCH=[
-      "la arquitectura debe mostrar al menos tres niveles conectados por escaleras, puentes, balcones o galerías",
-      "la escena sucede en un espacio de transición: umbral, esclusa, vestíbulo, puente cubierto o pasaje entre distritos",
-      "el lugar combina una estructura religiosa monumental con añadidos industriales posteriores, visibles y funcionales",
-      "la localización debe parecer habitada: ropa tendida, reparaciones, puestos, señales, herramientas y rastros de actividad",
-      "la arquitectura domina la composición sin convertir a los personajes en manchas ilegibles",
-      "muestra una sección transversal de la ciudad con interiores iluminados y pasarelas exteriores superpuestas",
-      "el escenario debe contener un elemento vertical reconocible: campanario, chimenea, torre de archivo o columna hueca",
-      "usa una plaza irregular rodeada por fachadas góticas deformadas por reparaciones, ampliaciones y derrumbes",
-      "representa una infraestructura hidráulica monumental atravesando edificios antiguos y viviendas improvisadas",
-      "la localización debe tener una geometría memorable, evitando el pasillo centrado y la puerta con halo",
+      "a cathedral nave with clustered pillars, flying buttresses, ribbed vaults, carved choir stalls, broken rose windows and stacked galleries",
+      "a gigantic poisonous conservatory with iron tracery, glass domes, hanging roots, thorn trellises and flooded stone channels",
+      "a vertical archive fortress with suspended bridges, spiral staircases, iron balconies, chained shelves and monumental book lifts",
+      "an industrial harbor basilica with dry docks, cranes, chain winches, flooded chapels and ships visible through broken arches",
+      "a factory-temple combining furnace chapels, pipe organs, pressure valves, smoke stacks, reliquary engines and ornate foundries",
+      "a monumental ossuary court with bone-carved columns, layered catacombs, funerary balconies and cracked marble stairways",
+      "a night market built beneath gothic viaducts, with crowded stalls, suspended signs, awnings, shrine-machines and narrow fighting lanes",
+      "a cliffside fortress with switchback battlements, immense gatehouses, wind-torn banners, bridges and exposed machinery",
+      "a drowned urban district with submerged arcades, half-flooded chapels, leaning towers, rooftop walkways and submerged neon",
+      "an astronomical observatory cathedral with brass armillary structures, enormous lenses, rotating galleries and a shattered dome",
     ]
-    BEATS=[
-      "el gesto central debe expresar duda moral, no heroísmo triunfal",
-      "la acción debe leerse en una fracción de segundo y conservar consecuencias visibles en el entorno",
-      "el personaje principal no posa: está ocupado, interrumpido o reaccionando a algo fuera de cuadro",
-      "el objeto narrativo debe cambiar la relación entre los personajes, no funcionar como simple accesorio",
-      "deja una contradicción visual entre la ceremonia oficial y la vida precaria de quienes la rodean",
-      "el momento debe transmitir una decisión irreversible sin explicar su resultado",
-      "la escena debe sugerir una historia personal mediante un detalle pequeño y emocionalmente concreto",
-      "construye tensión mediante distancias, miradas, manos y líneas de movimiento, no mediante explosiones gratuitas",
-      "combina solemnidad institucional con un detalle doméstico inesperado",
-      "la imagen debe dejar una pregunta abierta y evitar representar una respuesta definitiva sobre Marper",
+    ACTION=[
+      "capture the exact instant of weapon impact: bodies twist with believable weight, armor deforms, sparks and fragments burst along the collision line",
+      "use a powerful airborne attack with clear foreshortening, a readable weapon silhouette and a convincing landing trajectory",
+      "show a defensive formation breaking apart under pressure, shields overlapping and fighters reacting to the same threat",
+      "depict a close-quarters exchange with crossed blades, visible grip tension, bent knees, grounded footwork and expressive faces",
+      "show a fighter vaulting over a fallen column while another attacks from a higher balcony; preserve clear spatial continuity",
+      "make the battle flow diagonally across the frame, with foreground impact, midground duel and background reinforcements",
+      "depict a heavy weapon smashing stone while nearby fighters recoil from the shockwave and debris",
+      "show a desperate rescue under fire: one combatant drags an injured ally while another holds the attackers back",
+      "stage a multi-directional ambush with distinct attackers entering from stairs, balconies and broken doorways",
+      "show a grappling struggle beside a dangerous drop, with strained posture, gripping hands and visible environmental risk",
     ]
-    LIGHTS=[
-      "fuentes de luz separadas y localizables: lámparas carmesí, reflejos de cobre y luz fría desde una ventana alta",
-      "verde de belladonna emitido por recipientes, raíces y tubos de cultivo, con reflejos sobre piel y piedra húmeda",
-      "blanco espectral de lentes de vigilancia, azul hielo en metal y sombras azul acero",
-      "ultravioleta de vitrales astrales, fucsia en humo y oro viejo únicamente en superficies gastadas",
-      "ámbar de hornos y soldadura, con rebote naranja sobre herramientas, rostros y vapor",
-      "cian bajo el agua, turquesa sobre piedra sumergida y oscuridad azul en los niveles profundos",
-      "amarillo de lámparas de refugio, rosa pálido en telas y azul petróleo en las sombras",
-      "marfil de velas bajas, violeta grisáceo en nichos y rojo apagado en tejidos funerarios",
-      "fucsia teatral y azul cobalto reflejados en espejos, con amarillo ácido en pequeñas señales",
-      "cian de tormenta y verde pálido de faroles, con óxido rojo visible en las superficies mojadas",
+    NEON=[
+      "dominant faction reds: blood crimson, scarlet, furnace orange and ember gold, opposed by toxic lime, poisonous green and deep emerald; violet glass and cyan machinery split the shadows",
+      "acid green botanical emitters illuminate armor and wet stone, while fuchsia stained glass and cold cyan machinery create separate colored reflections",
+      "ultraviolet and electric violet dominate the upper architecture, fuchsia smoke catches the light, and aged gold glints on damaged ceremonial metal",
+      "spectral white and ice blue surveillance lamps cut through crimson emergency beacons, with steel-blue shadows and sharp silver reflections",
+      "copper-orange furnace light and amber welding arcs clash with electric cyan conduits and magenta warning lamps",
+      "abyssal navy and petroleum blue water reflect turquoise and cyan lamps, while isolated scarlet signals burn through the mist",
+      "sulfur yellow lamps and pale rose fabric contrast with petrol blue shadows, oxidized red metal and acid-green emergency lights",
+      "bone ivory candles and muted red funeral cloth are interrupted by ultraviolet niches, violet-gray shadows and emerald weapon emissions",
+      "theatrical fuchsia and cobalt blue market lighting collide with acid-yellow signage and crimson sparks from the fighting",
+      "storm cyan and pale green beacons cut through rust-red rain, with violet lightning reflecting in wet black stone",
     ]
     DETAILS=[
-      "cables textiles grapados a piedra, pequeñas placas de mantenimiento y cristales sustituidos a mano",
-      "vitrales rotos reparados con metal, nichos reutilizados y poleas que siguen funcionando",
-      "tuberías con válvulas numeradas a mano, condensación y bandejas para recoger filtraciones",
-      "altares convertidos en mostradores, bancos reparados y cortinas hechas con uniformes viejos",
-      "raíces atravesando mosaicos, recipientes de cultivo, etiquetas de vidrio y herramientas de poda",
-      "redes secándose sobre barandillas, boyas hechas con lámparas y marcas de nivel del agua",
-      "huesos tallados reutilizados como bisagras, placas de nombres raspadas y polvo en los relieves",
-      "puestos de comida bajo contrafuertes, toldos remendados y pequeños generadores protegidos de la lluvia",
-      "lentes astrales, contrapesos, ruedas dentadas y cartas celestes cosidas sobre tela",
-      "puertas blindadas con símbolos borrados, barricadas hechas con bancos y ventanas tapiadas desde dentro",
+      "shattered stained glass, torn velvet banners, broken reliquaries, carved grotesques, scattered candles and rainwater reflecting the battle",
+      "glowing thorn vines, cracked cultivation tanks, alchemical glass, severed irrigation pipes and luminous pollen suspended in the air",
+      "falling folios, chained ladders, broken archive lifts, brass indexing wheels and torn paper spiraling through the fight",
+      "mooring chains, wet ropes, corroded anchors, cargo hooks, floating candles and waves entering through fractured arches",
+      "furnace sparks, pressure gauges, riveted pipes, molten runoff, mechanical censers and damaged organ-pipe exhausts",
+      "bone fragments, cracked sarcophagi, carved nameplates, funerary masks and dust illuminated by colored lamps",
+      "overturned stalls, torn awnings, spilled fruit, hanging cables, broken neon lanterns and frightened market crowds",
+      "splintered battlements, snapped chains, torn standards, siege hooks, shattered gargoyles and debris falling into the abyss",
+      "floating debris, submerged mosaics, algae-covered statues, rippling reflections, leaking conduits and air bubbles",
+      "broken lenses, rotating brass rings, star charts, damaged observatory instruments and fractured glass catching neon light",
     ]
-    NEG="Evitar anatomía rota, dedos fusionados, manos adicionales, ojos desalineados, rostros derretidos, extremidades duplicadas, perspectiva imposible, personajes clonados, cuerpos infantiles, chibi, moe, ojos gigantes, CGI, 3D, fotorrealismo, concept art occidental hiperrealista, fantasía medieval genérica, steampunk limpio, pasillos centrados repetidos, retrato estático, fondo vacío, neón como filtro global, texto, letras, logotipos, interfaz, marco de carta."
+    MATERIALS=[
+      "blackened silver, engraved steel, aged gold, lacquered crimson armor, thorn-shaped filigree and translucent emerald glass",
+      "oxidized copper, riveted iron, wet stone, stained glass, velvet, embroidered silk and black enamel",
+      "bone ivory, tarnished brass, cracked marble, corroded chains, dark leather and translucent ritual ceramics",
+      "petroleum-blue water, rusted steel, oilskin, barnacled bronze, wet rope and glass tubes",
+      "charcoal iron, furnace-black steel, copper pipes, amber glass, scorched stone and glowing ceramic",
+      "violet glass, old gold leaf, dark velvet, silver wire, lacquered wood and polished obsidian",
+      "acid-green botanical resin, blackened metal, translucent leaves, cracked glass and engraved armor",
+      "weathered concrete, oxidized steel, faded banners, ceramic tiles, wet cobbles and patched fabric",
+      "pitted silver, scarlet enamel, mechanical joints, dark silk, hammered brass and ash-coated stone",
+      "black stone, turquoise glass, copper mesh, spectral ceramic, tarnished silver and rain-darkened cloth",
+    ]
+    CAMERA=[
+      "low-angle wide shot from behind broken foreground masonry, making the combatants and architecture tower over the viewer",
+      "dynamic three-quarter view with a strong diagonal from lower left to upper right and multiple readable depth layers",
+      "high oblique view looking down across balconies, staircases and the central melee without flattening the characters",
+      "close cinematic action framing with the principal clash large in frame and the monumental environment still legible behind it",
+      "wide establishing action shot with a foreground fighter partially entering the frame and the battle spreading into the distance",
+    ]
+    NEG="deformed anatomy, malformed hands, fused fingers, extra fingers, missing fingers, extra limbs, duplicated limbs, twisted joints, asymmetrical eyes, melted faces, broken perspective, cloned characters, child proportions, chibi, moe, giant eyes, low-detail faces, blurry lineart, 3D render, CGI, photorealism, western hyperrealistic concept art, generic fantasy castle, generic cyberpunk city, clean steampunk, static portrait, passive posing, empty background, flat monochrome lighting, weak neon, global neon color filter, excessive bloom, random glowing outlines, text, letters, logo, watermark, UI, card border."
     out=[]
     for fi,f in enumerate(b.FACTIONS):
       for si,s in enumerate(b.SCENES):
@@ -110,41 +129,39 @@ def make_prompts():
         role=b.ROLES[(n*7+fi*3+si)%len(b.ROLES)]
         event=EVENTS[(n*9+si*3+vi)%len(EVENTS)]
         cast=CASTS[(n*3+fi+vi)%len(CASTS)]
-        arch=ARCH[(n*7+si*2+fi)%len(ARCH)]
-        beat=BEATS[(n*3+vi*2+fi)%len(BEATS)]
-        light=LIGHTS[(fi+si+vi*3)%len(LIGHTS)]
+        arch=ARCH[(si+fi*3+vi)%len(ARCH)]
+        action=ACTION[(n*3+vi+fi)%len(ACTION)]
+        neon=NEON[(fi+si+vi*3)%len(NEON)]
         detail=DETAILS[(n*7+fi+si)%len(DETAILS)]
+        mats=MATERIALS[(n*5+fi+vi)%len(MATERIALS)]
+        camera=CAMERA[(n+si+vi)%len(CAMERA)]
         weather=b.WEATHER[(n*3+si+vi)%len(b.WEATHER)]
-        materials=b.MATERIALS[(n*5+fi+vi)%len(b.MATERIALS)]
-        silhouette=b.SHAPE[(n*3+si+fi)%len(b.SHAPE)]
+        shape=b.SHAPE[(n*3+si+fi)%len(b.SHAPE)]
         p=(
-          f"MARPERWORLD / ILUSTRACIÓN NARRATIVA {n:03d}. Crea una escena original completa, no una variación de retrato. "
-          f"Facción: {f[1]}. Su identidad se expresa por prácticas, vestuario, materiales y arquitectura: {f[3]}. "
-          f"Paleta de facción dominante: {f[2]}; transmite {f[4]} sin convertir toda la imagen en un monocromo. "
-          f"Localización: {s[1]}. Integra estos rasgos espaciales: {s[2]}. {arch}. "
-          f"Personaje focal: {role}; silueta y ropa: {silhouette}. Reparto y relaciones: {cast}. "
-          f"Situación narrativa precisa: {event}. {beat}. "
-          f"Iluminación física: {light}. La luz debe proceder de fuentes visibles y afectar de forma coherente a piel, telas, metal, piedra, agua y humo. "
-          f"Clima y atmósfera: {weather}. Detalle ambiental específico: {detail}. "
-          f"Materiales: {materials}; muestra desgaste real, reparaciones, humedad, hollín, arañazos y uso prolongado. "
-          "Composición cinematográfica vertical 2:3 con lectura en tres planos: primer plano con una pista material, plano medio con la acción humana, fondo con arquitectura monumental y vida urbana. "
-          "No centrar automáticamente al personaje. Usa diagonales, profundidad, desniveles, elementos parcialmente ocultos y relaciones espaciales claras. "
-          "La anatomía debe ser sólida y deliberada: cráneo, cuello, hombros, codos, muñecas, caderas, rodillas y manos con articulaciones coherentes; cinco dedos cuando sean visibles, sin dedos pegados ni miembros extra. "
-          "Rostros adultos de anime seinen japonés, rasgos expresivos, ojos proporcionados, mandíbula y nariz dibujadas, expresiones contenidas y distintas entre personajes. "
-          "Lenguaje gráfico 2D dibujado a mano: lineart/entintado legible con variación de grosor, sombras cel-shading de varios niveles, pintura digital controlada en fondos, textura de pincel, detalles gráficos nítidos y siluetas separables. "
-          "No imitar una captura de videojuego ni una ilustración 3D. Debe parecer un fotograma clave de una serie anime seinen oscura de gran presupuesto, con fondos góticos pictóricos y personajes claramente dibujados. "
-          "Gótico monumental y vivido: arbotantes, bóvedas nervadas, rosetones, contrafuertes, criptas, osarios, campanarios, pasarelas, talleres y viviendas integradas en ruinas sagradas. "
-          "Cyberpunk orgánico y decadencia sagrada: tecnología remendada, prótesis funcionales, neón incrustado en objetos y edificios, rituales institucionales y vida cotidiana bajo estructuras colosales. "
-          "Belleza siniestra, melancolía, tensión moral, escala épica y detalles íntimos. Marper no aparece, no habla, no tiene avatar, símbolo ni representación confirmada; su ausencia forma parte del misterio. "
-          f"NEGATIVE / CONTROL DE CALIDAD: {NEG} "
-          "Sin texto ni tipografía. Imagen vertical 2:3 pensada para recorte a carta, cabeza, manos y objeto narrativo dentro de la zona segura central."
+          f"MARPERWORLD / BAROQUE NEON BATTLE SCENE {n:03d} OF 500. Create a fully realized original Japanese seinen anime battle illustration, not a portrait, not a poster and not a generic fantasy scene. "
+          f"FACTION: {f[1]}. Its beliefs, hierarchy and visual identity must be expressed through costume construction, insignia, weapons, behavior and the built environment: {f[3]}. "
+          f"FACTION COLOR IDENTITY: {f[2]}. Preserve this faction's recognizable palette while allowing secondary neon colors to clash and interact. "
+          f"LOCATION: {s[1]}. Ground the scene in this specific environment: {s[2]}. Architectural direction: {arch}. "
+          f"CHARACTER FOCUS: {role}. Silhouette language: {shape}. Supporting cast and combat relationships: {cast}. "
+          f"THE BATTLE: {event}. Choreography: {action}. The fight must be the unmistakable subject of the image. "
+          f"BAROQUE EXCESS: towering pointed arches, clustered columns, ribbed vaults, flying buttresses, rose windows, sculpted saints, grotesque gargoyles, monumental altarpieces, carved choir stalls, reliquaries, chandeliers, spiral staircases, suspended bells, layered balconies, processional bridges and extravagant ornament. "
+          f"NEON COLOR SCRIPT: {neon}. Neon is intense, saturated and physically integrated into the scene, never a global filter. Show multiple visible emissive sources and colored bounce light on faces, armor, stone, water, smoke, glass and fabric. "
+          f"ENVIRONMENTAL STORYTELLING: {detail}. MATERIALS: {mats}. Weather and atmosphere: {weather}. Every surface should show use, age, repairs, scratches, water, soot, dust or battle damage. "
+          f"CAMERA AND COMPOSITION: {camera}. Build a strong foreground, active middle ground and monumental background. Use dynamic diagonals, foreshortening, readable silhouettes, environmental depth and clear spatial continuity. "
+          "The image should feel like a climactic battle from an ambitious dark Japanese animated series: violent, operatic, intricate, emotionally charged and visually unforgettable. "
+          "CHARACTER DESIGN: adult proportions, mature expressive faces, convincing skulls and jaws, clearly drawn noses, strong shoulders, articulated elbows and wrists, believable hips and knees, anatomically coherent hands and physically plausible grips. "
+          "WEAPON DESIGN: ornate but functional swords, hooked blades, polearms, hammers, shields and ritual machinery; elaborate engraved surfaces, asymmetrical construction and visible mechanical details. "
+          "2D ART DIRECTION: unmistakable hand-drawn Japanese seinen anime, deliberate inked contours with varied line weight, crisp facial linework, expressive eyes of realistic size, multi-level cel shading, painterly but controlled backgrounds, graphic shadow shapes, textured brushwork and sharp readable details. "
+          "Do not drift into 3D, CGI, photorealism or western hyperrealistic concept art. Maintain a coherent 2D anime identity across characters and architecture. "
+          "LIGHTING PHYSICS: separate red, green, violet, cyan, amber and spectral sources; visible emitters; believable colored reflections; deep black shadows; restrained bloom; luminous materials with clear surface response. "
+          "MARPER LORE: preserve institutional contradictions, ritual violence, factional conflict and melancholy. Marper must never appear, speak or be confirmed or denied; no avatar, face, statue, emblem or direct representation. "
+          f"NEGATIVE QUALITY CONTROL: {NEG} No text or typography. Vertical 2:3 composition, safe central framing for later card crop, keep faces, hands and weapon impacts away from the extreme edges."
         )
-        out.append({"id":f"MW-IRIS2-{n:03d}","title":f"{f[1]} / {s[1]} / variación {vi+1}","faction":f[1],"scene":s[1],
-          "seed":202612090+n,"prompt":p,"negative_prompt":NEG,
-          "axes":{"event":event,"cast":cast,"architecture":arch,"narrative_beat":beat,"lighting":light,"environment_detail":detail,
-                  "weather":weather,"materials":materials,"silhouette":silhouette}})
+        out.append({"id":f"MW-IRIS3-{n:03d}","title":f"{f[1]} / {s[1]} / battle variation {vi+1}","faction":f[1],"scene":s[1],
+          "seed":202612100+n,"prompt":p,"negative_prompt":NEG,
+          "axes":{"event":event,"cast":cast,"architecture":arch,"action_choreography":action,"neon_color_script":neon,"environment_detail":detail,"materials":mats,"camera":camera}})
     assert len(out)==500 and len({x["prompt"] for x in out})==500
-    assert min(len(x["prompt"]) for x in out)>1500
+    assert min(len(x["prompt"]) for x in out)>2000, min(len(x["prompt"]) for x in out)
     return out
 
 def main():
@@ -156,7 +173,7 @@ def main():
     folder=OUT/f"batch_{a.start:03d}_{a.start+a.count:03d}"; folder.mkdir(parents=True,exist_ok=True)
     (OUT/"prompts_500.json").parent.mkdir(parents=True,exist_ok=True)
     (OUT/"prompts_500.json").write_text(json.dumps(bank,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    report={"status":"running","model":"rupeshs/iris-3b-int8-ov","runtime":"FastSD CPU / OpenVINO INT8","start":a.start,
+    report={"status":"running","model":"rupeshs/iris-3b-int8-ov (Iris 3B Turbo INT8)","runtime":"FastSD CPU / OpenVINO INT8","start":a.start,
       "expected":len(items),"resolution_generated":"1024x1024","resolution_saved":"683x1024","steps":a.steps,"assets":[],"errors":[]}
     started=time.time()
     for item in items:
