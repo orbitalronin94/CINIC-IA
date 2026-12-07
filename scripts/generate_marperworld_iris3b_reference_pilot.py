@@ -66,3 +66,5 @@ def main():
     print("RESULT",manifest["status"],len(manifest["assets"]),len(manifest["errors"]))
 
 if __name__=="__main__": main()
+
+# Pilot batch slicing verified.
