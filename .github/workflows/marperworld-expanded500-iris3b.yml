@@ -1,4 +1,5 @@
 name: MarperWorld Expanded500 — Iris 3B Turbo CPU
+# Dedicated higher-capacity image model pass; 500 expanded prompts.
 
 on:
   push:
