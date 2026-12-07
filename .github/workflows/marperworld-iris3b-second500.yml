@@ -1,5 +1,4 @@
 name: MarperWorld — Iris 3B Turbo — Second 500 scenes
-
 on:
   push:
     branches: [main]
@@ -8,14 +7,11 @@ on:
       - "scripts/generate_marperworld_iris3b_expanded500_v2.py"
       - "scripts/generate_marperworld_expanded500.py"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: marperworld-iris3b-second500
   cancel-in-progress: false
-
 jobs:
   generate:
     name: Iris second campaign ${{ matrix.start }}-${{ matrix.end }}
@@ -52,7 +48,7 @@ jobs:
         run: |
           curl -LsSf https://astral.sh/uv/install.sh | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Install FastSD CPU
+      - name: Install FastSD CPU and enable low-memory Iris
         run: |
           git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsdcpu
           cd /tmp/fastsdcpu
@@ -62,27 +58,29 @@ jobs:
           from pathlib import Path
           p=Path("src/backend/openvino/pipelines.py")
           s=p.read_text()
-          old = '    pipeline = OVIrisTurboPipeline.from_pretrained(\n        model_id,\n        local_files_only=use_local_model,\n        ov_config={"CACHE_DIR": ""},
+          old = """    pipeline = OVIrisTurboPipeline.from_pretrained(
+        model_id,
+        local_files_only=use_local_model,
+        ov_config={"CACHE_DIR": ""},
         device=DEVICE.upper(),
-    )'
-          new = '    pipeline = OVIrisTurboPipeline.from_pretrained(\n        model_id,\n        local_files_only=use_local_model,
+    )"""
+          new = """    pipeline = OVIrisTurboPipeline.from_pretrained(
+        model_id,
+        local_files_only=use_local_model,
         ov_config={"CACHE_DIR": ""},
         device=DEVICE.upper(),
         low_memory=True,
-    )'
+    )"""
           assert old in s, "Iris pipeline factory changed; refusing unsafe patch"
           p.write_text(s.replace(old, new, 1))
-          print("Enabled Iris low_memory=True for 16 GB CPU runners")
+          print("Enabled Iris low_memory=True")
           PY
       - name: Start FastSD API
         run: |
           cd /tmp/fastsdcpu
           nohup env/bin/python src/app.py --api > "$GITHUB_WORKSPACE/fastsd-api.log" 2>&1 &
           for i in $(seq 1 180); do
-            if curl -fsS http://127.0.0.1:8000/api/info >/dev/null; then
-              echo "FastSD API ready"
-              exit 0
-            fi
+            if curl -fsS http://127.0.0.1:8000/api/info >/dev/null; then exit 0; fi
             sleep 2
           done
           cat "$GITHUB_WORKSPACE/fastsd-api.log"
@@ -96,14 +94,14 @@ jobs:
           m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
           prompts=m.make_prompts()
           assert len(prompts)==500 and len({x["prompt"] for x in prompts})==500
-          print("Validated 500 distinct prompts; shortest prompt:", min(len(x["prompt"]) for x in prompts), "characters")
+          print("Validated 500 unique prompts; shortest:", min(len(x["prompt"]) for x in prompts))
           PY
-      - name: Generate 50 new scenes with Iris-3B Turbo INT8
+      - name: Generate 50 new scenes
         env:
           START: ${{ matrix.start }}
         run: |
           /tmp/fastsdcpu/env/bin/python scripts/generate_marperworld_iris3b_expanded500_v2.py --start "$START" --count 50 --steps 4
-      - name: Upload images, full prompts, manifest and contact sheet
+      - name: Upload batch images, prompts, manifest and contact sheet
         if: always()
         uses: actions/upload-artifact@v4
         with:
