@@ -121,3 +121,30 @@ Record three supplementary 0–5 scores for combat candidates:
 - **Combat impact:** readability, physical contact, movement and consequences.
 
 These supplementary scores do not replace the three hard acceptance gates. A visually explosive image cannot become an ANCHOR if Gothic architecture, Japanese seinen 2D identity or physical neon integration is weak.
+
+## New visual target — Baroque battle intensity (2026-12-07)
+
+The current reference raises the target intensity. Do not interpret this as a simple saturation slider: the image must have hard value separation, deep ink blacks, bright emissive highlights and physically motivated colored bounce light.
+
+### Contrast and color gates
+- Deep, deliberate near-black shadow masses with preserved silhouette readability; avoid grey haze washing out the image.
+- Strong highlight-to-shadow separation on faces, armor, architecture and foreground debris.
+- High chroma faction colors: scarlet/crimson, acid lime/emerald, electric violet/fuchsia, cyan/turquoise, incandescent amber and abyssal blue. Keep each faction's palette legible while allowing controlled cross-faction color clashes.
+- Multiple intense emissive sources with visible colored spill on adjacent materials, wet stone, smoke, metal, glass and skin.
+- Specular sparks, weapon impacts, broken stained-glass reflections and furnace-like practical lights should create sharp local highlights.
+- Bloom is controlled: luminous cores stay bright, but edges and lineart remain crisp. Reject flat global neon filters, pastel wash, grey fog and low-contrast color grading.
+
+### Combat and composition gates
+- Prefer a decisive action beat: impact, parry, charge, leap, breach, rescue under fire, retreat, ambush, collapsing bridge, siege or multi-front melee.
+- Require clear body mechanics, weight, weapon contact or an unmistakable action trajectory. Static posing with decorative weapons is not combat.
+- Favor layered battle staging: foreground clash, midground secondary duel or rescue, background faction conflict and architecture that actively shapes movement.
+- Use varied camera placement and diagonals; avoid repeating centered duels, single hooded portraits and identical cathedral-nave compositions.
+- Keep adult character silhouettes distinct and readable amid debris, smoke and luminous effects.
+
+### Manual triage additions
+Score separately (0–5): contrast punch, chroma intensity, combat readability and faction palette fidelity. These do not replace the three anchor pillars (Gothic, Anime 2D, Neon Integration). An image cannot become an anchor by being merely saturated or spectacular.
+- **Anchor candidate:** all three core pillars >=4, no core score <3, and contrast/chroma/combat each >=4.
+- **Secondary:** strong usable scene or character with at least two core pillars >=3; note what needs improvement.
+- **Hold:** attractive but repetitive, weakly staged, muddy, low-contrast, or visually incoherent.
+- **Reject:** broken anatomy, unreadable action, generic style, severe artifacts, or clear mismatch with MarperWorld.
+- Inspect full-resolution files before final approval. Contact sheets are for triage only.
