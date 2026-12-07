@@ -1,9 +1,18 @@
 {
   "dataset_id": "MARPERWORLD-ARTIFACT-IMAGE-INVENTORY-2026-12-07",
-  "total_images": 834,
-  "unique_sha256_assets": 834,
+  "total_images": 1334,
+  "unique_sha256_assets": 1334,
   "exact_duplicate_extra_files": 0,
   "sources": {
+    "sana_sprint_1_6b_500": {
+      "images": 500,
+      "dimensions": "512x768",
+      "pending_visual_review": 450,
+      "sampled_visual_review": 50,
+      "artifact_ids": [
+        15997281788
+      ]
+    },
     "sana_color500_legacy_prompt": {
       "images": 380,
       "dimensions": "512x768",
@@ -43,8 +52,9 @@
   },
   "curation_policy": "All imported artifact images remain review_candidate/holdout until individually approved. No new positive training assets are created by this import.",
   "visual_sampling": {
-    "color500": "Contact-sheet sample inspected across MW-COLOR-101..145 and MW-COLOR-401..450. Strong painterly gothic environments and useful neon/scene variety, but not consistently aligned with the newly tightened 2D seinen-anime lineart target. Keep as environment/reference holdout pending full-resolution review.",
-    "iris3b": "Contact-sheet sample inspected across MW16B-301..348. Strong magenta/cyan gothic architecture and atmosphere, but substantial repetition of cathedrals, portals and hooded silhouettes. Keep as environment holdout pending diversity and full-resolution review."
+    "sana500": "Inspected contact sheet MW16B-001..050. Strong gothic/neon environment composition and material lighting, but recurring cathedral/portal architecture and limited anime-seinen lineart; retain as environment holdout.",
+    "color500": "Inspected contact-sheet samples across MW-COLOR-101..145 and MW-COLOR-401..450. Useful painterly gothic environments and varied neon palettes, but predates strengthened 2D seinen-anime lineart direction; hold out pending full-resolution review.",
+    "iris3b": "Inspected MW16B-301..348. Strong magenta/cyan gothic architecture and atmosphere, but recurring cathedral/portal/hooded silhouettes; hold out pending diversity review."
   },
-  "note": "This inventory records generated source artifacts and provenance. It does not replace the repository image inventory or authorize training."
+  "note": "This inventory records generated source artifacts and provenance. It does not replace the repository image inventory or authorize training. Per-image prompt/seed/hash metadata and contact sheets are in the review pack linked in the project conversation."
 }
