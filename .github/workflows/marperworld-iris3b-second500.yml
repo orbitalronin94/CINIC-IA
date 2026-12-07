@@ -1,0 +1,116 @@
+name: MarperWorld — Iris 3B Turbo — Second 500 scenes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/marperworld-iris3b-second500.yml"
+      - "scripts/generate_marperworld_iris3b_expanded500_v2.py"
+      - "scripts/generate_marperworld_expanded500.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marperworld-iris3b-second500
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Iris second campaign \${{ matrix.start }}-\${{ matrix.end }}
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - { start: 0, end: 50 }
+          - { start: 50, end: 100 }
+          - { start: 100, end: 150 }
+          - { start: 150, end: 200 }
+          - { start: 200, end: 250 }
+          - { start: 250, end: 300 }
+          - { start: 300, end: 350 }
+          - { start: 350, end: 400 }
+          - { start: 400, end: 450 }
+          - { start: 450, end: 500 }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      DEVICE: "cpu"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install FastSD CPU
+        run: |
+          git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git /tmp/fastsdcpu
+          cd /tmp/fastsdcpu
+          printf '\n' | bash install.sh --disable-gui
+          uv pip install --python env/bin/python requests
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("src/backend/openvino/pipelines.py")
+          s=p.read_text()
+          old = '    pipeline = OVIrisTurboPipeline.from_pretrained(\n        model_id,\n        local_files_only=use_local_model,\n        ov_config={"CACHE_DIR": ""},
+        device=DEVICE.upper(),
+    )'
+          new = '    pipeline = OVIrisTurboPipeline.from_pretrained(\n        model_id,\n        local_files_only=use_local_model,
+        ov_config={"CACHE_DIR": ""},
+        device=DEVICE.upper(),
+        low_memory=True,
+    )'
+          assert old in s, "Iris pipeline factory changed; refusing unsafe patch"
+          p.write_text(s.replace(old, new, 1))
+          print("Enabled Iris low_memory=True for 16 GB CPU runners")
+          PY
+      - name: Start FastSD API
+        run: |
+          cd /tmp/fastsdcpu
+          nohup env/bin/python src/app.py --api > "$GITHUB_WORKSPACE/fastsd-api.log" 2>&1 &
+          for i in $(seq 1 180); do
+            if curl -fsS http://127.0.0.1:8000/api/info >/dev/null; then
+              echo "FastSD API ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$GITHUB_WORKSPACE/fastsd-api.log"
+          exit 1
+      - name: Validate new 500-prompt bank
+        run: |
+          /tmp/fastsdcpu/env/bin/python - <<'PY'
+          import importlib.util
+          p="scripts/generate_marperworld_iris3b_expanded500_v2.py"
+          s=importlib.util.spec_from_file_location("mw2",p)
+          m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+          prompts=m.make_prompts()
+          assert len(prompts)==500 and len({x["prompt"] for x in prompts})==500
+          print("Validated 500 distinct prompts; shortest prompt:", min(len(x["prompt"]) for x in prompts), "characters")
+          PY
+      - name: Generate 50 new scenes with Iris-3B Turbo INT8
+        env:
+          START: \${{ matrix.start }}
+        run: |
+          /tmp/fastsdcpu/env/bin/python scripts/generate_marperworld_iris3b_expanded500_v2.py --start "$START" --count 50 --steps 4
+      - name: Upload images, full prompts, manifest and contact sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marperworld-iris3b-second500-batch-\${{ matrix.start }}-\${{ github.run_id }}
+          path: |
+            output/marperworld_iris3b_expanded500_v2/
+            fastsd-api.log
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
