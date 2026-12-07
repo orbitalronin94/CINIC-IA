@@ -55,12 +55,16 @@ jobs:
           "$HOME/.local/bin/uv" pip install --python env/bin/python requests
           python - <<'PY'
           from pathlib import Path
-          p=Path("src/backend/openvino/pipelines.py")
-          s=p.read_text()
-          old = "    pipeline = OVIrisTurboPipeline.from_pretrained(\\n        model_id,\\n        local_files_only=use_local_model,\\n        ov_config={\\"CACHE_DIR\\": \\"\\"},\\n        device=DEVICE.upper(),\\n    )"
-          new = "    pipeline = OVIrisTurboPipeline.from_pretrained(\\n        model_id,\\n        local_files_only=use_local_model,\\n        ov_config={\\"CACHE_DIR\\": \\"\\"},\\n        device=DEVICE.upper(),\\n        low_memory=True,\\n    )"
-          assert old in s, "Iris pipeline factory changed; refusing unsafe patch"
-          p.write_text(s.replace(old, new, 1))
+          p = Path("src/backend/openvino/pipelines.py")
+          source = p.read_text()
+          marker = "pipeline = OVIrisTurboPipeline.from_pretrained("
+          start = source.index(marker)
+          close = source.index("    )", start)
+          block = source[start:close]
+          assert "device=DEVICE.upper()," in block, "Iris pipeline signature changed"
+          assert "low_memory=True" not in block, "low_memory already enabled"
+          source = source[:close] + "        low_memory=True,\\n" + source[close:]
+          p.write_text(source)
           print("Enabled Iris low_memory=True")
           PY
       - name: Start FastSD API
