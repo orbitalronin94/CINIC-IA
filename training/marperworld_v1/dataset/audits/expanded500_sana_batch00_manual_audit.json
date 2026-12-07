@@ -1,0 +1,281 @@
+{
+  "audit_version": "1.0",
+  "project": "MarperWorld",
+  "source": {
+    "repo": "orbitalronin94/CINIC-IA",
+    "workflow_run_id": 47778311448,
+    "artifact_id": 16042682671,
+    "artifact_name": "marperworld-expanded500-sana-batch-0-47778311448",
+    "batch": 0,
+    "model": "Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers",
+    "device": "CPU",
+    "resolution": "512x768",
+    "steps": 2,
+    "images_reviewed": 50
+  },
+  "method": "Visual review of the complete contact sheet plus a larger comparative sheet of selected candidates. This is a conservative triage, not final positive approval; candidates require full-resolution inspection and deduplication.",
+  "summary": {
+    "style_anchor_candidates": 2,
+    "secondary_candidates": 5,
+    "hold_not_positive": 43,
+    "rejects": 0,
+    "positive_approvals": 0
+  },
+  "style_findings": [
+    "The batch still trends toward static character posters and portrait poses despite the expanded prompt axes.",
+    "Only a minority show the intended Japanese seinen 2D identity; much of the batch remains painterly or semi-realistic.",
+    "Environmental variety is present, but action readability and character-to-environment interaction remain weak."
+  ],
+  "assets": [
+    {
+      "id": "MW-EXP-001",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-002",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-003",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-004",
+      "classification": "secondary_candidate",
+      "reason": "Buena figura completa, armadura y capa con fondo catedralicio; estilización todavía híbrida y pose demasiado de póster."
+    },
+    {
+      "id": "MW-EXP-005",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-006",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-007",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-008",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-009",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-010",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-011",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-012",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-013",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-014",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-015",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-016",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-017",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-018",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-019",
+      "classification": "secondary_candidate",
+      "reason": "Puerto inundado con reflejos y atmósfera excelentes; personaje poco expresivo y acabado más pictórico."
+    },
+    {
+      "id": "MW-EXP-020",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-021",
+      "classification": "secondary_candidate",
+      "reason": "Retrato adulto con ropa industrial roja y maquinaria; paleta y rostro interesantes, aunque la pose es estática."
+    },
+    {
+      "id": "MW-EXP-022",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-023",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-024",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-025",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-026",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-027",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-028",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-029",
+      "classification": "style_anchor_candidate",
+      "reason": "Rostro y proporciones más cercanos al seinen 2D, contraste escarlata y arquitectura ritual coherente. Composición de retrato estático; útil como ancla de acabado, no de acción."
+    },
+    {
+      "id": "MW-EXP-030",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-031",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-032",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-033",
+      "classification": "style_anchor_candidate",
+      "reason": "La identidad anime cyberpunk más clara del lote: rostro adulto expresivo, silueta legible, integración de cian/verde tóxico en ropa y entorno industrial. Mantener como referencia de personaje, no aprobación automática."
+    },
+    {
+      "id": "MW-EXP-034",
+      "classification": "secondary_candidate",
+      "reason": "Escena de mercado con dos personajes y buena profundidad; útil para composición ambiental, figuras pequeñas y poco detalle facial."
+    },
+    {
+      "id": "MW-EXP-035",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-036",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-037",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-038",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-039",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-040",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-041",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-042",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-043",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-044",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-045",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-046",
+      "classification": "secondary_candidate",
+      "reason": "Primer plano adulto con rasgos anime y acentos violeta/cian; el halo geométrico resulta demasiado dominante."
+    },
+    {
+      "id": "MW-EXP-047",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-048",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-049",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    },
+    {
+      "id": "MW-EXP-050",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral de selección para positivo: acabado mayoritariamente pictórico o realista, pose estática/repetida, identidad anime insuficiente o composición poco diferenciada. Conservar en revisión por si sirve como referencia ambiental, no entrenar como positivo."
+    }
+  ]
+}
