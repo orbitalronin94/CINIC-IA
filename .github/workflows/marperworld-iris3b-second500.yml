@@ -58,19 +58,8 @@ jobs:
           from pathlib import Path
           p=Path("src/backend/openvino/pipelines.py")
           s=p.read_text()
-          old = """    pipeline = OVIrisTurboPipeline.from_pretrained(
-        model_id,
-        local_files_only=use_local_model,
-        ov_config={"CACHE_DIR": ""},
-        device=DEVICE.upper(),
-    )"""
-          new = """    pipeline = OVIrisTurboPipeline.from_pretrained(
-        model_id,
-        local_files_only=use_local_model,
-        ov_config={"CACHE_DIR": ""},
-        device=DEVICE.upper(),
-        low_memory=True,
-    )"""
+          old = "    pipeline = OVIrisTurboPipeline.from_pretrained(\\n        model_id,\\n        local_files_only=use_local_model,\\n        ov_config={\\"CACHE_DIR\\": \\"\\"},\\n        device=DEVICE.upper(),\\n    )"
+          new = "    pipeline = OVIrisTurboPipeline.from_pretrained(\\n        model_id,\\n        local_files_only=use_local_model,\\n        ov_config={\\"CACHE_DIR\\": \\"\\"},\\n        device=DEVICE.upper(),\\n        low_memory=True,\\n    )"
           assert old in s, "Iris pipeline factory changed; refusing unsafe patch"
           p.write_text(s.replace(old, new, 1))
           print("Enabled Iris low_memory=True")
