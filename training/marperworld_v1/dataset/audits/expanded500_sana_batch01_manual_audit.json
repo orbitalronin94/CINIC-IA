@@ -1,0 +1,281 @@
+{
+  "audit_version": "1.0",
+  "project": "MarperWorld",
+  "source": {
+    "repo": "orbitalronin94/CINIC-IA",
+    "workflow_run_id": 47778311448,
+    "artifact_id": 16041164541,
+    "artifact_name": "marperworld-expanded500-sana-batch-1-47778311448",
+    "batch": 1,
+    "model": "Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers",
+    "device": "CPU",
+    "resolution": "512x768",
+    "steps": 2,
+    "images_reviewed": 50
+  },
+  "method": "Manual visual triage from full contact sheet and enlarged review sheet. Conservative; candidates are not final positives until full-resolution and duplicate checks.",
+  "summary": {
+    "style_anchor_candidates": 1,
+    "secondary_candidates": 4,
+    "hold_not_positive": 45,
+    "rejects": 0,
+    "positive_approvals": 0
+  },
+  "style_findings": [
+    "The batch is strongly green/belladonna-coded but overuses solitary full-body character portraits and hooded figures.",
+    "Most outputs lean painterly or semi-realistic rather than clearly Japanese 2D seinen anime.",
+    "A few scenes offer useful interaction or scale, but very few have strong narrative action."
+  ],
+  "assets": [
+    {
+      "id": "MW-EXP-051",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-052",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-053",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-054",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-055",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-056",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-057",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-058",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-059",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-060",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-061",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-062",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-063",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-064",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-065",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-066",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-067",
+      "classification": "secondary_candidate",
+      "reason": "Dos personajes adultos interactúan en un entorno inundado; buena lectura de pareja y profundidad, pero estética de fantasía genérica y acabado pictórico."
+    },
+    {
+      "id": "MW-EXP-068",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-069",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-070",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-071",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-072",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-073",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-074",
+      "classification": "style_anchor_candidate",
+      "reason": "Primer plano de soldado/cyborg con verde ácido, silueta contundente y sombreado gráfico. Es la pieza más singular del lote, aunque el acabado sigue siendo más ilustración de videojuego que anime 2D puro."
+    },
+    {
+      "id": "MW-EXP-075",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-076",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-077",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-078",
+      "classification": "secondary_candidate",
+      "reason": "La conversación entre dos figuras adultas se entiende y el pasillo tiene profundidad; útil para interacción entre personajes, aunque demasiado oscuro y pictórico."
+    },
+    {
+      "id": "MW-EXP-079",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-080",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-081",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-082",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-083",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-084",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-085",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-086",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-087",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-088",
+      "classification": "secondary_candidate",
+      "reason": "Silueta fuerte de explorador frente a arquitectura industrial monumental; buen recurso de escala y composición, pero personaje poco legible."
+    },
+    {
+      "id": "MW-EXP-089",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-090",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-091",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-092",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-093",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-094",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-095",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-096",
+      "classification": "secondary_candidate",
+      "reason": "Diseño botánico/ritual ornamentado y verde integrado en vestuario; buena referencia de materiales, aunque pose frontal y acabado pictórico."
+    },
+    {
+      "id": "MW-EXP-097",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-098",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-099",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    },
+    {
+      "id": "MW-EXP-100",
+      "classification": "hold_not_positive",
+      "reason": "No alcanza el umbral para positivo: composición repetitiva de personaje posando, acabado pictórico/semi-realista, poca acción o identidad anime insuficiente. Conservar en revisión solo si aporta un recurso ambiental o de vestuario."
+    }
+  ]
+}
