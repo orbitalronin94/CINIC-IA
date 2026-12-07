@@ -1,21 +1,27 @@
 # Generated artifact image inventory — 2026-12-07
 
-Imported and indexed **834 source images** from 20 GitHub Actions artifacts:
+Imported and indexed **1,334 source images** from 21 GitHub Actions artifacts:
 
-- **Sana Color500 legacy prompt batch:** 380 images at 512×768, from 10 artifacts.
-- **Iris 3B Turbo:** 454 images at 1024×1024, from 10 artifacts.
+- **Sana Sprint 1.6B 500-candidate run:** 500 images at 512×768.
+- **Sana Color500 legacy prompt batch:** 380 images at 512×768.
+- **Iris 3B Turbo:** 454 images at 1024×1024.
 - Exact duplicate hashes within this imported set: **0**.
 
 ## Curation decision
 
-All 834 remain **review candidates / holdout**. No image is promoted to positive training data by this import.
+All 1,334 remain **review candidates / holdout**. No image is promoted to positive training data by this import.
 
-- Color500 contact-sheet sampling shows useful gothic environments, varied locations and neon palettes, but the batch predates the strengthened 2D seinen-anime lineart direction. Treat it as environment/reference material until full-resolution review.
-- Iris sampling shows strong magenta/cyan gothic atmosphere, but recurring cathedral/portal/hooded-figure compositions. Keep it as a review pool; do not let the repeated visual motif dominate training.
+- **Sana 500:** sampled sheet shows strong gothic/neon environment composition and material lighting, but recurring cathedral/portal architecture and limited anime-seinen lineart.
+- **Color500:** sampled images show useful painterly gothic environments and varied neon palettes, but predate the strengthened 2D seinen-anime lineart direction.
+- **Iris 3B:** strong magenta/cyan gothic atmosphere, but recurring cathedral/portal/hooded-figure compositions. Keep as a review pool; do not let the repeated visual motif dominate training.
 
-The per-image local inventory includes prompt, seed, artifact provenance, dimensions, SHA-256 and review status. Contact sheets are generated separately for manual review. Full-resolution inspection is still required before any positive promotion.
+Per-image prompt, seed, artifact provenance, dimensions, SHA-256 and review status are preserved in the generated review pack. Full-resolution inspection is still required before any positive promotion.
 
 ## Artifact provenance
+
+### Sana Sprint 1.6B 500-candidate run
+
+`15997281788`.
 
 ### Sana Color500
 
