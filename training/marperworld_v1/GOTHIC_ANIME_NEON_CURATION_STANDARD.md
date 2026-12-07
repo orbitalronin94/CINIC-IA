@@ -89,3 +89,35 @@ Avoid vague prompt phrases such as “gothic cyberpunk atmosphere” without phy
 - Never put a merely attractive painterly fantasy portrait into ANCHORS.
 - Preserve unusual, distinctive MarperWorld traits even if they are imperfect; put them in HOLD/SECONDARY rather than flattening them into generic polish.
 - Keep positive training split separate from holdout. Do not start LoRA training from an unverified mix.
+
+## Reference intensity target — Baroque Neon Battle
+
+The user-approved cathedral battle reference establishes a stronger intensity target for combat artwork. Treat this as a visual direction, not a template to copy.
+
+### Contrast and saturation
+- Use dense ink-black shadows and near-black structural masses, with crisp separation between silhouettes and background.
+- Push faction colors to high saturation: blood crimson, scarlet, acid lime, poisonous emerald, electric violet, hot fuchsia, brilliant cyan and incandescent orange.
+- Prefer hard chiaroscuro, graphic shadow shapes, bright specular accents and near-white impact cores.
+- Use aggressive complementary clashes where appropriate: crimson against toxic green, violet against cyan, orange against blue-black.
+- Keep color sources distinct and legible. Do not muddy all colors into one global glow or monochrome wash.
+- Highlights may be intense, but must preserve facial features, hands, weapon edges and armor construction. Avoid clipping the entire image into white bloom or burying anatomy in black.
+
+### Combat energy
+- Favor a decisive moment of physical contact: crossed blades, hammer impact, shield break, leap, grapple, rescue under fire, breach or countercharge.
+- Make the action readable at thumbnail size through silhouette, weapon direction, body mechanics and impact point.
+- Use multiple depth planes when the scene calls for a large battle: foreground clash, secondary duel or movement in the middle ground, and architecture/crowd/defenders in the distance.
+- Battle damage should tell a story: fractured stone, severed chains, broken stained glass, sparks, torn banners, scattered weapons, debris and disturbed water.
+- Avoid static posing disguised as combat. Weapons must connect or have a clear trajectory; bodies must show weight, balance and reaction.
+
+### Baroque density without visual confusion
+- Architecture should be extravagantly layered: pointed arches, clustered columns, ribbed vaults, rose windows, carved choir stalls, reliquaries, gargoyles, balconies, suspended bells, processional stairs and monumental altarpieces.
+- Ornament should reinforce scale and faction identity, while the principal combatants remain readable.
+- Neon should originate from visible emitters—stained glass, furnace apertures, botanical veins, ritual blades, machinery, censers, conduits, lanterns and water reflections—and visibly affect nearby materials.
+
+### Additional intensity scoring
+Record three supplementary 0–5 scores for combat candidates:
+- **Contrast punch:** density of blacks, clarity of highlights and separation of forms.
+- **Color saturation:** vividness and separation of faction colors without muddy clipping.
+- **Combat impact:** readability, physical contact, movement and consequences.
+
+These supplementary scores do not replace the three hard acceptance gates. A visually explosive image cannot become an ANCHOR if Gothic architecture, Japanese seinen 2D identity or physical neon integration is weak.
